@@ -1,0 +1,27 @@
+{
+  "collectionName": "components_game_tech_infos",
+  "info": {
+    "displayName": "Infos techniques",
+    "icon": "cog",
+    "description": "Bloc « Infos techniques » de la fiche jeu"
+  },
+  "options": {},
+  "attributes": {
+    "platforms": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "languages": {
+      "type": "string",
+      "maxLength": 120
+    },
+    "developer": {
+      "type": "string",
+      "default": "Celtic Edge"
+    },
+    "publisher": {
+      "type": "string",
+      "default": "Celtic Edge"
+    }
+  }
+}

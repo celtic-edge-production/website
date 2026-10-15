@@ -1,0 +1,28 @@
+{
+  "collectionName": "components_game_store_links",
+  "info": {
+    "displayName": "Lien boutique",
+    "icon": "shoppingCart",
+    "description": "Page du jeu sur une boutique. URL vide = « Bientôt disponible »"
+  },
+  "options": {},
+  "attributes": {
+    "platform": {
+      "type": "enumeration",
+      "enum": [
+        "steam",
+        "epic-games",
+        "xbox",
+        "playstation",
+        "nintendo-eshop",
+        "google-play",
+        "app-store"
+      ],
+      "required": true
+    },
+    "url": {
+      "type": "string",
+      "regex": "^https?://.+"
+    }
+  }
+}

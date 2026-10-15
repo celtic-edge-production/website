@@ -1,36 +1,51 @@
-# See https://help.github.com/articles/ignoring-files/ for more about ignoring files.
+# Dépendances
+node_modules/
+.pnp
+.pnp.*
 
-# dependencies
-/node_modules
-/.pnp
-.pnp.js
+# Turborepo
+.turbo/
 
-# testing
-/coverage
-
-# next.js
-/.next/
-/out/
-
-# production
-/build
-
-# misc
-.DS_Store
-*.pem
-
-# debug
-npm-debug.log*
-yarn-debug.log*
-yarn-error.log*
-
-# local env files
-.env*.local
-.env
-
-# vercel
-.vercel
-
-# typescript
+# Build
+.next/
+out/
+build/
+dist/
 *.tsbuildinfo
 next-env.d.ts
+
+# Tests
+coverage/
+
+# Env (seuls les .env.example sont versionnés)
+.env
+.env.*
+!.env.example
+
+# Strapi
+backend/.tmp/
+backend/.strapi/
+backend/.strapi-updater.json
+backend/.strapi-cloud.json
+backend/public/uploads/*
+!backend/public/uploads/.gitkeep
+backend/exports/
+*.sqlite
+*.sqlite3
+*.db
+
+# Logs
+*.log
+npm-debug.log*
+.pnpm-debug.log*
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+Desktop.ini
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.vercel
+*.pem

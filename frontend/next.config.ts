@@ -1,0 +1,56 @@
+import path from "node:path";
+import type { NextConfig } from "next";
+import createNextIntlPlugin from "next-intl/plugin";
+
+const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
+
+const strapiUrl = new URL(process.env.STRAPI_URL ?? "http://localhost:1337");
+
+const nextConfig: NextConfig = {
+  // Serveur Node autonome (Docker-friendly) ; toutes les pages sont pré-rendues au build.
+  output: "standalone",
+  // Monorepo : le tracing doit remonter à la racine pour embarquer les dépendances pnpm.
+  outputFileTracingRoot: path.join(import.meta.dirname, ".."),
+  poweredByHeader: false,
+
+  cacheComponents: true,
+  partialPrefetching: true,
+  reactCompiler: true,
+
+  experimental: {
+    // 404 pour les URLs qui ne matchent aucune route (layout racine sous [locale]).
+    globalNotFound: true,
+    serverActions: {
+      // Formulaire de soumission : 3 pièces jointes de 10 Mo max + marge multipart
+      bodySizeLimit: "32mb",
+    },
+  },
+
+  images: {
+    remotePatterns: [
+      {
+        protocol: strapiUrl.protocol.replace(":", "") as "http" | "https",
+        hostname: strapiUrl.hostname,
+        port: strapiUrl.port,
+        pathname: "/uploads/**",
+      },
+      // Images de démonstration de la maquette (à retirer une fois les médias servis par Strapi)
+      { protocol: "https", hostname: "images.unsplash.com" },
+    ],
+    // Strapi sur localhost / réseau privé : autorisé en dev, et en prod si IMAGES_ALLOW_LOCAL_IP=true
+    // (ex. Strapi joignable uniquement via un réseau Docker interne).
+    dangerouslyAllowLocalIP:
+      process.env.NODE_ENV !== "production" || process.env.IMAGES_ALLOW_LOCAL_IP === "true",
+  },
+
+  turbopack: {
+    rules: {
+      "*.css": {
+        loaders: ["@tailwindcss/turbopack"],
+        as: "*.css",
+      },
+    },
+  },
+};
+
+export default withNextIntl(nextConfig);

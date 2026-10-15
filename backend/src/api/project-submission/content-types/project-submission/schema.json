@@ -1,0 +1,42 @@
+{
+  "kind": "collectionType",
+  "collectionName": "project_submissions",
+  "info": {
+    "singularName": "project-submission",
+    "pluralName": "project-submissions",
+    "displayName": "Projet soumis",
+    "description": "Projets reçus via le formulaire « Soumettre un projet ». Données privées (jamais exposées par l'API)."
+  },
+  "options": {
+    "draftAndPublish": false
+  },
+  "attributes": {
+    "fullName": { "type": "string", "required": true, "private": true },
+    "email": { "type": "email", "required": true, "private": true },
+    "studio": { "type": "string", "private": true },
+    "projectType": {
+      "type": "enumeration",
+      "enum": ["game", "prototype", "collaboration", "other"],
+      "required": true,
+      "private": true
+    },
+    "description": { "type": "text", "required": true, "private": true },
+    "presentationUrl": { "type": "string", "private": true },
+    "attachments": {
+      "type": "media",
+      "multiple": true,
+      "allowedTypes": ["files", "images"],
+      "private": true
+    },
+    "language": { "type": "enumeration", "enum": ["fr", "en"], "default": "fr", "private": true },
+    "consentAt": { "type": "datetime", "private": true },
+    "reviewStatus": {
+      "type": "enumeration",
+      "enum": ["new", "reviewing", "accepted", "declined"],
+      "default": "new",
+      "required": true,
+      "private": true
+    },
+    "internalNotes": { "type": "text", "private": true }
+  }
+}

@@ -1,0 +1,86 @@
+[
+  {
+    "category": "before",
+    "sortOrder": 10,
+    "fr": {
+      "question": "Quels types de projets acceptez-vous ?",
+      "answer": "Nous étudions tout type de projet de jeu vidéo : jeux solo ou multijoueur, toutes plateformes, tous genres. Ce qui nous importe avant tout, c'est la cohérence du projet et l'intention derrière. Un pitch solide et une direction artistique claire pèsent plus qu'un genre en particulier."
+    },
+    "en": {
+      "question": "What kinds of projects do you accept?",
+      "answer": "We consider any kind of video game project: single-player or multiplayer, any platform, any genre. What matters most to us is the project's coherence and the intent behind it. A strong pitch and a clear art direction count for more than any particular genre."
+    }
+  },
+  {
+    "category": "before",
+    "sortOrder": 20,
+    "fr": {
+      "question": "Où en doit être mon projet pour vous le soumettre ?",
+      "answer": "Il n'y a pas de stade minimal imposé. Nous étudions aussi bien des concepts avancés que des prototypes jouables ou des projets déjà en production. Plus votre dossier est concret (visuels, document de conception, prototype), plus notre évaluation sera précise et rapide."
+    },
+    "en": {
+      "question": "How far along should my project be before I submit it?",
+      "answer": "There is no minimum stage. We review advanced concepts as well as playable prototypes and projects already in production. The more concrete your submission (visuals, design document, prototype), the more accurate and faster our evaluation will be."
+    }
+  },
+  {
+    "category": "before",
+    "sortOrder": 30,
+    "fr": {
+      "question": "Y a-t-il des frais pour soumettre un projet ?",
+      "answer": "Non. La soumission est entièrement gratuite et sans engagement de votre part. Nous lisons chaque dossier avec attention. Si un projet nous intéresse, nous prenons contact pour un premier échange informel, sans frais ni contrat préalable."
+    },
+    "en": {
+      "question": "Is there a fee to submit a project?",
+      "answer": "No. Submitting is completely free and without any commitment on your part. We read every submission carefully. If a project interests us, we get in touch for an informal first conversation, with no fees and no prior contract."
+    }
+  },
+  {
+    "category": "process",
+    "sortOrder": 40,
+    "fr": {
+      "question": "Combien de temps pour obtenir une réponse ?",
+      "answer": "Nous nous engageons à répondre à chaque soumission dans un délai de deux à trois semaines. Si votre projet retient notre attention, vous recevrez un e-mail pour planifier un premier échange. Dans tous les cas, vous recevrez une réponse — positive ou négative."
+    },
+    "en": {
+      "question": "How long does it take to get a reply?",
+      "answer": "We commit to replying to every submission within two to three weeks. If your project catches our attention, you will receive an email to schedule a first conversation. Either way, you will get an answer — positive or negative."
+    }
+  },
+  {
+    "category": "process",
+    "sortOrder": 50,
+    "fr": {
+      "question": "Que dois-je inclure dans ma soumission ?",
+      "answer": "Un bon dossier contient : une description claire du projet (concept, genre, plateformes cibles), un aperçu de l'état d'avancement, une note sur l'équipe, et si possible un lien vers un pitch deck, un prototype ou des captures d'écran. Un document bien rédigé de deux pages vaut mieux qu'une présentation de quarante slides vide de sens."
+    },
+    "en": {
+      "question": "What should I include in my submission?",
+      "answer": "A good submission includes: a clear description of the project (concept, genre, target platforms), an overview of its progress, a note about the team and, if possible, a link to a pitch deck, a prototype or screenshots. A well-written two-page document is worth more than a forty-slide deck with no substance."
+    }
+  },
+  {
+    "category": "rights",
+    "sortOrder": 60,
+    "fr": {
+      "question": "Est-ce que je conserve mes droits sur mon projet ?",
+      "answer": "Oui, sans condition. La soumission n'implique aucun transfert de propriété intellectuelle. Vos droits restent entièrement les vôtres. Si une collaboration se concrétise, les termes seront définis dans un contrat dédié, négocié avec vous sur la base de votre projet et de la nature de la collaboration."
+    },
+    "en": {
+      "question": "Do I keep the rights to my project?",
+      "answer": "Yes, unconditionally. Submitting does not involve any transfer of intellectual property. Your rights remain entirely yours. If a collaboration materialises, the terms will be set out in a dedicated contract, negotiated with you based on your project and the nature of the collaboration."
+    }
+  },
+  {
+    "category": "rights",
+    "sortOrder": 70,
+    "fr": {
+      "question": "Ma soumission reste-t-elle confidentielle ?",
+      "answer": "Absolument. Toutes les informations que vous nous transmettez sont traitées avec la plus stricte confidentialité. Elles ne sont partagées qu'en interne et uniquement pour l'évaluation de votre dossier. Nous ne divulguons, ne reproduisons ni ne distribuons votre matériel sans votre accord explicite."
+    },
+    "en": {
+      "question": "Is my submission kept confidential?",
+      "answer": "Absolutely. All the information you send us is handled in the strictest confidence. It is only shared internally and solely to evaluate your submission. We never disclose, reproduce or distribute your material without your explicit consent."
+    }
+  }
+]

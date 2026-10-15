@@ -1,0 +1,28 @@
+{
+  "name": "celtic-edge-website",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Site internet Celtic Edge — monorepo Next.js (frontend) + Strapi (backend)",
+  "scripts": {
+    "dev": "turbo run dev",
+    "dev:frontend": "turbo run dev --filter=frontend",
+    "dev:backend": "turbo run dev --filter=backend",
+    "build": "turbo run build",
+    "build:frontend": "turbo run build --filter=frontend",
+    "build:backend": "turbo run build --filter=backend",
+    "start:frontend": "pnpm --filter frontend start",
+    "start:backend": "pnpm --filter backend start",
+    "lint": "turbo run lint",
+    "typecheck": "turbo run typecheck",
+    "format": "turbo run format && prettier --write \"*.{json,md,yaml}\" documentation",
+    "format:check": "turbo run format:check && prettier --check \"*.{json,md,yaml}\" documentation"
+  },
+  "devDependencies": {
+    "prettier": "^3",
+    "turbo": "^2"
+  },
+  "packageManager": "pnpm@12.9.1",
+  "engines": {
+    "node": ">=22"
+  }
+}
