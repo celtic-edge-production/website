@@ -23,7 +23,7 @@ export async function ContactAside() {
             ] as const
           ).map(([key, email]) => (
             <div key={key}>
-              <dt className="mb-1 block font-display text-[9px] tracking-[0.2em] text-mist/40 uppercase">
+              <dt className="mb-1 block font-display text-[9px] tracking-[0.2em] text-mist/50 uppercase">
                 {t(`emails.${key}`)}
               </dt>
               <dd>

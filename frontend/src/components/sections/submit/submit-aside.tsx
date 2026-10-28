@@ -47,7 +47,7 @@ export async function SubmitAside() {
           <span className="mb-0.5 block font-display text-[10px] tracking-[0.18em] text-teal/70 uppercase transition-colors group-hover:text-teal">
             {t("faqTitle")}
           </span>
-          <span className="block text-[10px] text-mist/40">{t("faqDescription")}</span>
+          <span className="block text-[10px] text-mist/50">{t("faqDescription")}</span>
         </span>
         <ArrowRightIcon />
       </Link>

@@ -17,8 +17,8 @@
   --color-teal-light: #5bbcae; /* survol */
   --color-copper: #b8703f; /* accent secondaire, bordures */
 
-  --font-display: var(--font-cinzel), "Cinzel", ui-serif, Georgia, serif;
-  --font-sans: var(--font-inter), "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-caesar), "Caesar Dressing", ui-serif, Georgia, serif;
+  --font-sans: var(--font-lato), "Lato", ui-sans-serif, system-ui, sans-serif;
 
   --animate-fade-up: fade-up 0.8s ease both;
   --animate-marquee: marquee 28s linear infinite;
@@ -109,7 +109,7 @@
   );
 }
 
-/* Libellés en capitales espacées (Cinzel) utilisés partout dans la charte */
+/* Libellés en capitales espacées (Caesar Dressing) utilisés partout dans la charte */
 @utility eyebrow {
   font-family: var(--font-display);
   text-transform: uppercase;

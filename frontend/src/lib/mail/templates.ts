@@ -42,8 +42,8 @@ const colors = {
 };
 
 const fonts = {
-  display: "'Cinzel', Georgia, 'Times New Roman', serif",
-  body: "'Inter', 'Helvetica Neue', Helvetica, Arial, sans-serif",
+  display: "'Caesar Dressing', Georgia, 'Times New Roman', serif",
+  body: "'Lato', 'Helvetica Neue', Helvetica, Arial, sans-serif",
 };
 
 export function escapeHtml(value: string): string {
@@ -121,8 +121,8 @@ function divider() {
 
 /**
  * Mise en page commune, dans la charte du site : fond encre, carte « surface » bordée de cuivre,
- * titres Cinzel, accent sarcelle. HTML en tableaux (clients mail).
- * Cinzel et Inter s'affichent dans Apple Mail / iOS / Thunderbird ; Gmail et Outlook utilisent
+ * titres Caesar Dressing, accent sarcelle. HTML en tableaux (clients mail).
+ * Caesar Dressing et Lato s'affichent dans Apple Mail / iOS / Thunderbird ; Gmail et Outlook utilisent
  * les polices de repli (Georgia, Arial).
  */
 async function layout({
@@ -149,7 +149,7 @@ async function layout({
 <meta name="color-scheme" content="dark">
 <meta name="supported-color-schemes" content="dark">
 <title>${escapeHtml(title)}</title>
-<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Caesar+Dressing&family=Lato:wght@400;700&display=swap" rel="stylesheet">
 <style>
   :root { color-scheme: dark; supported-color-schemes: dark; }
   body { margin: 0; padding: 0; background-color: ${colors.ink}; }
@@ -214,7 +214,7 @@ function fieldsTable(rows: [label: string, value: string, raw?: boolean][]) {
   return `<table role="presentation" cellpadding="0" cellspacing="0" style="width:100%;margin:0 0 26px">${rule}${cells}</table>`;
 }
 
-/** Signature en capitales Cinzel, couleur parchemin. */
+/** Signature en capitales Caesar Dressing, couleur parchemin. */
 const signature = (text: string) =>
   `<p style="margin:22px 0 0;font-family:${fonts.display};font-size:13px;letter-spacing:2px;text-transform:uppercase;color:${colors.parchment}">${escapeHtml(text)}</p>`;
 

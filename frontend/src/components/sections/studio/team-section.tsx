@@ -38,7 +38,7 @@ function TeamMemberCard({ member, linksLabel }: { member: TeamMember; linksLabel
 
       {member.links.length > 0 && (
         <div className="mt-6 flex items-center gap-3 border-t border-copper/15 pt-4">
-          <span className="font-display text-[8px] tracking-[0.2em] text-mist/40 uppercase">
+          <span className="font-display text-[8px] tracking-[0.2em] text-mist/50 uppercase">
             {linksLabel}
           </span>
           <ul className="flex flex-wrap items-center gap-1.5">

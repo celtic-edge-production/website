@@ -151,7 +151,7 @@ export function SubmitForm() {
         >
           <span className="flex items-center gap-3">
             <UploadIcon className="text-mist/35" />
-            <span className="font-display text-[9px] tracking-[0.2em] text-mist/40 uppercase">
+            <span className="font-display text-[9px] tracking-[0.2em] text-mist/50 uppercase">
               {t("filesHint")}
             </span>
           </span>

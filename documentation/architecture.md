@@ -74,7 +74,7 @@ Avec Cache Components activé, **le build échoue** si une page devient dynamiqu
 │       │   └── globals.css      Tailwind 4 + charte (tokens, utilitaires chamfer/eyebrow)
 │       ├── actions/             Server Actions (newsletter, contact, soumission de projet)
 │       ├── assets/              logos et visuels importés statiquement
-│       ├── fonts/               Cinzel + Inter auto-hébergées
+│       ├── fonts/               Caesar Dressing + Lato auto-hébergées
 │       ├── config/              infos studio, identité des boutiques
 │       ├── content/             accès au contenu : Strapi (tout le contenu éditorial) + partenaires locaux
 │       ├── components/
