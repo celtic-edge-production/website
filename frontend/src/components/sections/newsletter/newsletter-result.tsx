@@ -29,7 +29,7 @@ export async function NewsletterResult({ kind }: { kind: "confirmed" | "error" }
             role="alert"
             className="border border-copper/35 bg-copper/6 px-8 py-12 text-center chamfer-12"
           >
-            <p className="mx-auto mb-7 max-w-md text-sm leading-relaxed text-mist">
+            <p className="mx-auto mb-7 max-w-md text-base leading-relaxed text-mist">
               {t("description")}
             </p>
             <Button asChild>

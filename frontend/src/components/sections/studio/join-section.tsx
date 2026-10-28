@@ -20,7 +20,7 @@ export async function JoinSection() {
             <Blade size={36} />
           </div>
           <h2 className="mb-5 font-display text-4xl text-parchment md:text-5xl">{t("title")}</h2>
-          <p className="mx-auto mb-3 max-w-xl text-sm leading-relaxed text-mist">
+          <p className="mx-auto mb-3 max-w-xl text-base leading-relaxed text-mist">
             {t("description")}
           </p>
           <p className="mx-auto mb-10 max-w-lg text-xs leading-relaxed text-mist/45">{t("note")}</p>

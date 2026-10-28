@@ -19,7 +19,7 @@ export async function FaqSection({ items }: { items: FaqItem[] }) {
       <Container className="pt-16">
         <Reveal className="mb-12 max-w-2xl">
           <SectionHeading eyebrow={t("eyebrow")} title={<span id="faq-title">{t("title")}</span>} />
-          <p className="mt-4 text-sm leading-relaxed text-mist">
+          <p className="mt-4 text-base leading-relaxed text-mist">
             {t.rich("description", {
               link: (chunks) => (
                 <Link

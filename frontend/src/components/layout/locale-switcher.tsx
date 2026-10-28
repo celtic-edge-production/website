@@ -30,7 +30,7 @@ export function LocaleSwitcher({ className }: { className?: string }) {
             aria-current={cur === locale ? "true" : undefined}
             title={t("switchTo", { locale: cur })}
             className={cn(
-              "px-2 py-1 font-display text-[10px] tracking-[0.18em] uppercase transition-colors chamfer-4",
+              "px-2 py-1 font-display text-xs tracking-[0.18em] uppercase transition-colors chamfer-4",
               cur === locale ? "bg-teal/12 text-teal" : "text-mist/55 hover:text-parchment",
             )}
           >

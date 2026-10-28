@@ -18,7 +18,7 @@ export async function LegalDocument({ document }: { document: LegalDocumentData 
           <p className="mb-4 eyebrow tracking-[0.25em] text-copper">{t("toc")}</p>
           <LegalToc sections={document.sections} label={t("toc")} />
           <div className="mt-8 border-t border-copper/10 pt-6">
-            <p className="mb-1 font-display text-[9px] tracking-[0.18em] text-mist/30 uppercase">
+            <p className="mb-1 font-display text-xs tracking-[0.18em] text-mist/30 uppercase">
               {t("updated")}
             </p>
             <p className="text-xs text-mist/30">

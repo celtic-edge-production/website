@@ -97,7 +97,7 @@ export function ArticleFilter({
         >
           <span
             aria-hidden="true"
-            className="mr-2 font-display text-[9px] tracking-[0.22em] text-mist/45 uppercase"
+            className="mr-2 font-display text-xs tracking-[0.22em] text-mist/45 uppercase"
           >
             {labels.project}
           </span>
@@ -124,7 +124,7 @@ export function ArticleFilter({
         </ul>
       ) : (
         <p
-          className="py-24 text-center font-display text-[10px] tracking-[0.3em] text-mist/35 uppercase"
+          className="py-24 text-center font-display text-xs tracking-[0.3em] text-mist/35 uppercase"
           role="status"
         >
           {labels.empty}

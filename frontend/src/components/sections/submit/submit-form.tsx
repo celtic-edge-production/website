@@ -61,7 +61,7 @@ export function SubmitForm() {
         action={
           <Link
             href="/"
-            className="font-display text-[10px] tracking-[0.2em] text-teal uppercase transition-colors hover:text-teal-light"
+            className="font-display text-xs tracking-[0.2em] text-teal uppercase transition-colors hover:text-teal-light"
           >
             {t("success.back")}
           </Link>
@@ -142,7 +142,7 @@ export function SubmitForm() {
       </FormField>
 
       <div>
-        <span className="mb-2 block font-display text-[9px] tracking-[0.2em] text-mist/55 uppercase">
+        <span className="mb-2 block font-display text-xs tracking-[0.2em] text-mist/55 uppercase">
           {t("files")}
         </span>
         <label
@@ -151,11 +151,11 @@ export function SubmitForm() {
         >
           <span className="flex items-center gap-3">
             <UploadIcon className="text-mist/35" />
-            <span className="font-display text-[9px] tracking-[0.2em] text-mist/50 uppercase">
+            <span className="font-display text-xs tracking-[0.2em] text-mist/50 uppercase">
               {t("filesHint")}
             </span>
           </span>
-          <span className="text-[10px] text-mist/35">
+          <span className="text-xs text-mist/35">
             {fileNames.length > 0
               ? fileNames.join(" · ")
               : t("filesRules", {

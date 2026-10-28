@@ -69,7 +69,7 @@ export function StatusPageView({
           <div className="-mt-2 sm:-mt-4">
             <SectionHeading as="h1" eyebrow={texts.eyebrow} title={texts.title} size="compact" />
           </div>
-          <p className="mt-6 max-w-xl text-sm leading-relaxed text-mist sm:text-base">
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-mist">
             {texts.description}
           </p>
           <p className="mt-3 max-w-lg text-xs leading-relaxed text-mist/55">{texts.detail}</p>
@@ -91,7 +91,7 @@ export function StatusPageView({
 
           <div className="mt-10 flex items-center gap-4 border-t border-copper/10 pt-5">
             <span aria-hidden="true" className="size-2 rotate-45 bg-teal/55" />
-            <p className="font-display text-[8px] tracking-[0.22em] text-mist/35 uppercase">
+            <p className="font-display text-xs tracking-[0.22em] text-mist/35 uppercase">
               {common.reference} {code} · CE-{kind.toUpperCase()}
             </p>
           </div>

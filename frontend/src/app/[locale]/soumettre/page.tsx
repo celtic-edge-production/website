@@ -56,11 +56,11 @@ export default async function SubmitPage({ params }: PageProps<"/[locale]/soumet
       <Container as="section" className="py-20">
         <Reveal className="mb-14 max-w-2xl">
           <SectionHeading eyebrow={t("intro.eyebrow")} title={t("intro.title")} />
-          <p className="mt-5 mb-2 text-sm leading-relaxed text-mist">{t("intro.description")}</p>
+          <p className="mt-5 mb-2 text-base leading-relaxed text-mist">{t("intro.description")}</p>
           {faq.length > 0 && (
             <Link
               href={withHash("/soumettre", "faq")}
-              className="mt-3 inline-flex items-center gap-1.5 font-display text-[10px] tracking-[0.2em] text-copper/70 uppercase transition-colors hover:text-copper"
+              className="mt-3 inline-flex items-center gap-1.5 font-display text-xs tracking-[0.2em] text-copper/70 uppercase transition-colors hover:text-copper"
             >
               {t("intro.faqLink")}
               <ArrowDownIcon />

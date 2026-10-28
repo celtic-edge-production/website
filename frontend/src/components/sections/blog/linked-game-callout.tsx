@@ -29,7 +29,7 @@ export async function LinkedGameCallout({ game }: { game: LinkedGame }) {
             title={t("title")}
             size="compact"
           />
-          <p className="mt-4 max-w-xl text-sm leading-relaxed text-mist">
+          <p className="mt-4 max-w-xl text-base leading-relaxed text-mist">
             {t("description", { title: game.title })}
             {game.gamefoundUrl && ` ${t("gamefoundDescription")}`}
           </p>

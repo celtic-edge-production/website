@@ -36,7 +36,7 @@ export async function GameDetails({ game }: { game: Game }) {
               .filter(([, value]) => value)
               .map(([label, value]) => (
                 <div key={label} className="flex gap-4 border-b border-copper/10 py-3">
-                  <dt className="w-36 shrink-0 font-display text-[10px] tracking-[0.18em] text-mist/50 uppercase">
+                  <dt className="w-36 shrink-0 font-display text-xs tracking-[0.18em] text-mist/50 uppercase">
                     {label}
                   </dt>
                   <dd className="text-sm text-parchment">{value}</dd>
@@ -47,7 +47,7 @@ export async function GameDetails({ game }: { game: Game }) {
 
         <Reveal delay={0.1}>
           <SectionHeading eyebrow={t("pressEyebrow")} title={t("pressTitle")} />
-          <p className="mt-6 mb-6 text-sm leading-relaxed text-mist">{t("pressDescription")}</p>
+          <p className="mt-6 mb-6 text-base leading-relaxed text-mist">{t("pressDescription")}</p>
           {!game.pressKitUrl && (
             <Panel chamfer={8} className="mb-6 border-copper/18 p-5">
               <p className="text-xs leading-relaxed text-mist/55">{t("pressSoon")}</p>

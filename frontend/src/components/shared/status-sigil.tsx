@@ -101,7 +101,7 @@ export function StatusSigil({ kind, code }: { kind: StatusKind; code: string }) 
           </>
         )}
       </svg>
-      <span className="absolute bottom-7 font-display text-[10px] tracking-[0.42em] text-mist/35">
+      <span className="absolute bottom-7 font-display text-xs tracking-[0.42em] text-mist/35">
         CE · {code}
       </span>
     </div>

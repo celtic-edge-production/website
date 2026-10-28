@@ -3,7 +3,7 @@ import { cn } from "@/lib/utils";
 
 /** Étiquette (statut d'un jeu, catégorie d'article…). */
 const tagVariants = cva(
-  "inline-block border px-2.5 py-[3px] font-display text-[9px] tracking-[0.18em] uppercase chamfer-4",
+  "inline-block border px-2.5 py-[3px] font-display text-xs tracking-[0.18em] uppercase chamfer-4",
   {
     variants: {
       tone: {
@@ -30,7 +30,7 @@ export function Tag({
 /** Mot-clé discret (genres d'un jeu). */
 export function Keyword({ children }: { children: React.ReactNode }) {
   return (
-    <span className="border border-mist/15 px-2 py-0.5 font-display text-[9px] tracking-[0.15em] text-mist/50 uppercase chamfer-3">
+    <span className="border border-mist/15 px-2 py-0.5 font-display text-xs tracking-[0.15em] text-mist/50 uppercase chamfer-3">
       {children}
     </span>
   );

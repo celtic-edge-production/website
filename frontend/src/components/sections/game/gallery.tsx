@@ -105,7 +105,7 @@ export function Gallery({
                 </Button>
                 <span
                   aria-live="polite"
-                  className="font-display text-[9px] tracking-[0.2em] text-mist/50"
+                  className="font-display text-xs tracking-[0.2em] text-mist/50"
                 >
                   {index + 1} / {count}
                 </span>

@@ -7,7 +7,7 @@ export function ArrowLink({ className, children, ...props }: React.ComponentProp
   return (
     <Link
       className={cn(
-        "inline-flex shrink-0 items-center gap-2 font-display text-[10px] tracking-[0.2em] text-teal uppercase transition-colors hover:text-teal-light",
+        "inline-flex shrink-0 items-center gap-2 font-display text-xs tracking-[0.2em] text-teal uppercase transition-colors hover:text-teal-light",
         className,
       )}
       {...props}

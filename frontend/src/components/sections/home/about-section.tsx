@@ -13,8 +13,8 @@ export async function AboutSection() {
       <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <Reveal>
           <SectionHeading eyebrow={t("eyebrow")} title={t("title")} />
-          <p className="mt-6 mb-4 text-sm leading-relaxed text-mist">{t("paragraph1")}</p>
-          <p className="mb-8 text-sm leading-relaxed text-mist">{t("paragraph2")}</p>
+          <p className="mt-6 mb-4 text-base leading-relaxed text-mist">{t("paragraph1")}</p>
+          <p className="mb-8 text-base leading-relaxed text-mist">{t("paragraph2")}</p>
           <ArrowLink href="/studio">{t("cta")}</ArrowLink>
         </Reveal>
         <Reveal delay={0.12} className="flex justify-center lg:justify-end">

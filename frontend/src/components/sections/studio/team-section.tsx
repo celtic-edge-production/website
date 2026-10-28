@@ -24,21 +24,21 @@ function TeamMemberCard({ member, linksLabel }: { member: TeamMember; linksLabel
               className="object-cover"
             />
           ) : (
-            <span className="font-display text-[11px] tracking-widest text-teal">
+            <span className="font-display text-[13px] tracking-widest text-teal">
               {member.initials}
             </span>
           )}
         </div>
         <div className="min-w-0 pt-1">
           <h3 className="font-display text-base text-parchment">{member.name}</h3>
-          <p className="mt-1 text-[10px] tracking-wide text-copper">{member.role}</p>
+          <p className="mt-1 text-xs tracking-wide text-copper">{member.role}</p>
         </div>
       </div>
       <p className="mt-6 flex-1 text-xs leading-relaxed text-mist">{member.quote}</p>
 
       {member.links.length > 0 && (
         <div className="mt-6 flex items-center gap-3 border-t border-copper/15 pt-4">
-          <span className="font-display text-[8px] tracking-[0.2em] text-mist/50 uppercase">
+          <span className="font-display text-xs tracking-[0.2em] text-mist/50 uppercase">
             {linksLabel}
           </span>
           <ul className="flex flex-wrap items-center gap-1.5">

@@ -25,7 +25,7 @@ export async function StoreLinks({ links }: { links: StoreLink[] }) {
             <>
               <Image src={visual.logo} alt="" className="size-14 shrink-0 object-contain" />
               <span className="flex min-w-0 flex-1 flex-col items-start gap-1 text-left">
-                <span className="font-display text-[8px] tracking-[0.26em] text-mist/55 uppercase">
+                <span className="font-display text-xs tracking-[0.26em] text-mist/55 uppercase">
                   {store.url ? t("visit") : t("soon")}
                 </span>
                 <span className="font-display text-base tracking-[0.08em] text-parchment">

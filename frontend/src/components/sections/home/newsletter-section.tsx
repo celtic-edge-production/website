@@ -18,7 +18,7 @@ export async function NewsletterSection() {
             <Blade size={38} />
           </div>
           <h2 className="mb-3 font-display text-4xl text-parchment md:text-5xl">{t("title")}</h2>
-          <p className="mx-auto mb-9 max-w-sm text-sm leading-relaxed text-mist">
+          <p className="mx-auto mb-9 max-w-sm text-base leading-relaxed text-mist">
             {t("description")}
           </p>
         </Reveal>

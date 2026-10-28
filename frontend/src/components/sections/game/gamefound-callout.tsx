@@ -33,7 +33,7 @@ export async function GamefoundCallout({ url }: { url: string }) {
         <div className="relative flex justify-between gap-8 sm:min-h-52 sm:pr-28">
           <div className="max-w-3xl">
             <SectionHeading eyebrow={t("eyebrow")} title={t("title")} size="compact" />
-            <p className="mt-4 max-w-xl text-sm leading-relaxed text-mist">{t("description")}</p>
+            <p className="mt-4 max-w-xl text-base leading-relaxed text-mist">{t("description")}</p>
             <Button asChild className="mt-6 w-full gap-3 sm:w-auto">
               <a href={url} target="_blank" rel="noopener noreferrer">
                 {t("cta")}

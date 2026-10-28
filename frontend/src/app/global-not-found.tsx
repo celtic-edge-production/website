@@ -28,7 +28,7 @@ export default function GlobalNotFound() {
               key={locale}
               href={`/${locale}`}
               hrefLang={locale}
-              className="bg-teal px-6 py-3 font-display text-[11px] tracking-[0.2em] text-ink-deep uppercase chamfer-8 hover:bg-teal-light"
+              className="bg-teal px-6 py-3 font-display text-[13px] tracking-[0.2em] text-ink-deep uppercase chamfer-8 hover:bg-teal-light"
             >
               {locale === "fr" ? "Accueil" : "Home"}
             </a>

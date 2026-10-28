@@ -47,7 +47,7 @@ export function FormField({
     <div>
       <label
         htmlFor={htmlFor}
-        className="mb-2 block font-display text-[10px] tracking-[0.2em] text-mist uppercase"
+        className="mb-2 block font-display text-xs tracking-[0.2em] text-mist uppercase"
       >
         {label}
         {required && (
@@ -57,7 +57,7 @@ export function FormField({
         )}
       </label>
       {children}
-      {hint && <p className="mt-1 text-[10px] text-mist/35">{hint}</p>}
+      {hint && <p className="mt-1 text-xs text-mist/35">{hint}</p>}
       {error && (
         <p id={`${htmlFor}-error`} className="mt-1.5 text-xs text-copper" role="alert">
           {error}
@@ -101,7 +101,7 @@ export function Checkbox({
         </span>
       </label>
       {error && (
-        <p id={`${id}-error`} className="mt-1.5 ml-7 text-[10px] text-copper" role="alert">
+        <p id={`${id}-error`} className="mt-1.5 ml-7 text-xs text-copper" role="alert">
           {error}
         </p>
       )}

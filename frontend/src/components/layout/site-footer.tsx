@@ -53,7 +53,7 @@ export async function SiteFooter() {
           <div>
             <Link href="/" className="group mb-3 inline-flex items-center gap-2.5">
               <Blade size={18} />
-              <span className="font-display text-[11px] tracking-[0.32em] text-parchment uppercase transition-colors group-hover:text-teal">
+              <span className="font-display text-[13px] tracking-[0.32em] text-parchment uppercase transition-colors group-hover:text-teal">
                 {siteConfig.name}
               </span>
             </Link>
@@ -118,17 +118,17 @@ export async function SiteFooter() {
         <LineDivider />
 
         <div className="mt-7 flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <p className="text-[9px] tracking-wide text-mist/28">{t("copyright", { year })}</p>
+          <p className="text-xs tracking-wide text-mist/28">{t("copyright", { year })}</p>
           <div className="flex flex-wrap items-center justify-center gap-5">
             <Link
               href="/mentions-legales"
-              className="text-[9px] tracking-wide text-mist/28 transition-colors hover:text-mist/60"
+              className="text-xs tracking-wide text-mist/28 transition-colors hover:text-mist/60"
             >
               {tNav("legalNotice")}
             </Link>
             <Link
               href="/confidentialite"
-              className="text-[9px] tracking-wide text-mist/28 transition-colors hover:text-mist/60"
+              className="text-xs tracking-wide text-mist/28 transition-colors hover:text-mist/60"
             >
               {tNav("privacy")}
             </Link>

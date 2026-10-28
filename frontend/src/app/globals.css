@@ -113,8 +113,8 @@
 @utility eyebrow {
   font-family: var(--font-display);
   text-transform: uppercase;
-  letter-spacing: 0.3em;
-  font-size: 9px;
+  letter-spacing: 0.2em;
+  font-size: 12px;
 }
 
 /* Séparateurs dégradés cuivre */
