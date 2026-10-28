@@ -5,6 +5,21 @@ packages:
 # Strapi (React 18) et Next.js (React 19) cohabitent : garder le linker isolé par défaut de pnpm
 # (ne pas passer en node-linker=hoisted) pour que chaque app résolve sa propre version de React.
 
+# Next.js importe `react` / `react-dom` dans ses fichiers de types sans les déclarer : pnpm les
+# résout alors via son dossier caché (node_modules/.pnpm/node_modules), qui peut contenir les
+# types React 18 de Strapi → erreurs TypeScript « Two different types with this name exist ».
+# Les déclarer en peers optionnels fait utiliser à Next les types React 19 du frontend.
+packageExtensions:
+  next:
+    peerDependencies:
+      "@types/react": "*"
+      "@types/react-dom": "*"
+    peerDependenciesMeta:
+      "@types/react":
+        optional: true
+      "@types/react-dom":
+        optional: true
+
 # Dépendances autorisées à exécuter leurs scripts d'installation (binaires natifs)
 allowBuilds:
   "@swc/core": true

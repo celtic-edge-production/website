@@ -18,8 +18,8 @@
     "format:check": "turbo run format:check && prettier --check \"*.{json,md,yaml}\" documentation"
   },
   "devDependencies": {
-    "prettier": "^3",
-    "turbo": "^2"
+    "prettier": "^3.9.10",
+    "turbo": "^2.11.10"
   },
   "packageManager": "pnpm@12.9.1",
   "engines": {
