@@ -16,7 +16,7 @@ export async function PartnersMarquee({ partners }: { partners: Partner[] }) {
       aria-label={t("partners")}
       className="overflow-hidden border-y border-copper/10 bg-surface py-16"
     >
-      <p className="mb-8 text-center eyebrow text-mist/40">{t("partners")}</p>
+      <p className="mb-8 text-center eyebrow text-mist/50">{t("partners")}</p>
       <ul className="flex w-max animate-marquee hover:[animation-play-state:paused]">
         {loop.map((partner, i) => {
           const duplicate = i >= partners.length;

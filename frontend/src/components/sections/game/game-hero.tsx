@@ -34,7 +34,7 @@ export async function GameHero({ game }: { game: Game }) {
           ))}
         </div>
         <h1 className="mb-2 font-display text-5xl text-parchment md:text-6xl">{game.title}</h1>
-        <p className="mb-7 max-w-md text-sm text-mist md:text-base">{game.tagline}</p>
+        <p className="mb-7 max-w-md text-base text-mist">{game.tagline}</p>
         <div className="flex flex-wrap items-center gap-3">
           {steam?.url && (
             <Button asChild>
@@ -53,7 +53,7 @@ export async function GameHero({ game }: { game: Game }) {
                 return (
                   <li key={platform} className="flex items-center gap-2">
                     <Icon />
-                    <span className="font-display text-[9px] tracking-widest uppercase">
+                    <span className="font-display text-xs tracking-widest uppercase">
                       {tPlatform(platform)}
                     </span>
                   </li>

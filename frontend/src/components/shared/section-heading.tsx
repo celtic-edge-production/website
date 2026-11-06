@@ -58,7 +58,7 @@ export function SectionHeading({
         {title}
       </Heading>
       {description && (
-        <p className={cn("mt-3 max-w-lg text-sm leading-relaxed text-mist", center && "mx-auto")}>
+        <p className={cn("mt-3 max-w-lg text-base leading-relaxed text-mist", center && "mx-auto")}>
           {description}
         </p>
       )}

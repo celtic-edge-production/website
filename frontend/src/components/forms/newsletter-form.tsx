@@ -94,7 +94,7 @@ export function NewsletterForm({ variant = "compact" }: { variant?: "compact" | 
       <FormMessage message={state.message} />
 
       {full && (
-        <p className="mt-3 text-[9px] leading-relaxed text-mist/32">
+        <p className="mt-3 text-xs leading-relaxed text-mist/32">
           {t.rich("legal", {
             link: (chunks) => (
               <Link

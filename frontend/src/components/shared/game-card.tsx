@@ -43,13 +43,13 @@ export async function GameCard({
         <h3 className="mb-2 font-display text-xl text-parchment transition-colors group-hover:text-teal">
           {game.title}
         </h3>
-        <p className="mb-4 flex-1 text-sm leading-relaxed text-mist">{game.pitch}</p>
+        <p className="mb-4 flex-1 text-base leading-relaxed text-mist">{game.pitch}</p>
         <div className="mb-4 flex flex-wrap gap-1.5">
           {game.tags.map((tag) => (
             <Keyword key={tag}>{tag}</Keyword>
           ))}
         </div>
-        <span className="flex items-center gap-2 font-display text-[10px] tracking-[0.18em] text-teal uppercase">
+        <span className="flex items-center gap-2 font-display text-xs tracking-[0.18em] text-teal uppercase">
           {t("discover")}
           <ArrowRightIcon />
         </span>
@@ -85,7 +85,7 @@ export async function ComingSoonCard({
         {t("projectNumber", { number: String(index).padStart(2, "0") })}
       </p>
       {full && (
-        <p className="mt-3 max-w-[180px] text-[10px] leading-relaxed text-mist/22">
+        <p className="mt-3 max-w-[180px] text-xs leading-relaxed text-mist/22">
           {t("comingSoonDescription")}
         </p>
       )}

@@ -46,7 +46,7 @@ export async function SiteHeader() {
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
         <Link href="/" className="group flex shrink-0 items-center gap-2.5" aria-label={t("home")}>
           <Blade size={20} />
-          <span className="font-display text-[11px] tracking-[0.35em] text-parchment uppercase transition-colors group-hover:text-teal">
+          <span className="font-display text-[13px] tracking-[0.35em] text-parchment uppercase transition-colors group-hover:text-teal">
             Celtic Edge
           </span>
         </Link>

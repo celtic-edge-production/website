@@ -146,7 +146,7 @@ export default async function ArticlePage({ params }: Props) {
         <div className="mt-10">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 font-display text-[10px] tracking-[0.2em] text-mist/45 uppercase transition-colors hover:text-teal"
+            className="inline-flex items-center gap-2 font-display text-xs tracking-[0.2em] text-mist/45 uppercase transition-colors hover:text-teal"
           >
             <ArrowLeftIcon />
             {t("back")}

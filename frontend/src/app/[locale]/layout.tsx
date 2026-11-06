@@ -5,7 +5,7 @@ import * as rootParams from "next/root-params";
 import { FilmGrain } from "@/components/brand/ornaments";
 import { SiteFooter } from "@/components/layout/site-footer";
 import { SiteHeader } from "@/components/layout/site-header";
-import { cinzel, inter } from "@/fonts";
+import { caesar, lato } from "@/fonts";
 import { getClientMessages } from "@/i18n/client-messages";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { env } from "@/lib/env";
@@ -60,7 +60,7 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
     <html
       lang={locale}
       data-scroll-behavior="smooth"
-      className={`${cinzel.variable} ${inter.variable}`}
+      className={`${caesar.variable} ${lato.variable}`}
     >
       <body className="flex min-h-svh flex-col">
         <a

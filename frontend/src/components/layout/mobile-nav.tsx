@@ -30,9 +30,9 @@ export function MobileNav({
   }, [pathname]);
 
   const itemClass =
-    "block py-2.5 font-display text-[10px] tracking-widest text-mist/65 uppercase transition-colors hover:text-teal";
+    "block py-2.5 font-display text-xs tracking-widest text-mist/65 uppercase transition-colors hover:text-teal";
   const rowClass =
-    "flex w-full items-center justify-between border-b border-parchment/5 py-3.5 font-display text-[11px] tracking-[0.22em] text-mist uppercase";
+    "flex w-full items-center justify-between border-b border-parchment/5 py-3.5 font-display text-[13px] tracking-[0.22em] text-mist uppercase";
 
   return (
     <details ref={menuRef} className="group/menu lg:hidden">

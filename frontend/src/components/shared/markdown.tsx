@@ -23,7 +23,7 @@ export function MarkdownContent({
   return (
     <div
       className={cn(
-        "text-sm leading-relaxed text-mist",
+        "text-base leading-relaxed text-mist",
         // Chapô : premier paragraphe de l'article mis en avant
         article && "[&>p:first-child]:mb-6 [&>p:first-child]:text-base",
         className,
@@ -88,7 +88,7 @@ export function MarkdownContent({
             </div>
           ),
           th: ({ children }) => (
-            <th className="border-b border-copper/30 px-3 py-2 font-display text-[10px] tracking-[0.18em] text-parchment uppercase">
+            <th className="border-b border-copper/30 px-3 py-2 font-display text-xs tracking-[0.18em] text-parchment uppercase">
               {children}
             </th>
           ),

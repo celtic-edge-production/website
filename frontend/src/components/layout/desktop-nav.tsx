@@ -20,7 +20,7 @@ export function DesktopNav({ entries, label }: { entries: NavEntry[]; label: str
       {entries.map((entry) => {
         const active = isActivePath(pathname, entry.match);
         const triggerClass = cn(
-          "relative flex items-center gap-1.5 font-display text-[10px] tracking-[0.22em] uppercase transition-colors duration-200",
+          "relative flex items-center gap-1.5 font-display text-xs tracking-[0.22em] uppercase transition-colors duration-200",
           active ? "text-teal" : "text-mist hover:text-parchment",
         );
 
@@ -52,7 +52,7 @@ export function DesktopNav({ entries, label }: { entries: NavEntry[]; label: str
                     )}
                     <Link
                       href={item.href}
-                      className="flex items-center px-4 py-2.5 font-display text-[10px] tracking-[0.18em] whitespace-nowrap text-mist uppercase transition-colors hover:bg-teal/5 hover:text-teal"
+                      className="flex items-center px-4 py-2.5 font-display text-xs tracking-[0.18em] whitespace-nowrap text-mist uppercase transition-colors hover:bg-teal/5 hover:text-teal"
                     >
                       {item.label}
                     </Link>

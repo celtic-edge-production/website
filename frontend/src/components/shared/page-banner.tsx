@@ -26,7 +26,7 @@ export function PageBanner({
         )}
         <h1 className="font-display text-4xl text-parchment md:text-5xl">{title}</h1>
         {description && (
-          <p className="mx-auto mt-4 max-w-xl text-sm leading-relaxed text-mist">{description}</p>
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-mist">{description}</p>
         )}
       </Container>
     </header>

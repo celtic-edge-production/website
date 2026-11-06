@@ -4,7 +4,7 @@ import { useState } from "react";
 import { LinkIcon, SocialIcon } from "@/components/brand/icons";
 
 const shareClass =
-  "chamfer-5 flex items-center gap-2 border border-copper/16 px-3 py-2 font-display text-[9px] tracking-widest text-mist/55 uppercase transition-colors hover:text-parchment";
+  "chamfer-5 flex items-center gap-2 border border-copper/16 px-3 py-2 font-display text-xs tracking-widest text-mist/55 uppercase transition-colors hover:text-parchment";
 
 /** Partage d'article : liens d'intention X / Bluesky (sans JS) + copie du lien (JS). */
 export function ShareLinks({

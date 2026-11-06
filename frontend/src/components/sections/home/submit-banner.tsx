@@ -25,7 +25,7 @@ export async function SubmitBanner() {
             {t("eyebrow")}
           </Eyebrow>
           <h2 className="mb-4 font-display text-3xl text-parchment md:text-4xl">{t("title")}</h2>
-          <p className="mx-auto mb-8 max-w-xl text-sm leading-relaxed text-mist">
+          <p className="mx-auto mb-8 max-w-xl text-base leading-relaxed text-mist">
             {t("description")}
           </p>
           <Button asChild>
@@ -40,7 +40,7 @@ export async function SubmitBanner() {
             <div className="flex items-start gap-4">
               <QuestionIcon className="mt-0.5 shrink-0 text-copper/60" />
               <div>
-                <p className="mb-0.5 font-display text-[10px] tracking-[0.18em] text-mist/55 uppercase">
+                <p className="mb-0.5 font-display text-xs tracking-[0.18em] text-mist/55 uppercase">
                   {t("faqTitle")}
                 </p>
                 <p className="max-w-sm text-xs leading-relaxed text-mist/38">

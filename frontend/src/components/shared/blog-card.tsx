@@ -29,7 +29,7 @@ export async function BlogCard({ article }: { article: Article }) {
       <div className="flex flex-1 flex-col p-5">
         <time
           dateTime={article.publishedAt}
-          className="mb-2.5 font-display text-[9px] tracking-[0.22em] text-mist/40 uppercase"
+          className="mb-2.5 font-display text-xs tracking-[0.22em] text-mist/50 uppercase"
         >
           {format.dateTime(new Date(article.publishedAt), { dateStyle: "medium" })}
         </time>
@@ -37,7 +37,7 @@ export async function BlogCard({ article }: { article: Article }) {
           {article.title}
         </h3>
         <p className="flex-1 text-xs leading-relaxed text-mist">{article.excerpt}</p>
-        <span className="mt-5 flex items-center gap-2 font-display text-[10px] tracking-[0.15em] text-teal uppercase">
+        <span className="mt-5 flex items-center gap-2 font-display text-xs tracking-[0.15em] text-teal uppercase">
           {t("readArticle")}
           <ArrowRightIcon />
         </span>

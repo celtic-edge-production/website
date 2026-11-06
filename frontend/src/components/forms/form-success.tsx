@@ -19,7 +19,7 @@ export function FormSuccess({
         <Blade size={32} />
       </div>
       <h2 className="mb-3 font-display text-2xl text-parchment">{title}</h2>
-      <div className="mx-auto max-w-sm text-sm leading-relaxed text-mist">{children}</div>
+      <div className="mx-auto max-w-sm text-base leading-relaxed text-mist">{children}</div>
       {action && <div className="mt-7">{action}</div>}
     </div>
   );

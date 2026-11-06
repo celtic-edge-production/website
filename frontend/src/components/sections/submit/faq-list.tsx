@@ -61,7 +61,7 @@ export function FaqList({
               key={cat.value}
               active={category === cat.value}
               onClick={() => setCategory(cat.value)}
-              className="px-3.5 text-[9px] tracking-[0.2em] chamfer-5"
+              className="px-3.5 text-xs tracking-[0.2em] chamfer-5"
             >
               {cat.label}
             </Chip>
@@ -99,7 +99,7 @@ export function FaqList({
         </div>
       ) : (
         <div className="max-w-3xl py-14 text-center" role="status">
-          <p className="font-display text-[10px] tracking-[0.28em] text-mist/30 uppercase">
+          <p className="font-display text-xs tracking-[0.28em] text-mist/30 uppercase">
             {labels.empty}
           </p>
           <button
@@ -108,7 +108,7 @@ export function FaqList({
               setQuery("");
               setCategory("all");
             }}
-            className="mt-4 font-display text-[10px] tracking-[0.18em] text-teal/60 uppercase transition-colors hover:text-teal"
+            className="mt-4 font-display text-xs tracking-[0.18em] text-teal/60 uppercase transition-colors hover:text-teal"
           >
             {labels.reset}
           </button>

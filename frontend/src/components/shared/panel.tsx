@@ -34,7 +34,7 @@ export function PanelTitle({
   return (
     <Heading
       className={cn(
-        "mb-4 font-display text-[10px] tracking-[0.22em] text-copper uppercase",
+        "mb-4 font-display text-xs tracking-[0.22em] text-copper uppercase",
         className,
       )}
       {...props}

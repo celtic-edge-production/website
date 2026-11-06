@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 const frameClass = "aspect-video w-full chamfer-10";
 const placeholderClass = cn(
   frameClass,
-  "flex items-center justify-center gap-2 border border-copper/18 bg-surface font-display text-[10px] tracking-[0.2em] uppercase",
+  "flex items-center justify-center gap-2 border border-copper/18 bg-surface font-display text-xs tracking-[0.2em] uppercase",
 );
 
 /** Présentation du jeu (Markdown) + lecteur de la bande-annonce (YouTube / Vimeo intégré). */

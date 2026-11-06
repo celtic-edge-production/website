@@ -41,7 +41,7 @@ export async function HomeHero() {
               accent: (chunks) => <em className="text-teal not-italic">{chunks}</em>,
             })}
           </h1>
-          <p className="mb-11 max-w-lg animate-fade-up text-sm leading-relaxed text-mist [animation-delay:0.55s] md:text-base">
+          <p className="mb-11 max-w-lg animate-fade-up text-base leading-relaxed text-mist [animation-delay:0.55s]">
             {t("description")}
           </p>
           <div className="flex animate-fade-up flex-wrap gap-4 [animation-delay:0.72s]">
@@ -57,7 +57,7 @@ export async function HomeHero() {
           aria-hidden="true"
           className="absolute right-5 bottom-10 flex animate-fade-up items-center gap-2 [animation-delay:1s] sm:right-8"
         >
-          <span className="font-display text-[8px] tracking-[0.35em] text-copper/78 uppercase">
+          <span className="font-display text-xs tracking-[0.35em] text-copper/78 uppercase">
             Scroll
           </span>
           <div className="h-7 w-px bg-linear-to-b from-copper/72 to-transparent" />

@@ -9,7 +9,7 @@ L'intégration reprend la maquette Figma Make « Celtic Edge » (thème sombre u
 frontend/src/
 ├── app/[locale]/              pages (une arborescence par langue, noms de dossiers = routes internes FR)
 ├── assets/                    images importées statiquement (logos boutiques, Gamefound, visuels de jeu)
-├── fonts/                     Cinzel + Inter auto-hébergées (next/font/local, licence OFL)
+├── fonts/                     Caesar Dressing + Lato auto-hébergées (next/font/local, licence OFL)
 ├── config/                    site.ts (e-mails, réseaux), stores.ts (identité visuelle des boutiques)
 ├── content/                   couche de contenu éditorial (voir plus bas)
 ├── components/
@@ -39,8 +39,8 @@ Définie dans `src/app/globals.css` :
 | `mist`                | `#9AA5A0`             | texte secondaire              |
 | `teal` / `teal-light` | `#4FA89A` / `#5BBCAE` | accent principal, survol      |
 | `copper`              | `#B8703F`             | accent secondaire, bordures   |
-| `font-display`        | Cinzel                | titres, libellés en capitales |
-| `font-sans`           | Inter                 | texte courant                 |
+| `font-display`        | Caesar Dressing       | titres, libellés en capitales |
+| `font-sans`           | Lato                  | texte courant                 |
 
 Ces couleurs sont aussi mappées sur les tokens shadcn (`primary` = teal, `background` = ink…) : un
 composant shadcn ajouté avec la CLI prend directement la charte.
@@ -48,7 +48,7 @@ composant shadcn ajouté avec la CLI prend directement la charte.
 Utilitaires propres à la charte :
 
 - `chamfer-{n}` — coins biseautés (haut-gauche / bas-droit) de `n` px, ex. `chamfer-8`
-- `eyebrow` — sur-titre Cinzel en capitales espacées
+- `eyebrow` — sur-titre Caesar Dressing en capitales espacées
 - `rule-copper` — filet horizontal dégradé cuivre
 - `animate-fade-up`, `animate-marquee` — animations du hero et du bandeau partenaires
 

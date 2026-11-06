@@ -24,13 +24,13 @@ textes dans `messages/*.json` → `Emails`, actions dans `src/actions/`.
 ## Direction artistique
 
 Les e-mails reprennent la charte du site (`src/lib/mail/templates.ts`) : fond encre, carte
-« surface » bordée de cuivre, sur-titre cuivre encadré de filets, titres Cinzel, séparateur à
+« surface » bordée de cuivre, sur-titre cuivre encadré de filets, titres Caesar Dressing, séparateur à
 losange, bouton sarcelle, emblème Blade en en-tête (`public/email/blade.png`, chargé depuis
 `NEXT_PUBLIC_SITE_URL` : il n'apparaît pas dans les e-mails envoyés depuis un poste local).
 
 Limites propres aux clients mail :
 
-- **Polices** : Cinzel et Inter s'affichent dans Apple Mail, iOS et Thunderbird ; Gmail et Outlook
+- **Polices** : Caesar Dressing et Lato s'affichent dans Apple Mail, iOS et Thunderbird ; Gmail et Outlook
   utilisent les polices de repli (Georgia pour les titres, Arial pour le texte).
 - **Coins biseautés** (`chamfer`) : non reproduits (aucun client mail fiable ne gère `clip-path`) ;
   boutons et cartes sont à angles droits.
