@@ -6,7 +6,7 @@ import localFont from "next/font/local";
  */
 export const cinzel = localFont({
   src: "./cinzel-latin-wght-normal.woff2",
-  weight: "400 900",
+  weight: "600 900",
   style: "normal",
   display: "swap",
   variable: "--font-cinzel",

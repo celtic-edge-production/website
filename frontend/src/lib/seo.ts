@@ -68,6 +68,7 @@ export function buildPageMetadata({
 /** Image de partage Open Graph à partir d'une image de contenu. */
 export function shareImage(image: ImageAsset | null | undefined): PageMetadataInput["image"] {
   if (!image) return null;
-  const url = typeof image.src === "string" ? image.src : image.src.src;
+  // URL publique : lue par les réseaux sociaux et les moteurs, pas par le serveur du site
+  const url = image.href ?? (typeof image.src === "string" ? image.src : image.src.src);
   return { url, alt: image.alt, width: image.width, height: image.height };
 }

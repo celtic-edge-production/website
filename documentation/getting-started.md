@@ -1,5 +1,9 @@
 # Démarrage
 
+> **Le plus simple : Docker.** `docker compose up`, sans installer Node ni pnpm, contenu de
+> démonstration et tokens créés automatiquement : voir [docker.md](./docker.md#développement).
+> Cette page décrit l'installation sans Docker.
+
 ## Prérequis
 
 - **Node.js 22** (voir `.nvmrc`)

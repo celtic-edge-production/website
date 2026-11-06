@@ -2,6 +2,7 @@ export {
   StrapiError,
   STRAPI_CACHE_TAG,
   getStrapiMediaUrl,
+  getStrapiPublicMediaUrl,
   strapiFetch,
   strapiFetchAll,
 } from "./client";

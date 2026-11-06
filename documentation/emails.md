@@ -127,19 +127,19 @@ gabarit `articleAnnouncementMail` dans `src/lib/mail/templates.ts`.
 
 ### Variables (`frontend/.env.local`, et environnement du serveur en production)
 
-| Variable                    | Rôle                                                                 | Défaut                  |
-| --------------------------- | -------------------------------------------------------------------- | ----------------------- |
-| `MAILJET_API_KEY`           | Clé API Mailjet                                                      | —                       |
-| `MAILJET_SECRET_KEY`        | Clé secrète Mailjet                                                  | —                       |
-| `MAIL_FROM_EMAIL`           | Expéditeur (adresse du domaine validé dans Mailjet)                  | `bonjour@celticedge.fr` |
-| `MAIL_FROM_NAME`            | Nom de l'expéditeur                                                  | `Celtic Edge`           |
-| `MAIL_STUDIO_TO`            | Boîte qui reçoit les messages de contact et les projets              | `bonjour@celticedge.fr` |
-| `MAILJET_LIST_OFFERS_ID`    | Liste « Offres »                                                     | —                       |
-| `MAILJET_LIST_NEWS_ID`      | Liste « Actualités »                                                 | —                       |
-| `NEWSLETTER_TOKEN_SECRET`   | Signature des liens de confirmation (32 caractères min., secret)     | —                       |
-| `NEWSLETTER_WEBHOOK_SECRET` | Secret du webhook « article publié » (vide : annonces désactivées)   | —                       |
-| `STRAPI_ADMIN_URL`          | URL publique de Strapi (lien « projet soumis », images des annonces) | `STRAPI_URL`            |
-| `MAILJET_SANDBOX`           | `true` : Mailjet valide les envois sans les distribuer (tests)       | `false`                 |
+| Variable                    | Rôle                                                               | Défaut                  |
+| --------------------------- | ------------------------------------------------------------------ | ----------------------- |
+| `MAILJET_API_KEY`           | Clé API Mailjet                                                    | —                       |
+| `MAILJET_SECRET_KEY`        | Clé secrète Mailjet                                                | —                       |
+| `MAIL_FROM_EMAIL`           | Expéditeur (adresse du domaine validé dans Mailjet)                | `bonjour@celticedge.fr` |
+| `MAIL_FROM_NAME`            | Nom de l'expéditeur                                                | `Celtic Edge`           |
+| `MAIL_STUDIO_TO`            | Boîte qui reçoit les messages de contact et les projets            | `bonjour@celticedge.fr` |
+| `MAILJET_LIST_OFFERS_ID`    | Liste « Offres »                                                   | —                       |
+| `MAILJET_LIST_NEWS_ID`      | Liste « Actualités »                                               | —                       |
+| `NEWSLETTER_TOKEN_SECRET`   | Signature des liens de confirmation (32 caractères min., secret)   | —                       |
+| `NEWSLETTER_WEBHOOK_SECRET` | Secret du webhook « article publié » (vide : annonces désactivées) | —                       |
+| `STRAPI_ADMIN_URL`          | URL publique de Strapi (lien « projet soumis », images, médias)    | `STRAPI_URL`            |
+| `MAILJET_SANDBOX`           | `true` : Mailjet valide les envois sans les distribuer (tests)     | `false`                 |
 
 Changer `NEWSLETTER_TOKEN_SECRET` invalide les liens de confirmation déjà envoyés (48 h au plus).
 

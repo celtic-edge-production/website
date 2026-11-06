@@ -13,6 +13,13 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(import.meta.dirname, ".."),
   poweredByHeader: false,
 
+  // Docker Desktop (Windows, macOS) : les modifications de fichiers du dépôt monté n'arrivent pas
+  // toujours jusqu'au conteneur → scrutation périodique, activée par compose.yaml
+  // (NEXT_WATCH_POLL_MS). Hors Docker : surveillance native, plus économe.
+  ...(Number(process.env.NEXT_WATCH_POLL_MS) > 0
+    ? { watchOptions: { pollIntervalMs: Number(process.env.NEXT_WATCH_POLL_MS) } }
+    : {}),
+
   cacheComponents: true,
   partialPrefetching: true,
   reactCompiler: true,

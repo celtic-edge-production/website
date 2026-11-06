@@ -1,5 +1,8 @@
 # Déploiement
 
+> **Recommandé : Docker** — `compose.prod.yaml` (HTTPS automatique, PostgreSQL, sauvegardes) :
+> voir [docker.md](./docker.md). Cette page décrit le déploiement sans Docker.
+
 ## Ordre de build
 
 Strapi doit être **démarré et accessible** pendant le build du frontend (le contenu est lu à ce moment-là).
@@ -22,7 +25,8 @@ Le script `postbuild` y copie `public/` et `.next/static/`. Pour déployer, il s
 
 Variables d'exécution (en plus du build) : `STRAPI_URL` et `STRAPI_API_TOKEN` — nécessaires aux rendus
 à la demande (pages 404, revalidation) —, `STRAPI_WRITE_TOKEN` (soumission de projet), les variables e-mail (`MAILJET_*`, `MAIL_*`,
-`NEWSLETTER_TOKEN_SECRET`, `STRAPI_ADMIN_URL` — voir [emails.md](./emails.md)) et `REVALIDATE_SECRET`
+`NEWSLETTER_TOKEN_SECRET` — voir [emails.md](./emails.md)), `STRAPI_ADMIN_URL` (URL publique de
+Strapi, si `STRAPI_URL` est une adresse interne : liens vers les médias, images de partage) et `REVALIDATE_SECRET`
 si webhook. Si Strapi n'est joignable que par une IP privée (réseau Docker interne), définir aussi
 `IMAGES_ALLOW_LOCAL_IP=true` **au build** pour que `next/image` accepte de l'optimiser.
 

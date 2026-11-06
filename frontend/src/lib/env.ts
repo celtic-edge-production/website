@@ -27,7 +27,10 @@ export const env = {
   siteUrl: readUrl("NEXT_PUBLIC_SITE_URL", "http://localhost:3000"),
   /** Secret du webhook Strapi → revalidation à la demande (optionnel) */
   revalidateSecret: process.env.REVALIDATE_SECRET || undefined,
-  /** URL publique de l'admin Strapi (lien vers un projet soumis dans le mail au studio) */
+  /**
+   * URL publique de Strapi, vue par le navigateur : liens vers les médias, images de partage,
+   * e-mails (lien « projet soumis », couvertures). Différente de `strapiUrl` si celle-ci est interne.
+   */
   strapiAdminUrl: readUrl("STRAPI_ADMIN_URL", process.env.STRAPI_URL || "http://localhost:1337"),
 
   /** Envoi d'e-mails (Mailjet) — voir documentation/emails.md */

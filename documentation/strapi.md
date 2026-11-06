@@ -154,7 +154,8 @@ Permet de mettre à jour le site après une modification de contenu, sans rebuil
 
 1. Frontend : définir `REVALIDATE_SECRET` (valeur aléatoire)
 2. Strapi → **Settings → Webhooks → Create new webhook**
-   - URL : `https://<site>/api/revalidate`
+   - URL : `https://<site>/api/revalidate` (avec Docker en production : `http://frontend:3000/api/revalidate`,
+     voir [docker.md](./docker.md#webhooks-strapi))
    - Header : `x-revalidate-secret` = la même valeur
    - Events : Entry _create / update / delete / publish / unpublish_, Media _create / update / delete_
 3. Après un événement, la visite suivante d'une page reçoit encore l'ancienne version pendant

@@ -1,0 +1,107 @@
+# Environnement de PRODUCTION (VPS) — voir documentation/docker.md
+#
+#   docker compose -f compose.prod.yaml --env-file .env.production up -d --build
+#
+# Caddy (HTTPS automatique) → site Next.js (SITE_DOMAIN) et Strapi (ADMIN_DOMAIN) ;
+# PostgreSQL et les médias sur des volumes persistants. Seuls les ports 80/443 sont exposés.
+
+name: celtic-edge
+
+services:
+  postgres:
+    image: postgres:17-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: strapi
+      POSTGRES_USER: strapi
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?POSTGRES_PASSWORD manquant dans .env.production}
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U strapi -d strapi"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+
+  strapi:
+    build:
+      context: .
+      dockerfile: docker/backend.Dockerfile
+    image: celtic-edge-backend:latest
+    restart: unless-stopped
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      HOST: 0.0.0.0
+      PORT: 1337
+      PUBLIC_URL: https://${ADMIN_DOMAIN:?ADMIN_DOMAIN manquant dans .env.production}
+      IS_PROXIED: "true"
+      APP_KEYS: ${APP_KEYS:?APP_KEYS manquant}
+      API_TOKEN_SALT: ${API_TOKEN_SALT:?API_TOKEN_SALT manquant}
+      ADMIN_JWT_SECRET: ${ADMIN_JWT_SECRET:?ADMIN_JWT_SECRET manquant}
+      TRANSFER_TOKEN_SALT: ${TRANSFER_TOKEN_SALT:?TRANSFER_TOKEN_SALT manquant}
+      JWT_SECRET: ${JWT_SECRET:?JWT_SECRET manquant}
+      ENCRYPTION_KEY: ${ENCRYPTION_KEY:?ENCRYPTION_KEY manquant}
+      DATABASE_CLIENT: postgres
+      DATABASE_HOST: postgres
+      DATABASE_PORT: 5432
+      DATABASE_NAME: strapi
+      DATABASE_USERNAME: strapi
+      DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
+    volumes:
+      - strapi_uploads:/app/backend/public/uploads
+
+  frontend:
+    build:
+      context: .
+      dockerfile: docker/frontend.Dockerfile
+    image: celtic-edge-frontend:latest
+    restart: unless-stopped
+    depends_on:
+      strapi:
+        condition: service_healthy
+    environment:
+      # Strapi sur le réseau interne (build + rendus à la demande) ; adresse publique pour le navigateur
+      STRAPI_URL: http://strapi:1337
+      STRAPI_ADMIN_URL: https://${ADMIN_DOMAIN}
+      NEXT_PUBLIC_SITE_URL: https://${SITE_DOMAIN:?SITE_DOMAIN manquant dans .env.production}
+      # Strapi sur une IP privée (réseau Docker) : autoriser next/image à l'optimiser
+      IMAGES_ALLOW_LOCAL_IP: "true"
+      STRAPI_API_TOKEN: ${STRAPI_API_TOKEN:-}
+      STRAPI_WRITE_TOKEN: ${STRAPI_WRITE_TOKEN:-}
+      REVALIDATE_SECRET: ${REVALIDATE_SECRET:-}
+      MAILJET_API_KEY: ${MAILJET_API_KEY:-}
+      MAILJET_SECRET_KEY: ${MAILJET_SECRET_KEY:-}
+      MAIL_FROM_EMAIL: ${MAIL_FROM_EMAIL:-}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-}
+      MAIL_STUDIO_TO: ${MAIL_STUDIO_TO:-}
+      MAILJET_LIST_OFFERS_ID: ${MAILJET_LIST_OFFERS_ID:-}
+      MAILJET_LIST_NEWS_ID: ${MAILJET_LIST_NEWS_ID:-}
+      NEWSLETTER_TOKEN_SECRET: ${NEWSLETTER_TOKEN_SECRET:-}
+      NEWSLETTER_WEBHOOK_SECRET: ${NEWSLETTER_WEBHOOK_SECRET:-}
+      MAILJET_SANDBOX: ${MAILJET_SANDBOX:-false}
+
+  caddy:
+    image: caddy:2-alpine
+    restart: unless-stopped
+    depends_on:
+      - strapi
+      - frontend
+    ports:
+      - "80:80"
+      - "443:443"
+      - "443:443/udp"
+    environment:
+      SITE_DOMAIN: ${SITE_DOMAIN}
+      ADMIN_DOMAIN: ${ADMIN_DOMAIN}
+    volumes:
+      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
+      - caddy_data:/data
+      - caddy_config:/config
+
+volumes:
+  postgres_data:
+  strapi_uploads:
+  caddy_data:
+  caddy_config:

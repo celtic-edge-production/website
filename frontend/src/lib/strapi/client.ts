@@ -106,9 +106,27 @@ export async function strapiFetchAll<T>(
   }
 }
 
-/** Convertit une URL de média Strapi (souvent relative, ex. `/uploads/x.webp`) en URL absolue. */
+/**
+ * Convertit une URL de média Strapi (souvent relative, ex. `/uploads/x.webp`) en URL absolue,
+ * sur l'adresse **interne** de Strapi (`STRAPI_URL`) : pour `next/image`, dont le serveur
+ * télécharge lui-même l'image.
+ */
 export function getStrapiMediaUrl(url: string | null | undefined): string | null {
+  return absoluteMediaUrl(url, env.strapiUrl);
+}
+
+/**
+ * Même chose sur l'adresse **publique** de Strapi (`STRAPI_ADMIN_URL`) : pour tout ce que le
+ * navigateur ou un service externe ouvre directement (liens vers l'image, kit presse, images de
+ * partage Open Graph / JSON-LD). Différente de `STRAPI_URL` quand Strapi n'est joignable par le
+ * site que sur un réseau interne (Docker : `http://strapi:1337`).
+ */
+export function getStrapiPublicMediaUrl(url: string | null | undefined): string | null {
+  return absoluteMediaUrl(url, env.strapiAdminUrl);
+}
+
+function absoluteMediaUrl(url: string | null | undefined, base: string): string | null {
   if (!url) return null;
   if (/^https?:\/\//.test(url) || url.startsWith("//")) return url;
-  return `${env.strapiUrl}${url}`;
+  return `${base}${url}`;
 }

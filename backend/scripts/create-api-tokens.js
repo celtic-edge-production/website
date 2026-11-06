@@ -78,10 +78,12 @@ withStrapi(async (strapi) => {
   }
 
   if (lines.length > 0) {
-    console.log('\nÀ copier dans frontend/.env (ou .env.local) :\n');
+    console.log(
+      '\nÀ copier dans frontend/.env.local (ou dans .env.production en production Docker) :\n'
+    );
     console.log(lines.join('\n'));
   } else {
-    console.log('\nAucun changement à faire dans frontend/.env.');
+    console.log('\nAucun changement à faire dans frontend/.env.local / .env.production.');
   }
   console.log('');
 }).catch((error) => {

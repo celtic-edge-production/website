@@ -12,6 +12,18 @@ Outillage : **pnpm workspaces** + **Turborepo**, Node.js ≥ 22.
 
 ## Démarrage rapide
 
+### Avec Docker (recommandé)
+
+```bash
+docker compose up                    # site http://localhost:3000 · admin http://localhost:1337/admin
+```
+
+Aucune installation de Node.js ni de pnpm ; contenu de démonstration, compte admin et tokens créés
+au premier lancement. Production (VPS, HTTPS) : `compose.prod.yaml`. Détails :
+[`documentation/docker.md`](./documentation/docker.md).
+
+### Sans Docker
+
 ```bash
 corepack enable                      # active la version de pnpm figée dans package.json
 pnpm install

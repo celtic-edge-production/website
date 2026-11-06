@@ -63,6 +63,7 @@ Avec Cache Components activé, **le build échoue** si une page devient dynamiqu
 │   │   ├── bootstrap/           logique exécutée au démarrage (création des langues)
 │   │   └── index.ts
 │   └── types/generated/         types TS générés par Strapi (versionnés)
+├── docker/                      Dockerfiles (dev, frontend, backend), scripts, Caddyfile — voir docker.md
 ├── frontend/                    Next.js 16
 │   ├── messages/                textes d'interface (fr.json, en.json)
 │   ├── scripts/                 scripts de build (copie des assets standalone)

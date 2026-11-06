@@ -8,8 +8,9 @@ import type { ImageAsset } from "@/content";
 
 export type GalleryImage = ImageAsset;
 
+/** Lien vers l'image en grand (sans JavaScript) : URL publique, pas l'adresse interne de Strapi. */
 const imageHref = (image: GalleryImage) =>
-  typeof image.src === "string" ? image.src : image.src.src;
+  image.href ?? (typeof image.src === "string" ? image.src : image.src.src);
 
 /**
  * Galerie avec visionneuse plein écran (`<dialog>` natif : focus piégé, Échap et fond gérés par

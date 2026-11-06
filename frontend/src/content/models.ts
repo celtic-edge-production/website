@@ -3,6 +3,7 @@ import type { StaticImageData } from "next/image";
 import { markdownToText, slugify } from "@/lib/markdown";
 import {
   getStrapiMediaUrl,
+  getStrapiPublicMediaUrl,
   type SharedSeo,
   type StrapiArticle,
   type StrapiFaqItem,
@@ -20,8 +21,10 @@ import {
  */
 
 export interface ImageAsset {
-  /** URL absolue (média Strapi) ou image importée localement */
+  /** URL absolue (média Strapi, adresse interne) ou image importée localement — pour `next/image` */
   src: string | StaticImageData;
+  /** URL publique de l'image (liens, partage) ; absente pour une image importée localement */
+  href?: string;
   alt: string;
   width?: number;
   height?: number;
@@ -183,6 +186,7 @@ export function toImage(
   if (!media || !src) return null;
   return {
     src,
+    href: getStrapiPublicMediaUrl(media.url) ?? undefined,
     alt: media.alternativeText || fallbackAlt,
     width: media.width ?? undefined,
     height: media.height ?? undefined,
@@ -252,7 +256,7 @@ export function toGame(game: StrapiGame): Game {
     platforms: (["pc", "console", "mobile"] as const).filter((p) => platforms.includes(p)),
     trailer: toTrailer(game.trailerUrl),
     gamefoundUrl: game.gamefoundUrl || null,
-    pressKitUrl: getStrapiMediaUrl(game.pressKit?.url),
+    pressKitUrl: getStrapiPublicMediaUrl(game.pressKit?.url),
     storeLinks,
     features: (game.features ?? []).map(({ title, description }) => ({ title, description })),
     gallery: (game.gallery ?? [])

@@ -1,0 +1,26 @@
+# Reverse proxy de production (service `caddy` de compose.prod.yaml).
+# Certificats HTTPS Let's Encrypt automatiques : les enregistrements DNS de SITE_DOMAIN et
+# ADMIN_DOMAIN doivent pointer vers le serveur, ports 80 et 443 ouverts.
+
+{$SITE_DOMAIN} {
+	encode zstd gzip
+	# Soumission de projet : 3 pièces jointes de 10 Mo (limite des Server Actions : 32 Mo)
+	request_body {
+		max_size 32MB
+	}
+	reverse_proxy frontend:3000
+}
+
+# Redirection www → domaine principal (nécessite aussi un enregistrement DNS « www »).
+www.{$SITE_DOMAIN} {
+	redir https://{$SITE_DOMAIN}{uri} permanent
+}
+
+# Administration Strapi + médias (/uploads) + webhooks
+{$ADMIN_DOMAIN} {
+	encode zstd gzip
+	request_body {
+		max_size 200MB
+	}
+	reverse_proxy strapi:1337
+}
