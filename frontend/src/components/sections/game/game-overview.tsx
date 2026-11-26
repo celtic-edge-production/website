@@ -9,7 +9,7 @@ import { cn } from "@/lib/utils";
 const frameClass = "aspect-video w-full chamfer-10";
 const placeholderClass = cn(
   frameClass,
-  "flex items-center justify-center gap-2 border border-copper/18 bg-surface font-display text-xs tracking-[0.2em] uppercase",
+  "flex items-center justify-center gap-2 border-2 border-copper/18 bg-surface font-display text-xs tracking-[0.2em] uppercase",
 );
 
 /** Présentation du jeu (Markdown) + lecteur de la bande-annonce (YouTube / Vimeo intégré). */
@@ -28,7 +28,7 @@ export async function GameOverview({ game }: { game: Game }) {
         </div>
         <div className="flex items-center justify-center">
           {trailer?.embedUrl ? (
-            <div className={cn(frameClass, "overflow-hidden border border-copper/24 bg-ink")}>
+            <div className={cn(frameClass, "overflow-hidden border-2 border-copper/24 bg-ink")}>
               <iframe
                 src={trailer.embedUrl}
                 title={t("trailerTitle", { title: game.title })}

@@ -13,7 +13,7 @@ export function FormSuccess({
   return (
     <div
       role="status"
-      className="border border-teal/28 bg-teal/4 px-8 py-12 text-center chamfer-12"
+      className="border-2 border-teal/28 bg-teal/4 px-8 py-12 text-center chamfer-12"
     >
       <div className="mb-5 flex justify-center">
         <Blade size={32} />

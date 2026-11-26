@@ -30,7 +30,7 @@ export async function SubmitAside() {
         <ol className="space-y-4">
           {steps.map((key, i) => (
             <li key={key} className="flex items-start gap-3">
-              <span className="flex size-5 shrink-0 items-center justify-center border border-teal/28 font-display text-xs text-teal chamfer-3">
+              <span className="flex size-5 shrink-0 items-center justify-center border-2 border-teal/28 font-display text-xs text-teal chamfer-3">
                 {i + 1}
               </span>
               <span className="text-xs leading-relaxed text-mist">{t(`steps.${key}`)}</span>
@@ -41,7 +41,7 @@ export async function SubmitAside() {
 
       <Link
         href={withHash("/soumettre", "faq")}
-        className="group flex w-full items-center justify-between gap-3 border border-teal/14 bg-teal/[0.025] p-4 text-left text-teal transition-colors chamfer-8"
+        className="group flex w-full items-center justify-between gap-3 border-2 border-teal/14 bg-teal/[0.025] p-4 text-left text-teal transition-colors chamfer-8"
       >
         <span>
           <span className="mb-0.5 block font-display text-xs tracking-[0.18em] text-teal/70 uppercase transition-colors group-hover:text-teal">

@@ -147,7 +147,7 @@ export function SubmitForm() {
         </span>
         <label
           htmlFor="sub-file"
-          className="flex cursor-pointer flex-col items-center justify-center gap-2 border border-dashed border-copper/22 bg-surface/50 px-4 py-6 text-center transition-colors duration-200 chamfer-8 focus-within:border-teal/50 hover:border-teal/35"
+          className="flex cursor-pointer flex-col items-center justify-center gap-2 border-2 border-dashed border-copper/22 bg-surface/50 px-4 py-6 text-center transition-colors duration-200 chamfer-8 focus-within:border-teal/50 hover:border-teal/35"
         >
           <span className="flex items-center gap-3">
             <UploadIcon className="text-mist/35" />

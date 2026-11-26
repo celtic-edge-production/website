@@ -48,7 +48,7 @@ export async function ContactAside() {
                 href={s.url}
                 aria-label={socialLabels[s.platform]}
                 rel="noopener noreferrer"
-                className="flex size-9 items-center justify-center border border-copper/20 text-mist/45 transition-all chamfer-5 hover:text-teal"
+                className="flex size-9 items-center justify-center border-2 border-copper/20 text-mist/45 transition-all chamfer-5 hover:text-teal"
               >
                 <SocialIcon platform={s.platform} />
               </a>

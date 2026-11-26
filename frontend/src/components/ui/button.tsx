@@ -16,7 +16,7 @@ const buttonVariants = cva(
         default: "bg-teal text-ink-deep chamfer-8 hover:bg-teal-light",
         /** Contour cuivre — action secondaire */
         outline:
-          "border border-copper/55 text-copper chamfer-8 hover:border-copper hover:bg-copper/10",
+          "border-2 border-copper/55 text-copper chamfer-8 hover:border-copper hover:bg-copper/10",
         /** Texte seul */
         ghost: "text-teal hover:text-teal-light",
         /** Lien texte avec flèche (« Voir tout → ») */

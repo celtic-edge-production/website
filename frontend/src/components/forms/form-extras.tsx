@@ -25,7 +25,7 @@ export function FormMessage({ message }: { message?: string }) {
   return (
     <p
       role="alert"
-      className="border border-copper/40 bg-copper/8 px-4 py-3 text-xs text-copper chamfer-6"
+      className="border-2 border-copper/40 bg-copper/8 px-4 py-3 text-xs text-copper chamfer-6"
     >
       {message}
     </p>

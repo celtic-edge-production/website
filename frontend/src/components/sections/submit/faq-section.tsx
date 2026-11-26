@@ -59,7 +59,7 @@ export async function FaqSection({ items }: { items: FaqItem[] }) {
         />
 
         <Reveal delay={0.15} className="mt-16 max-w-3xl">
-          <div className="flex flex-col items-center justify-between gap-6 border border-copper/20 bg-[linear-gradient(135deg,rgb(20_28_29/0.8)_0%,rgb(13_19_20/0.8)_100%)] p-7 chamfer-10 sm:flex-row">
+          <div className="flex flex-col items-center justify-between gap-6 border-2 border-copper/20 bg-[linear-gradient(135deg,rgb(20_28_29/0.8)_0%,rgb(13_19_20/0.8)_100%)] p-7 chamfer-10 sm:flex-row">
             <div>
               <p className="mb-1.5 font-display text-base text-parchment">{t("ctaTitle")}</p>
               <p className="text-xs leading-relaxed text-mist/60">{t("ctaDescription")}</p>

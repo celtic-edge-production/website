@@ -19,7 +19,7 @@ export function Panel({
 }) {
   return (
     <Comp
-      className={cn(chamfers[chamfer], "border border-copper/16 bg-surface", className)}
+      className={cn(chamfers[chamfer], "border-2 border-copper/16 bg-surface", className)}
       {...props}
     />
   );

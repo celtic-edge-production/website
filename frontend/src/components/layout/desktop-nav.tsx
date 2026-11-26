@@ -44,7 +44,7 @@ export function DesktopNav({ entries, label }: { entries: NavEntry[]; label: str
               <ChevronDownIcon className="transition-transform group-focus-within/drop:rotate-180 group-hover/drop:rotate-180" />
             </Link>
             <div className="pointer-events-none invisible absolute top-full left-0 -translate-y-1 pt-2.5 opacity-0 transition-all duration-200 group-focus-within/drop:pointer-events-auto group-focus-within/drop:visible group-focus-within/drop:translate-y-0 group-focus-within/drop:opacity-100 group-hover/drop:pointer-events-auto group-hover/drop:visible group-hover/drop:translate-y-0 group-hover/drop:opacity-100">
-              <ul className="min-w-40 border border-copper/18 bg-surface py-2 chamfer-8">
+              <ul className="min-w-40 border-2 border-copper/18 bg-surface py-2 chamfer-8">
                 {entry.items.map((item) => (
                   <li key={item.label}>
                     {item.separatorBefore && (

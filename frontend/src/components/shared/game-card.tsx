@@ -21,7 +21,7 @@ export async function GameCard({
   return (
     <Link
       href={{ pathname: "/jeux/[slug]", params: { slug: game.slug } }}
-      className="group relative flex h-full flex-col overflow-hidden border border-copper/18 bg-surface chamfer-12"
+      className="group relative flex h-full flex-col overflow-hidden border-2 border-copper/18 bg-surface chamfer-12"
     >
       <div className={cn("relative overflow-hidden bg-ink", large ? "h-72 md:h-80" : "h-52")}>
         <CoverImage

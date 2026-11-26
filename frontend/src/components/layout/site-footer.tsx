@@ -68,7 +68,7 @@ export async function SiteFooter() {
                     aria-label={socialLabels[social.platform]}
                     rel="noopener noreferrer"
                     target={social.url.startsWith("http") ? "_blank" : undefined}
-                    className="flex size-8 items-center justify-center border border-copper/18 text-mist/45 transition-all duration-200 chamfer-5 hover:text-teal"
+                    className="flex size-8 items-center justify-center border-2 border-copper/18 text-mist/45 transition-all duration-200 chamfer-5 hover:text-teal"
                   >
                     <SocialIcon platform={social.platform} />
                   </a>

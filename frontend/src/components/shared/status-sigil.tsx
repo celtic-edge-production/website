@@ -5,9 +5,9 @@ export function StatusSigil({ kind, code }: { kind: StatusKind; code: string }) 
   return (
     <div
       aria-hidden="true"
-      className="relative mx-auto flex aspect-square w-full max-w-sm items-center justify-center overflow-hidden border border-copper/30 bg-[radial-gradient(circle_at_50%_42%,rgb(79_168_154/0.1),rgb(20_28_29/0.92)_48%,rgb(13_19_20/0.98)_75%)] chamfer-18"
+      className="relative mx-auto flex aspect-square w-full max-w-sm items-center justify-center overflow-hidden border-2 border-copper/30 bg-[radial-gradient(circle_at_50%_42%,rgb(79_168_154/0.1),rgb(20_28_29/0.92)_48%,rgb(13_19_20/0.98)_75%)] chamfer-18"
     >
-      <div className="absolute inset-8 rotate-45 border border-copper/10 chamfer-12" />
+      <div className="absolute inset-8 rotate-45 border-2 border-copper/10 chamfer-12" />
       <svg viewBox="0 0 320 320" className="relative h-[78%] w-[78%]" fill="none">
         <circle cx="160" cy="160" r="126" className="stroke-copper" strokeOpacity="0.28" />
         <circle

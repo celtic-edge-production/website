@@ -78,7 +78,7 @@ export function MarkdownContent({
             </code>
           ),
           pre: ({ children }) => (
-            <pre className="my-6 overflow-x-auto border border-copper/14 bg-surface p-4 chamfer-8 [&_code]:bg-transparent [&_code]:p-0">
+            <pre className="my-6 overflow-x-auto border-2 border-copper/14 bg-surface p-4 chamfer-8 [&_code]:bg-transparent [&_code]:p-0">
               {children}
             </pre>
           ),

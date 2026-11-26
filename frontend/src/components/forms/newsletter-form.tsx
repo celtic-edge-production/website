@@ -34,7 +34,7 @@ export function NewsletterForm({ variant = "compact" }: { variant?: "compact" | 
         className={cn(
           "font-display tracking-[0.15em] text-teal",
           full
-            ? "border border-teal/30 bg-teal/5 px-5 py-4 text-xs uppercase chamfer-8"
+            ? "border-2 border-teal/30 bg-teal/5 px-5 py-4 text-xs uppercase chamfer-8"
             : "text-xs",
         )}
       >

@@ -14,7 +14,7 @@ export async function LinkedGameCallout({ game }: { game: LinkedGame }) {
     <Reveal className="mt-12">
       <aside
         aria-label={t("label", { title: game.title })}
-        className="relative overflow-hidden border border-copper/30 bg-surface px-6 py-8 chamfer-10 sm:px-9 sm:py-9"
+        className="relative overflow-hidden border-2 border-copper/30 bg-surface px-6 py-8 chamfer-10 sm:px-9 sm:py-9"
       >
         <div aria-hidden="true" className="absolute inset-0 opacity-15">
           <CoverImage image={game.cover} sizes="768px" className="brightness-55 saturate-55" />

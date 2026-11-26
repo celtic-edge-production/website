@@ -27,7 +27,7 @@ export async function NewsletterResult({ kind }: { kind: "confirmed" | "error" }
         ) : (
           <div
             role="alert"
-            className="border border-copper/35 bg-copper/6 px-8 py-12 text-center chamfer-12"
+            className="border-2 border-copper/35 bg-copper/6 px-8 py-12 text-center chamfer-12"
           >
             <p className="mx-auto mb-7 max-w-md text-base leading-relaxed text-mist">
               {t("description")}

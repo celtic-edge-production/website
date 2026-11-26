@@ -39,7 +39,7 @@ export async function StoreLinks({ links }: { links: StoreLink[] }) {
           return (
             <Reveal as="li" key={store.platform} delay={index * 0.08}>
               <div
-                className="group relative overflow-hidden border transition-transform duration-200 chamfer-10 hover:-translate-y-0.5"
+                className="group relative overflow-hidden border-2 transition-transform duration-200 chamfer-10 hover:-translate-y-0.5"
                 style={{ borderColor: visual.border, background: visual.background }}
               >
                 <div

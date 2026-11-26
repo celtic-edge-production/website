@@ -52,7 +52,7 @@ export function FaqList({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={labels.search}
-            className="w-full border border-input bg-ink py-2.5 pr-4 pl-9 text-sm text-parchment chamfer-6 outline-none placeholder:text-mist/30 focus:border-teal/50"
+            className="w-full border-2 border-input bg-ink py-2.5 pr-4 pl-9 text-sm text-parchment chamfer-6 outline-none placeholder:text-mist/30 focus:border-teal/50"
           />
         </div>
         <div role="group" aria-label={labels.filter} className="flex flex-wrap gap-2">
@@ -76,7 +76,7 @@ export function FaqList({
               key={item.id}
               name="faq"
               open={i === 0 ? true : undefined}
-              className="group border border-copper/14 bg-surface/50 transition-all duration-200 chamfer-8 open:border-copper/32 open:bg-surface"
+              className="group border-2 border-copper/14 bg-surface/50 transition-all duration-200 chamfer-8 open:border-copper/32 open:bg-surface"
             >
               <summary className="flex w-full cursor-pointer list-none items-start justify-between gap-5 px-5 py-4 text-left [&::-webkit-details-marker]:hidden">
                 <h3 className="font-display text-sm leading-snug text-mist transition-colors group-open:text-parchment group-hover:text-parchment">
@@ -84,7 +84,7 @@ export function FaqList({
                 </h3>
                 <span
                   aria-hidden="true"
-                  className="mt-0.5 flex size-6 shrink-0 items-center justify-center border border-copper/22 text-mist/45 transition-all duration-200 chamfer-4 group-open:border-copper/55 group-open:bg-copper/12 group-open:text-copper"
+                  className="mt-0.5 flex size-6 shrink-0 items-center justify-center border-2 border-copper/22 text-mist/45 transition-all duration-200 chamfer-4 group-open:border-copper/55 group-open:bg-copper/12 group-open:text-copper"
                 >
                   <PlusMinusIcon open={false} className="group-open:hidden" />
                   <PlusMinusIcon open className="hidden group-open:block" />

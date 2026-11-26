@@ -14,7 +14,7 @@ export async function GamefoundCallout({ url }: { url: string }) {
     <Reveal>
       <aside
         aria-label={t("label")}
-        className="relative overflow-hidden border border-copper/42 bg-[linear-gradient(115deg,rgb(184_112_63/0.14),rgb(20_28_29/0.96)_42%,rgb(79_168_154/0.08))] px-5 py-7 chamfer-12 sm:px-10 sm:py-10"
+        className="relative overflow-hidden border-2 border-copper/42 bg-[linear-gradient(115deg,rgb(184_112_63/0.14),rgb(20_28_29/0.96)_42%,rgb(79_168_154/0.08))] px-5 py-7 chamfer-12 sm:px-10 sm:py-10"
       >
         <div
           aria-hidden="true"
@@ -22,7 +22,7 @@ export async function GamefoundCallout({ url }: { url: string }) {
         />
         <div
           aria-hidden="true"
-          className="relative mb-6 flex size-16 items-center justify-center border border-teal/38 bg-[linear-gradient(145deg,rgb(79_168_154/0.15),rgb(13_19_20/0.78))] shadow-[inset_0_0_24px_rgb(79_168_154/0.08)] chamfer-12 sm:absolute sm:top-8 sm:right-10 sm:mb-0 sm:size-20"
+          className="relative mb-6 flex size-16 items-center justify-center border-2 border-teal/38 bg-[linear-gradient(145deg,rgb(79_168_154/0.15),rgb(13_19_20/0.78))] shadow-[inset_0_0_24px_rgb(79_168_154/0.08)] chamfer-12 sm:absolute sm:top-8 sm:right-10 sm:mb-0 sm:size-20"
         >
           <Image
             src={gamefoundMark}

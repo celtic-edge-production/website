@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * (accessibles, compatibles avec les Server Actions et la validation navigateur).
  */
 const fieldClass =
-  "chamfer-6 w-full border border-input bg-ink px-4 py-3 font-sans text-sm text-parchment outline-none transition-colors placeholder:text-mist/30 focus:border-teal/50 aria-invalid:border-copper/70 disabled:opacity-50";
+  "chamfer-6 w-full border-2 border-input bg-ink px-4 py-3 font-sans text-sm text-parchment outline-none transition-colors placeholder:text-mist/30 focus:border-teal/50 aria-invalid:border-copper/70 disabled:opacity-50";
 
 export function Input({ className, ...props }: React.ComponentProps<"input">) {
   return <input data-slot="input" className={cn(fieldClass, className)} {...props} />;
@@ -92,7 +92,7 @@ export function Checkbox({
         />
         <span
           aria-hidden="true"
-          className="mt-0.5 flex size-4 shrink-0 items-center justify-center border border-copper/40 text-ink-deep transition-colors chamfer-3 peer-checked:bg-teal peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-aria-invalid:border-copper/70 [&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100"
+          className="mt-0.5 flex size-4 shrink-0 items-center justify-center border-2 border-copper/40 text-ink-deep transition-colors chamfer-3 peer-checked:bg-teal peer-focus-visible:ring-2 peer-focus-visible:ring-ring peer-aria-invalid:border-copper/70 [&>svg]:opacity-0 peer-checked:[&>svg]:opacity-100"
         >
           <CheckIcon />
         </span>

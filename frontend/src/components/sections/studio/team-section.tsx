@@ -9,11 +9,11 @@ import type { TeamMember } from "@/content";
 
 function TeamMemberCard({ member, linksLabel }: { member: TeamMember; linksLabel: string }) {
   return (
-    <article className="group flex h-full min-h-64 flex-col border border-teal/14 bg-[linear-gradient(145deg,var(--color-surface),rgb(13_19_20/0.96))] p-6 chamfer-8">
+    <article className="group flex h-full min-h-64 flex-col border-2 border-teal/14 bg-[linear-gradient(145deg,var(--color-surface),rgb(13_19_20/0.96))] p-6 chamfer-8">
       <div className="flex items-start gap-4">
         <div
           aria-hidden={member.photo ? undefined : "true"}
-          className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden border border-teal/24 bg-teal/10 transition-colors chamfer-6 group-hover:bg-teal/15"
+          className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden border-2 border-teal/24 bg-teal/10 transition-colors chamfer-6 group-hover:bg-teal/15"
         >
           {member.photo ? (
             <Image
@@ -49,7 +49,7 @@ function TeamMemberCard({ member, linksLabel }: { member: TeamMember; linksLabel
                   target="_blank"
                   rel="noopener noreferrer"
                   aria-label={`${socialLabels[link.platform]} — ${member.name}`}
-                  className="flex size-7 items-center justify-center border border-mist/15 bg-parchment/4 text-parchment/65 transition-colors chamfer-8 hover:border-teal/40 hover:bg-teal/8 hover:text-teal"
+                  className="flex size-7 items-center justify-center border-2 border-mist/15 bg-parchment/4 text-parchment/65 transition-colors chamfer-8 hover:border-teal/40 hover:bg-teal/8 hover:text-teal"
                 >
                   <SocialIcon platform={link.platform} size={14} />
                 </a>
