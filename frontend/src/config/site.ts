@@ -4,8 +4,8 @@ import type { SocialPlatform } from "@/content/models";
 export const siteConfig = {
   name: "Celtic Edge",
   emails: {
-    general: "bonjour@celticedge.fr",
-    press: "presse@celticedge.fr",
+    general: "bonjour@celtic-edge.fr",
+    press: "presse@celtic-edge.fr",
   },
   /** Réseaux du studio (footer, page contact). `#` = compte pas encore créé. */
   socials: [

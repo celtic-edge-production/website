@@ -1,6 +1,5 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { LineDivider } from "@/components/brand/ornaments";
 import { ContactAside } from "@/components/sections/contact/contact-aside";
 import { ContactForm } from "@/components/sections/contact/contact-form";
 import { Container } from "@/components/shared/container";
@@ -35,9 +34,6 @@ export default async function ContactPage() {
             <ContactAside />
           </Reveal>
         </div>
-      </Container>
-      <Container>
-        <LineDivider />
       </Container>
     </>
   );

@@ -5,7 +5,6 @@ import { useState } from "react";
 import { submitProject, type SubmitField } from "@/actions/submit-project";
 import { PROJECT_TYPES, SUBMISSION_LIMITS } from "@/actions/submit-project.config";
 import { UploadIcon } from "@/components/brand/icons";
-import { LineDivider } from "@/components/brand/ornaments";
 import { FormExtras, FormMessage } from "@/components/forms/form-extras";
 import { FormSuccess } from "@/components/forms/form-success";
 import { useActionForm } from "@/components/forms/use-action-form";
@@ -181,8 +180,6 @@ export function SubmitForm() {
           </p>
         )}
       </div>
-
-      <LineDivider />
 
       <Checkbox
         id="sub-consent"

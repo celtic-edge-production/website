@@ -13,17 +13,6 @@ export function LineDivider({ className }: { className?: string }) {
   );
 }
 
-/** Petit sceau décoratif (coin de l'image « L'histoire du nom »). */
-export function Seal() {
-  return (
-    <svg width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
-      <circle cx="16" cy="16" r="14" className="stroke-copper" strokeWidth="0.75" />
-      <polygon points="16,2 30,16 16,30 2,16" className="stroke-teal" strokeWidth="0.75" />
-      <circle cx="16" cy="16" r="4" className="fill-copper" opacity="0.3" />
-    </svg>
-  );
-}
-
 /** Voile de grain argentique appliqué sur tout le site. */
 export function FilmGrain() {
   return (

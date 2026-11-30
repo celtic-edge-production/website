@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { Seal } from "@/components/brand/ornaments";
 import { Container } from "@/components/shared/container";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
@@ -34,9 +33,6 @@ export async function NameStory() {
               className="object-cover brightness-45 hue-rotate-165 saturate-45"
             />
             <div className="absolute inset-0 bg-[linear-gradient(135deg,rgb(79_168_154/0.07)_0%,transparent_60%)]" />
-          </div>
-          <div className="absolute -right-4 -bottom-4 flex size-20 items-center justify-center border border-copper/40 bg-ink/60 opacity-12">
-            <Seal />
           </div>
         </Reveal>
       </div>
