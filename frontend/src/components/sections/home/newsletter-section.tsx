@@ -1,5 +1,4 @@
 import { getTranslations } from "next-intl/server";
-import { Blade } from "@/components/brand/blade";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
 import { Reveal } from "@/components/shared/reveal";
 
@@ -14,9 +13,6 @@ export async function NewsletterSection() {
       />
       <div className="relative mx-auto max-w-xl px-5 text-center sm:px-8">
         <Reveal>
-          <div className="mb-6 flex justify-center">
-            <Blade size={38} />
-          </div>
           <h2 className="mb-3 font-display text-4xl text-parchment md:text-5xl">{t("title")}</h2>
           <p className="mx-auto mb-9 max-w-sm text-base leading-relaxed text-mist">
             {t("description")}

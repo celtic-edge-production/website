@@ -33,10 +33,7 @@ export function PanelTitle({
 }: React.HTMLAttributes<HTMLHeadingElement> & { as?: "h2" | "h3" | "p" }) {
   return (
     <Heading
-      className={cn(
-        "mb-4 font-display text-xs tracking-[0.22em] text-copper uppercase",
-        className,
-      )}
+      className={cn("mb-4 font-display text-xs tracking-[0.22em] text-copper uppercase", className)}
       {...props}
     />
   );

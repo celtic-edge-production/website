@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { Blade } from "@/components/brand/blade";
 import { caesar, lato } from "@/fonts";
 import { routing } from "@/i18n/routing";
 import "./globals.css";
@@ -17,7 +16,6 @@ export default function GlobalNotFound() {
   return (
     <html lang={routing.defaultLocale} className={`${caesar.variable} ${lato.variable}`}>
       <body className="flex min-h-svh flex-col items-center justify-center gap-6 px-5 text-center">
-        <Blade size={32} />
         <p className="font-display text-7xl leading-none text-teal/20">404</p>
         <h1 className="font-display text-2xl text-parchment">
           Page introuvable <span className="text-mist/50">·</span> Page not found

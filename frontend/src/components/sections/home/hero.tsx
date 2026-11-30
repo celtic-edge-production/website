@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { getTranslations } from "next-intl/server";
-import { Blade } from "@/components/brand/blade";
 import { Container } from "@/components/shared/container";
 import { Button } from "@/components/ui/button";
 import { unsplash } from "@/content/images";
@@ -31,10 +30,6 @@ export async function HomeHero() {
 
       <Container className="relative z-10 pt-24 pb-20">
         <div className="max-w-3xl">
-          <div className="mb-8 flex animate-fade-up items-center gap-3 [animation-delay:0.15s]">
-            <Blade size={11} />
-            <span className="eyebrow tracking-[0.42em] text-copper">{t("eyebrow")}</span>
-          </div>
           <h1 className="mb-8 animate-fade-up font-display text-5xl leading-[0.9] text-parchment [animation-delay:0.35s] [text-shadow:0_0_70px_rgb(79_168_154/0.14)] sm:text-6xl md:text-7xl xl:text-[5.25rem]">
             {t.rich("title", {
               br: () => <br />,

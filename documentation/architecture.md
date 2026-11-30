@@ -79,7 +79,7 @@ Avec Cache Components activé, **le build échoue** si une page devient dynamiqu
 │       ├── config/              infos studio, identité des boutiques
 │       ├── content/             accès au contenu : Strapi (tout le contenu éditorial) + partenaires locaux
 │       ├── components/
-│       │   ├── brand/           emblème, pictogrammes, ornements
+│       │   ├── brand/           pictogrammes, ornements
 │       │   ├── ui/              primitives (API shadcn)
 │       │   ├── shared/          briques réutilisables (cartes, titres, bannières…)
 │       │   ├── layout/          header, footer, sélecteur de langue

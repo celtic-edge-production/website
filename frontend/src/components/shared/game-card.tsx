@@ -37,7 +37,6 @@ export async function GameCard({
         <div className="absolute top-3 left-3">
           <GameStatusTag status={game.status} />
         </div>
-        <div className="absolute inset-x-0 top-0 h-px bg-teal/0 transition-colors duration-300 group-hover:bg-teal/50" />
       </div>
       <div className="flex flex-1 flex-col p-5 md:p-6">
         <h3 className="mb-2 font-display text-xl text-parchment transition-colors group-hover:text-teal">

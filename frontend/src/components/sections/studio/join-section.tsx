@@ -1,5 +1,4 @@
 import { getTranslations } from "next-intl/server";
-import { Blade } from "@/components/brand/blade";
 import { ArrowLink } from "@/components/shared/arrow-link";
 import { Reveal } from "@/components/shared/reveal";
 import { Button } from "@/components/ui/button";
@@ -16,9 +15,6 @@ export async function JoinSection() {
       />
       <div className="relative mx-auto max-w-4xl px-5 text-center sm:px-8">
         <Reveal>
-          <div className="mb-6 flex justify-center">
-            <Blade size={36} />
-          </div>
           <h2 className="mb-5 font-display text-4xl text-parchment md:text-5xl">{t("title")}</h2>
           <p className="mx-auto mb-3 max-w-xl text-base leading-relaxed text-mist">
             {t("description")}

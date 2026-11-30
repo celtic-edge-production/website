@@ -13,7 +13,7 @@ frontend/src/
 ├── config/                    site.ts (e-mails, réseaux), stores.ts (identité visuelle des boutiques)
 ├── content/                   couche de contenu éditorial (voir plus bas)
 ├── components/
-│   ├── brand/                 identité : emblème `Blade`, pictogrammes, séparateurs, grain argentique
+│   ├── brand/                 identité : pictogrammes, séparateurs, grain argentique
 │   ├── ui/                    primitives (API shadcn) : Button, Tag, champs de formulaire, Chip
 │   ├── shared/                briques réutilisées par plusieurs pages : Container, SectionHeading,
 │   │                          PageBanner, Panel, Reveal, ArrowLink, GameCard, BlogCard, StatusPage…

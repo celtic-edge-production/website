@@ -1,7 +1,6 @@
 import { cacheLife } from "next/cache";
 import { getTranslations } from "next-intl/server";
 import * as rootParams from "next/root-params";
-import { Blade } from "@/components/brand/blade";
 import { SocialIcon } from "@/components/brand/icons";
 import { LineDivider } from "@/components/brand/ornaments";
 import { NewsletterForm } from "@/components/forms/newsletter-form";
@@ -52,14 +51,11 @@ export async function SiteFooter() {
           {/* Marque */}
           <div>
             <Link href="/" className="group mb-3 inline-flex items-center gap-2.5">
-              <Blade size={18} />
               <span className="font-display text-[13px] tracking-[0.32em] text-parchment uppercase transition-colors group-hover:text-teal">
                 {siteConfig.name}
               </span>
             </Link>
-            <p className="mb-5 max-w-50 text-xs leading-relaxed text-mist/42">
-              {t("tagline")}
-            </p>
+            <p className="mb-5 max-w-50 text-xs leading-relaxed text-mist/42">{t("tagline")}</p>
             <ul className="flex flex-wrap gap-2">
               {siteConfig.socials.map((social) => (
                 <li key={social.platform}>

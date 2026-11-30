@@ -1,55 +1,15 @@
 import { cn } from "@/lib/utils";
 
-/** Petit losange cuivre utilisé au centre des séparateurs. */
-export function DiamondMark() {
-  return (
-    <svg width="10" height="10" viewBox="0 0 10 10" fill="none" aria-hidden="true">
-      <polygon
-        points="5,0.5 9.5,5 5,9.5 0.5,5"
-        className="fill-copper/20 stroke-copper"
-        strokeWidth="0.75"
-      />
-    </svg>
-  );
-}
-
-/** Séparateur horizontal : deux filets dégradés et un losange central. */
+/** Séparateur horizontal : tresse celtique répétée, estompée aux extrémités. */
 export function LineDivider({ className }: { className?: string }) {
   return (
-    <div className={cn("flex items-center gap-4", className)} role="separator">
-      <div className="h-px flex-1 bg-linear-to-r from-transparent to-copper/30" />
-      <DiamondMark />
-      <div className="h-px flex-1 bg-linear-to-l from-transparent to-copper/30" />
-    </div>
-  );
-}
-
-/** Grand emblème géométrique (section « Qui sommes-nous ? »). */
-export function Emblem({ className }: { className?: string }) {
-  return (
-    <svg
-      width="280"
-      height="280"
-      viewBox="0 0 280 280"
-      fill="none"
-      aria-hidden="true"
-      className={cn("opacity-70", className)}
-    >
-      <circle cx="140" cy="140" r="130" className="stroke-teal" strokeWidth="0.5" />
-      <circle cx="140" cy="140" r="100" className="stroke-teal" strokeWidth="0.75" />
-      <circle cx="140" cy="140" r="70" className="stroke-copper" strokeWidth="0.5" />
-      <circle cx="140" cy="140" r="40" className="stroke-teal" strokeWidth="0.75" />
-      <polygon points="140,10 270,140 140,270 10,140" className="stroke-teal" strokeWidth="0.75" />
-      <polygon points="140,50 230,140 140,230 50,140" className="stroke-copper" strokeWidth="0.5" />
-      <line x1="140" y1="10" x2="140" y2="270" className="stroke-copper" strokeWidth="0.5" />
-      <line x1="10" y1="140" x2="270" y2="140" className="stroke-copper" strokeWidth="0.5" />
-      <polygon
-        points="140,100 168,140 140,180 112,140"
-        className="fill-teal/8 stroke-teal"
-        strokeWidth="1"
-      />
-      <polygon points="140,115 155,140 140,165 125,140" className="fill-copper" opacity="0.25" />
-    </svg>
+    <div
+      className={cn(
+        "h-6 bg-[url(/celtic-knot.svg)] [mask-image:linear-gradient(90deg,transparent,black_20%,black_80%,transparent)] bg-[length:auto_100%] bg-center bg-repeat-x opacity-70",
+        className,
+      )}
+      role="separator"
+    />
   );
 }
 

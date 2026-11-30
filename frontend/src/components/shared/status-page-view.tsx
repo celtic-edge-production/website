@@ -1,4 +1,3 @@
-import { Blade } from "@/components/brand/blade";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 import { SectionHeading } from "./section-heading";
@@ -56,7 +55,6 @@ export function StatusPageView({
       <div className="relative mx-auto grid max-w-6xl items-center gap-14 px-5 sm:px-8 lg:grid-cols-[1.05fr_0.95fr] lg:gap-20">
         <div>
           <div className="mb-7 flex items-center gap-3">
-            <Blade size={12} />
             <span className="eyebrow tracking-[0.34em] text-copper">{common.system}</span>
           </div>
 
@@ -69,9 +67,7 @@ export function StatusPageView({
           <div className="-mt-2 sm:-mt-4">
             <SectionHeading as="h1" eyebrow={texts.eyebrow} title={texts.title} size="compact" />
           </div>
-          <p className="mt-6 max-w-xl text-base leading-relaxed text-mist">
-            {texts.description}
-          </p>
+          <p className="mt-6 max-w-xl text-base leading-relaxed text-mist">{texts.description}</p>
           <p className="mt-3 max-w-lg text-xs leading-relaxed text-mist/55">{texts.detail}</p>
 
           <div className="mt-9 flex flex-col gap-3 sm:flex-row sm:flex-wrap">

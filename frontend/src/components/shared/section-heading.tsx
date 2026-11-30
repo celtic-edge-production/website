@@ -1,6 +1,6 @@
 import { cn } from "@/lib/utils";
 
-/** Sur-titre cuivre encadré de deux filets (« — À PROPOS — »). */
+/** Sur-titre cuivre (« À PROPOS »). */
 export function Eyebrow({
   children,
   center = false,
@@ -12,9 +12,7 @@ export function Eyebrow({
 }) {
   return (
     <div className={cn("flex items-center gap-3", center && "justify-center", className)}>
-      <span aria-hidden="true" className="block h-px w-5 bg-copper/50" />
       <span className="eyebrow text-copper">{children}</span>
-      <span aria-hidden="true" className="block h-px w-5 bg-copper/50" />
     </div>
   );
 }

@@ -14,7 +14,6 @@ export async function BlogCard({ article }: { article: Article }) {
       href={{ pathname: "/blog/[slug]", params: { slug: article.slug } }}
       className="group relative flex h-full flex-col overflow-hidden border-2 border-copper/14 bg-surface chamfer-10"
     >
-      <div className="absolute inset-x-0 top-0 z-10 h-px bg-teal/0 transition-colors duration-300 group-hover:bg-teal/45" />
       <div className="relative h-44 shrink-0 overflow-hidden bg-ink">
         <CoverImage
           image={article.cover}
