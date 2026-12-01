@@ -92,8 +92,9 @@
     "hero": {
       "title": "Une nouvelle<br></br><accent>manière</accent><br></br>de jouer.",
       "description": "Celtic Edge est un studio rennais qui crée ses propres jeux et donne une vie numérique aux jeux de société. Chaque projet est façonné avec soin.",
-      "primaryCta": "Découvrir nos créations",
-      "secondaryCta": "Soumettre un projet",
+      "primaryCta": "Proposer un jeu",
+      "secondaryCta": "Voir {title}",
+      "allCreations": "Voir nos créations",
       "publishersCta": "Pour les éditeurs"
     },
     "about": {

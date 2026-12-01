@@ -1,14 +1,20 @@
 import Image from "next/image";
+import * as rootParams from "next/root-params";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/shared/container";
 import { Button } from "@/components/ui/button";
+import { getGames } from "@/content";
 import { unsplash } from "@/content/images";
 import { Link } from "@/i18n/navigation";
+import type { AppLocale } from "@/i18n/routing";
 import { ParallaxLayer } from "./parallax-layer";
 
 /** Hero plein écran de l'accueil. Animations d'entrée en CSS pur (visibles sans JS). */
 export async function HomeHero() {
-  const t = await getTranslations("HomePage.hero");
+  const locale = (await rootParams.locale()) as AppLocale;
+  const [t, games] = await Promise.all([getTranslations("HomePage.hero"), getGames(locale)]);
+  // Jeu mis en avant : le premier du catalogue
+  const game = games[0];
 
   return (
     <section className="relative flex min-h-svh items-center overflow-hidden">
@@ -41,10 +47,14 @@ export async function HomeHero() {
           </p>
           <div className="flex animate-fade-up flex-wrap gap-4 [animation-delay:0.72s]">
             <Button asChild>
-              <Link href="/jeux">{t("primaryCta")}</Link>
+              <Link href="/soumettre">{t("primaryCta")}</Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/soumettre">{t("secondaryCta")}</Link>
+              <Link
+                href={game ? { pathname: "/jeux/[slug]", params: { slug: game.slug } } : "/jeux"}
+              >
+                {game ? t("secondaryCta", { title: game.title }) : t("allCreations")}
+              </Link>
             </Button>
           </div>
         </div>

@@ -2,7 +2,7 @@ import { getTranslations } from "next-intl/server";
 import * as rootParams from "next/root-params";
 import { Button } from "@/components/ui/button";
 import { getGames } from "@/content";
-import { Link } from "@/i18n/navigation";
+import { Link, withHash } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { DesktopNav } from "./desktop-nav";
 import { HeaderShell } from "./header-shell";
@@ -35,6 +35,7 @@ export async function SiteHeader() {
       items: [
         { label: t("about"), href: "/studio" },
         { label: t("contact"), href: "/contact" },
+        { label: t("faq"), href: withHash("/soumettre", "faq") },
       ],
     },
     { label: t("blog"), href: "/blog", match: ["/blog"] },
