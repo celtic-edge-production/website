@@ -263,52 +263,6 @@ export function MobileIcon(props: IconProps) {
   );
 }
 
-// ─── Valeurs du studio ─────────────────────────────────────────────────────
-
-export function CraftIcon(props: IconProps) {
-  return (
-    <Svg viewBox="0 0 36 36" size={36} {...props}>
-      <polygon points="18,3 33,18 18,33 3,18" className="stroke-teal" strokeWidth="1" />
-      <polygon points="18,9 27,18 18,27 9,18" className="stroke-teal" strokeWidth="0.65" />
-      <polygon
-        points="18,14 22,18 18,22 14,18"
-        className="fill-copper/15 stroke-copper"
-        strokeWidth="0.8"
-      />
-    </Svg>
-  );
-}
-
-export function IndependenceIcon(props: IconProps) {
-  return (
-    <Svg viewBox="0 0 36 36" size={36} {...props}>
-      <circle cx="18" cy="18" r="14" className="stroke-teal" strokeWidth="1" />
-      <circle cx="18" cy="18" r="6" className="stroke-teal" strokeWidth="0.65" />
-      <path d="M18 4v8M18 24v8M4 18h8M24 18h8" className="stroke-teal" strokeWidth="0.75" />
-      <circle cx="18" cy="18" r="2" className="fill-copper" />
-    </Svg>
-  );
-}
-
-export function CuriosityIcon(props: IconProps) {
-  return (
-    <Svg viewBox="0 0 36 36" size={36} {...props}>
-      <circle cx="15" cy="15" r="10" className="stroke-teal" strokeWidth="1" />
-      <circle cx="15" cy="15" r="4.5" className="stroke-teal" strokeWidth="0.65" />
-      <line
-        x1="22"
-        y1="22"
-        x2="32"
-        y2="32"
-        className="stroke-copper"
-        strokeWidth="1.6"
-        strokeLinecap="square"
-      />
-      <path d="M15 9v3M15 18v3M9 15h3M18 15h3" className="stroke-teal" strokeWidth="0.75" />
-    </Svg>
-  );
-}
-
 // ─── Réseaux sociaux ───────────────────────────────────────────────────────
 
 const socialPaths: Record<Exclude<SocialPlatform, "portfolio">, string> = {

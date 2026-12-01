@@ -222,9 +222,7 @@
       "imageAlt": "The studio workshop"
     },
     "values": {
-      "eyebrow": "What guides us",
       "title": "Our values",
-      "description": "Three principles shape how we work, how we choose our projects and how we build our studio.",
       "items": {
         "craft": {
           "title": "Craft above all",

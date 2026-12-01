@@ -222,9 +222,7 @@
       "imageAlt": "L'atelier du studio"
     },
     "values": {
-      "eyebrow": "Ce qui nous guide",
       "title": "Nos valeurs",
-      "description": "Trois principes structurent notre manière de travailler, de choisir nos projets et de construire notre studio.",
       "items": {
         "craft": {
           "title": "L'artisanat avant tout",
