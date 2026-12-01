@@ -21,7 +21,7 @@ export async function GameOverview({ game }: { game: Game }) {
     <section className="py-20 md:py-24">
       <Reveal className="grid gap-12 lg:grid-cols-2 lg:gap-20">
         <div>
-          <SectionHeading eyebrow={t("eyebrow")} title={game.title} />
+          <SectionHeading title={game.title} />
           {game.description && (
             <MarkdownContent className="mt-6">{game.description}</MarkdownContent>
           )}

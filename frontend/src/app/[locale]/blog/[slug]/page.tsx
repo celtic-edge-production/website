@@ -158,7 +158,7 @@ export default async function ArticlePage({ params }: Props) {
         <aside className="border-t border-copper/10">
           <Container className="py-20">
             <Reveal className="mb-10">
-              <SectionHeading eyebrow={t("related.eyebrow")} title={t("related.title")} />
+              <SectionHeading title={t("related.title")} />
             </Reveal>
             <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {related.map((item, i) => (

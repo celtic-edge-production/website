@@ -79,18 +79,14 @@ export default async function GamePage({ params }: Props) {
         {game.storeLinks.length > 0 && <StoreLinks links={game.storeLinks} />}
 
         <LineDivider />
-        <FeatureGrid
-          eyebrow={t("features.eyebrow")}
-          title={t("features.title")}
-          features={game.features}
-        />
+        <FeatureGrid title={t("features.title")} features={game.features} />
 
         {game.gallery.length > 0 && (
           <>
             <LineDivider />
             <section className="py-20 md:py-24">
               <Reveal className="mb-12">
-                <SectionHeading eyebrow={t("gallery.eyebrow")} title={t("gallery.title")} />
+                <SectionHeading title={t("gallery.title")} />
               </Reveal>
               <Gallery
                 images={game.gallery}
@@ -111,7 +107,7 @@ export default async function GamePage({ params }: Props) {
             <LineDivider />
             <section className="py-20 md:py-24">
               <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-5">
-                <SectionHeading eyebrow={t("news.eyebrow")} title={t("news.title")} />
+                <SectionHeading title={t("news.title")} />
                 <ArrowLink href="/blog">{t("news.cta")}</ArrowLink>
               </Reveal>
               <ul className="grid gap-5 md:grid-cols-2">

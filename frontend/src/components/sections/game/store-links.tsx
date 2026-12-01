@@ -13,7 +13,6 @@ export async function StoreLinks({ links }: { links: StoreLink[] }) {
     <section aria-labelledby="stores-title" className="py-20 md:py-24">
       <Reveal className="mb-10">
         <SectionHeading
-          eyebrow={t("eyebrow")}
           title={<span id="stores-title">{t("title")}</span>}
           description={t("description")}
         />

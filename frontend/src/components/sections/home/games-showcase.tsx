@@ -32,7 +32,7 @@ export async function GamesShowcase({
   return (
     <Container as="section" className="py-24 md:py-32">
       <Reveal className="mb-14 flex flex-wrap items-end justify-between gap-5">
-        <SectionHeading eyebrow={t("eyebrow")} title={t("title")} />
+        <SectionHeading title={t("title")} />
         <ArrowLink href="/jeux">{t("cta")}</ArrowLink>
       </Reveal>
       <div className="grid gap-5 md:grid-cols-3">

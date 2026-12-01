@@ -4,18 +4,16 @@ import { SectionHeading } from "@/components/shared/section-heading";
 
 /** Grille de cartes « caractéristique » (fiche jeu). */
 export function FeatureGrid({
-  eyebrow,
   title,
   features,
 }: {
-  eyebrow: string;
   title: string;
   features: { title: string; description: string }[];
 }) {
   return (
     <section className="py-20 md:py-24">
       <Reveal className="mb-12">
-        <SectionHeading eyebrow={eyebrow} title={title} />
+        <SectionHeading title={title} />
       </Reveal>
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {features.map((feature, i) => (

@@ -16,7 +16,7 @@ export async function NameStory() {
     <Container as="section" className="py-20 md:py-28">
       <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <Reveal>
-          <SectionHeading eyebrow={t("eyebrow")} title={t("title")} />
+          <SectionHeading title={t("title")} />
           <div className="mt-6 space-y-4 text-base leading-relaxed text-mist">
             <p>{t.rich("celtic", { em: emphasis })}</p>
             <p>{t.rich("edge", { em: emphasis })}</p>

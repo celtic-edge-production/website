@@ -68,7 +68,7 @@ export async function TeamSection({ members }: { members: TeamMember[] }) {
   return (
     <Container as="section" className="py-20 md:py-28">
       <Reveal className="mb-14">
-        <SectionHeading eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />
+        <SectionHeading title={t("title")} description={t("description")} />
       </Reveal>
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
         {members.map((member, i) => (

@@ -33,7 +33,7 @@ export default async function StudioPage({ params }: PageProps<"/[locale]/studio
 
   return (
     <>
-      <PageBanner eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />
+      <PageBanner title={t("title")} description={t("description")} />
       <NameStory />
       <Container>
         <LineDivider />

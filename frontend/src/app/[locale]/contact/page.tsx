@@ -26,7 +26,7 @@ export default async function ContactPage() {
 
   return (
     <>
-      <PageBanner eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />
+      <PageBanner title={t("title")} description={t("description")} />
       <Container as="section" className="py-20">
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_340px] lg:gap-16">
           <ContactForm />

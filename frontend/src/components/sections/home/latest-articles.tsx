@@ -12,7 +12,7 @@ export async function LatestArticles({ articles }: { articles: Article[] }) {
   return (
     <Container as="section" className="py-24 md:py-32">
       <Reveal className="mb-14 flex flex-wrap items-end justify-between gap-5">
-        <SectionHeading eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />
+        <SectionHeading title={t("title")} description={t("description")} />
         <ArrowLink href="/blog">{t("cta")}</ArrowLink>
       </Reveal>
       <ul className="grid gap-5 md:grid-cols-3">

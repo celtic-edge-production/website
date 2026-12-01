@@ -30,7 +30,7 @@ export async function GameDetails({ game }: { game: Game }) {
     <section className="py-20 md:py-24">
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
         <Reveal>
-          <SectionHeading eyebrow={t("eyebrow")} title={t("title")} />
+          <SectionHeading title={t("title")} />
           <dl className="mt-8 space-y-3">
             {rows
               .filter(([, value]) => value)
@@ -46,7 +46,7 @@ export async function GameDetails({ game }: { game: Game }) {
         </Reveal>
 
         <Reveal delay={0.1}>
-          <SectionHeading eyebrow={t("pressEyebrow")} title={t("pressTitle")} />
+          <SectionHeading title={t("pressTitle")} />
           <p className="mt-6 mb-6 text-base leading-relaxed text-mist">{t("pressDescription")}</p>
           {!game.pressKitUrl && (
             <Panel chamfer={8} className="mb-6 border-copper/18 p-5">

@@ -98,20 +98,17 @@
       "publishersCta": "For publishers"
     },
     "about": {
-      "eyebrow": "About",
       "title": "Who are we?",
       "paragraph1": "Celtic Edge is an independent video game studio based in Rennes. We make our own games and adapt board games into digital versions, working with their authors and publishers.",
       "paragraph2": "We are three partners, united by an eye for detail and the wish to make games that last.",
       "cta": "Learn more"
     },
     "publishers": {
-      "eyebrow": "Publishers",
       "title": "Give your games a digital life",
       "description": "Companion app, digital adaptation, prototype: find out how we support board game publishers.",
       "cta": "See our offers"
     },
     "submit": {
-      "eyebrow": "Collaboration",
       "title": "Suggest your project",
       "description": "Are you an author, an independent designer or a publisher? Present us your video game project, or your board game to digitise. We review the projects that fit our activity.",
       "cta": "Submit my project",
@@ -120,12 +117,10 @@
       "faqCta": "See the FAQ"
     },
     "games": {
-      "eyebrow": "Catalogue",
       "title": "Discover our creations",
       "cta": "See all our creations"
     },
     "blog": {
-      "eyebrow": "News",
       "title": "Latest posts",
       "description": "Follow Celtic Edge's progress: devlogs, studio announcements and events.",
       "cta": "Go to the blog"
@@ -138,7 +133,6 @@
   "GamesPage": {
     "metaTitle": "Our creations",
     "metaDescription": "Celtic Edge's games: projects crafted with care, made to leave a mark.",
-    "eyebrow": "Catalogue",
     "title": "Our creations",
     "description": "Projects crafted with care, made to leave a mark. Every title is born from a precise intention.",
     "note": "New titles will be announced as they are developed. Join our newsletter to be the first to know."
@@ -149,7 +143,6 @@
       "follow": "Follow the project"
     },
     "overview": {
-      "eyebrow": "Overview",
       "trailerTitle": "{title} trailer",
       "trailerSoon": "Trailer coming soon",
       "trailerWatch": "Watch the trailer"
@@ -162,18 +155,15 @@
       "cta": "See the campaign on Gamefound"
     },
     "stores": {
-      "eyebrow": "Platforms",
       "title": "Available on",
       "description": "Find the game on the platform of your choice.",
       "visit": "Go to the store",
       "soon": "Coming soon"
     },
     "features": {
-      "eyebrow": "Gameplay",
       "title": "Features"
     },
     "gallery": {
-      "eyebrow": "Visuals",
       "title": "Gallery",
       "open": "Enlarge",
       "close": "Close",
@@ -182,12 +172,10 @@
       "viewer": "Image gallery"
     },
     "news": {
-      "eyebrow": "Devlog",
       "title": "Project news",
       "cta": "See all"
     },
     "details": {
-      "eyebrow": "Information",
       "title": "Technical details",
       "platforms": "Platforms",
       "status": "Status",
@@ -195,7 +183,6 @@
       "languages": "Languages",
       "developer": "Developer",
       "publisher": "Publisher",
-      "pressEyebrow": "Press",
       "pressTitle": "Press kit",
       "pressDescription": "Are you a journalist or a content creator? Download our press kit to access official visuals, screenshots and key information about the project.",
       "pressSoon": "The full press kit will be available closer to the official announcement. For any urgent request, contact us directly.",
@@ -209,12 +196,10 @@
     "metaTitle": "The studio",
     "metaDescription": "Celtic Edge, an independent studio built on attention to detail: our story, our values and the team.",
     "banner": {
-      "eyebrow": "Studio",
       "title": "Celtic Edge",
       "description": "An independent studio built on an eye for detail and well-made work."
     },
     "story": {
-      "eyebrow": "Origin",
       "title": "The story of the name",
       "celtic": "<em>Celtic</em> — because our cultural roots shape how we see. Celtic art, with its interlacing, repeated patterns and hidden symmetries, reminds us that complexity can emerge from simple rules, traced with patience.",
       "edge": "<em>Edge</em> — because we work at the frontier. Between craft and technology. Between the tradition of play and its forms to come. Between what is mastered and what remains to be explored.",
@@ -239,7 +224,6 @@
       }
     },
     "team": {
-      "eyebrow": "The people behind",
       "title": "The team",
       "description": "Complementary profiles brought together by the same attention to detail and the wish to create singular experiences.",
       "links": "Links"
@@ -255,7 +239,6 @@
   "BlogPage": {
     "metaTitle": "Blog",
     "metaDescription": "Devlogs, studio announcements, events and reflections on making independent games.",
-    "eyebrow": "Journal",
     "title": "Blog",
     "description": "Devlogs, studio announcements, events and reflections on making independent games.",
     "all": "All",
@@ -273,7 +256,6 @@
     },
     "back": "Back to the blog",
     "related": {
-      "eyebrow": "Read also",
       "title": "Related articles"
     },
     "linkedGame": {
@@ -290,12 +272,10 @@
     "metaTitle": "Submit a project",
     "metaDescription": "Author, independent designer or publisher? Present your game project to Celtic Edge.",
     "banner": {
-      "eyebrow": "Collaboration",
       "title": "Submit a project",
       "description": "Projects crafted with care, for partners who share our standards."
     },
     "intro": {
-      "eyebrow": "Collaboration",
       "title": "Share your vision",
       "description": "Are you an author, an independent designer or a publisher? Present us your project. We review the submissions that fit our activity and will get back to you if the project seems relevant.",
       "faqLink": "A question? See the FAQ"
@@ -359,7 +339,6 @@
     }
   },
   "Faq": {
-    "eyebrow": "Help",
     "title": "Frequently asked questions",
     "description": "Everything you need to know before submitting your project. If you can't find your answer here, <link>you can reach us</link>.",
     "all": "All",
@@ -380,7 +359,6 @@
     "metaTitle": "Contact",
     "metaDescription": "A question, a collaboration, a press request? Contact the Celtic Edge studio.",
     "banner": {
-      "eyebrow": "Talk to us",
       "title": "Contact",
       "description": "A question, a collaboration, a press request? We pay attention to every message."
     },
@@ -427,13 +405,7 @@
     "toc": "Contents",
     "updated": "Updated",
     "contact": "Contact",
-    "contactText": "For any question, contact us at",
-    "legalNotice": {
-      "eyebrow": "Legal information"
-    },
-    "privacyPolicy": {
-      "eyebrow": "Personal data"
-    }
+    "contactText": "For any question, contact us at"
   },
   "Status": {
     "system": "Celtic Edge · System status",
@@ -543,7 +515,6 @@
   "NewsletterPage": {
     "confirmed": {
       "metaTitle": "Subscription confirmed",
-      "eyebrow": "Newsletter",
       "title": "Subscription confirmed",
       "description": "Your subscription is confirmed. You will receive our next news straight to your inbox.",
       "back": "Back to home",
@@ -551,7 +522,6 @@
     },
     "error": {
       "metaTitle": "Invalid link",
-      "eyebrow": "Newsletter",
       "title": "This link no longer works",
       "description": "The confirmation link is invalid or has expired (it is valid for 48 hours), or the subscription could not be completed. Subscribe again to receive a new link.",
       "retry": "Subscribe again"
@@ -561,12 +531,10 @@
     "metaTitle": "For publishers",
     "metaDescription": "Companion app, digital adaptation and prototype: Celtic Edge helps board game publishers go digital.",
     "banner": {
-      "eyebrow": "For publishers",
       "title": "Give your games a digital life",
       "description": "Companion apps, digital adaptations and prototypes for board game publishers."
     },
     "intro": {
-      "eyebrow": "Our offers",
       "title": "Three ways to digitise your games",
       "description": "We support publishers who want to reach new players, without changing their physical game."
     },
@@ -600,7 +568,6 @@
       }
     },
     "process": {
-      "eyebrow": "How it works",
       "title": "A collaboration in four steps",
       "steps": {
         "s1": "You present your game and your goals.",

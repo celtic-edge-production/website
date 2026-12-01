@@ -65,7 +65,11 @@ export async function HomeHero() {
           <span className="font-display text-xs tracking-[0.35em] text-copper/78 uppercase">
             Scroll
           </span>
-          <div className="h-7 w-px bg-linear-to-b from-copper/72 to-transparent" />
+          {/* Une lueur descend le long du filet, fondue à ses deux bouts */}
+          <div className="relative h-10 w-px overflow-hidden [mask-image:linear-gradient(transparent,black_30%,black_70%,transparent)]">
+            <div className="absolute inset-0 bg-copper/20" />
+            <div className="absolute inset-0 animate-scroll-cue bg-linear-to-b from-transparent via-copper to-transparent motion-reduce:animate-none" />
+          </div>
         </div>
       </Container>
     </section>

@@ -3,7 +3,6 @@ import { QuestionIcon } from "@/components/brand/icons";
 import { ArrowLink } from "@/components/shared/arrow-link";
 import { Container } from "@/components/shared/container";
 import { Reveal } from "@/components/shared/reveal";
-import { Eyebrow } from "@/components/shared/section-heading";
 import { Button } from "@/components/ui/button";
 import { Link, withHash } from "@/i18n/navigation";
 
@@ -21,9 +20,6 @@ export async function SubmitBanner() {
 
       <Container size="narrow" className="relative pt-20 pb-14 md:pt-24">
         <Reveal className="text-center">
-          <Eyebrow center className="mb-4">
-            {t("eyebrow")}
-          </Eyebrow>
           <h2 className="mb-4 font-display text-3xl text-parchment md:text-4xl">{t("title")}</h2>
           <p className="mx-auto mb-8 max-w-xl text-base leading-relaxed text-mist">
             {t("description")}

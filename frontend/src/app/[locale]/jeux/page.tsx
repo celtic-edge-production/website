@@ -31,7 +31,7 @@ export default async function GamesPage({ params }: PageProps<"/[locale]/jeux">)
 
   return (
     <>
-      <PageBanner eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />
+      <PageBanner title={t("title")} description={t("description")} />
 
       <Container as="section" className="py-20 md:py-28">
         <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
