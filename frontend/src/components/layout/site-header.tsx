@@ -38,6 +38,7 @@ export async function SiteHeader() {
         { label: t("faq"), href: withHash("/soumettre", "faq") },
       ],
     },
+    { label: t("publishers"), href: "/editeurs", match: ["/editeurs"] },
     { label: t("blog"), href: "/blog", match: ["/blog"] },
   ];
 

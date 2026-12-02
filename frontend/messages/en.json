@@ -45,7 +45,7 @@
     "switchTo": "{locale, select, fr {Français} en {English} other {Other}}"
   },
   "Footer": {
-    "tagline": "Explore, create, play.",
+    "tagline": "Explore, play, create.",
     "newsletterTitle": "Stay informed",
     "copyright": "© {year} Celtic Edge Production SAS. All rights reserved."
   },

@@ -27,7 +27,7 @@ function FooterLink({ href, children }: { href: Href; children: React.ReactNode 
     <li>
       <Link
         href={href}
-        className="block text-xs tracking-wide text-mist/48 transition-colors hover:text-mist"
+        className="block text-xs tracking-wide text-mist/80 transition-colors hover:text-parchment"
       >
         {children}
       </Link>
@@ -45,8 +45,9 @@ export async function SiteFooter() {
   ]);
 
   return (
-    <footer className="border-t border-copper/12 bg-ink">
-      <Container className="pt-14 pb-8">
+    <footer className="bg-ink">
+      <Container className="pb-8">
+        <LineDivider className="mb-14" />
         <div className="mb-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Marque */}
           <div>
@@ -55,7 +56,7 @@ export async function SiteFooter() {
                 {siteConfig.name}
               </span>
             </Link>
-            <p className="mb-5 max-w-50 text-xs leading-relaxed text-mist/42">{t("tagline")}</p>
+            <p className="mb-5 max-w-50 text-xs leading-relaxed text-mist/70">{t("tagline")}</p>
             <ul className="flex flex-wrap gap-2">
               {siteConfig.socials.map((social) => (
                 <li key={social.platform}>
@@ -64,7 +65,7 @@ export async function SiteFooter() {
                     aria-label={socialLabels[social.platform]}
                     rel="noopener noreferrer"
                     target={social.url.startsWith("http") ? "_blank" : undefined}
-                    className="flex size-8 items-center justify-center border-2 border-copper/18 text-mist/45 transition-all duration-200 chamfer-5 hover:text-teal"
+                    className="flex size-8 items-center justify-center border-2 border-copper/18 text-mist/75 transition-all duration-200 chamfer-5 hover:text-teal"
                   >
                     <SocialIcon platform={social.platform} />
                   </a>
@@ -94,6 +95,7 @@ export async function SiteFooter() {
             <FooterHeading>{tNav("studio")}</FooterHeading>
             <ul className="mb-7 space-y-2.5">
               <FooterLink href="/studio">{tNav("about")}</FooterLink>
+              <FooterLink href="/editeurs">{tNav("publishers")}</FooterLink>
               <FooterLink href="/contact">{tNav("contact")}</FooterLink>
               <FooterLink href="/soumettre">{tNav("submitProject")}</FooterLink>
               <FooterLink href={withHash("/soumettre", "faq")}>{tNav("faq")}</FooterLink>
@@ -111,20 +113,18 @@ export async function SiteFooter() {
           </div>
         </div>
 
-        <LineDivider />
-
-        <div className="mt-7 flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <p className="text-xs tracking-wide text-mist/28">{t("copyright", { year })}</p>
+        <div className="flex flex-col items-center justify-between gap-4 border-t border-copper/12 pt-7 sm:flex-row">
+          <p className="text-xs tracking-wide text-mist/65">{t("copyright", { year })}</p>
           <div className="flex flex-wrap items-center justify-center gap-5">
             <Link
               href="/mentions-legales"
-              className="text-xs tracking-wide text-mist/28 transition-colors hover:text-mist/60"
+              className="text-xs tracking-wide text-mist/65 transition-colors hover:text-parchment"
             >
               {tNav("legalNotice")}
             </Link>
             <Link
               href="/confidentialite"
-              className="text-xs tracking-wide text-mist/28 transition-colors hover:text-mist/60"
+              className="text-xs tracking-wide text-mist/65 transition-colors hover:text-parchment"
             >
               {tNav("privacy")}
             </Link>

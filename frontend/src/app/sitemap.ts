@@ -9,6 +9,7 @@ const STATIC_ROUTES: Href[] = [
   "/",
   "/jeux",
   "/studio",
+  "/editeurs",
   "/blog",
   "/soumettre",
   "/contact",
