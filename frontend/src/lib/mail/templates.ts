@@ -140,7 +140,8 @@ async function layout({
 }): Promise<string> {
   const t = await getTranslations({ locale, namespace: "Emails.common" });
   const site = env.siteUrl.replace(/^https?:\/\//, "");
-  const emblem = `${env.siteUrl}/email/blade.png`;
+  // Logo du studio en 2x (266 × 64) pour les écrans haute densité
+  const logo = `${env.siteUrl}/email/logo.png`;
   return `<!doctype html>
 <html lang="${locale}">
 <head>
@@ -164,10 +165,7 @@ async function layout({
 <tr><td align="center" style="padding:36px 14px 44px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px">
 <tr><td style="padding:0 4px 22px">
-<table role="presentation" cellpadding="0" cellspacing="0"><tr>
-<td style="padding:0 12px 0 0;vertical-align:middle"><img src="${escapeHtml(emblem)}" width="22" height="22" alt="" style="display:block;border:0"></td>
-<td style="vertical-align:middle;font-family:${fonts.display};font-size:13px;letter-spacing:5px;text-transform:uppercase;color:${colors.parchment}">Celtic Edge</td>
-</tr></table>
+<img src="${escapeHtml(logo)}" width="133" height="32" alt="Celtic Edge" style="display:block;border:0;font-family:${fonts.display};font-size:16px;color:${colors.parchment}">
 </td></tr>
 <tr><td style="padding:0">
 ${hairline("copper")}
