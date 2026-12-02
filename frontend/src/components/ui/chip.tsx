@@ -15,7 +15,7 @@ export function Chip({
         "border-2 px-4 py-2 font-display text-xs tracking-[0.22em] whitespace-nowrap uppercase transition-all duration-200 chamfer-6",
         active
           ? "border-teal/60 bg-teal/12 text-teal"
-          : "border-copper/18 text-mist/55 hover:text-mist",
+          : "border-copper/18 text-mist/55 hover:border-copper hover:bg-copper hover:text-ink-deep",
         className,
       )}
       {...props}

@@ -33,9 +33,6 @@ export default async function PublishersPage() {
         <LineDivider />
       </Container>
       <ProcessSection />
-      <Container>
-        <LineDivider />
-      </Container>
       <PublishersCta />
     </>
   );
