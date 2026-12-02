@@ -1,3 +1,4 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import * as rootParams from "next/root-params";
 import { Button } from "@/components/ui/button";
@@ -45,10 +46,12 @@ export async function SiteHeader() {
   return (
     <HeaderShell>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
-        <Link href="/" className="group flex shrink-0 items-center gap-2.5" aria-label={t("home")}>
-          <span className="font-display text-[13px] tracking-[0.35em] text-parchment uppercase transition-colors group-hover:text-teal">
-            Celtic Edge
-          </span>
+        <Link
+          href="/"
+          className="shrink-0 transition-opacity hover:opacity-80"
+          aria-label={t("home")}
+        >
+          <Image src="/logo.png" alt="" width={1619} height={390} priority className="h-8 w-auto" />
         </Link>
 
         <DesktopNav entries={entries} label={t("mainNav")} />

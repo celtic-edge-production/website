@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import * as rootParams from "next/root-params";
 import { SocialIcon } from "@/components/brand/icons";
@@ -51,10 +52,14 @@ export async function SiteFooter() {
         <div className="mb-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Marque */}
           <div>
-            <Link href="/" className="group mb-3 inline-flex items-center gap-2.5">
-              <span className="font-display text-[13px] tracking-[0.32em] text-parchment uppercase transition-colors group-hover:text-teal">
-                {siteConfig.name}
-              </span>
+            <Link href="/" className="mb-4 inline-block transition-opacity hover:opacity-80">
+              <Image
+                src="/logo.png"
+                alt={siteConfig.name}
+                width={1619}
+                height={390}
+                className="h-10 w-auto"
+              />
             </Link>
             <p className="mb-5 max-w-50 text-xs leading-relaxed text-mist/70">{t("tagline")}</p>
             <ul className="flex flex-wrap gap-2">
