@@ -20,12 +20,14 @@ export async function OffersSection() {
             <h3 className="mb-3 font-display text-2xl leading-tight text-parchment">
               {t(`offers.${key}.title`)}
             </h3>
-            <p className="text-base leading-relaxed text-mist">{t(`offers.${key}.description`)}</p>
+            <p className="text-base leading-relaxed text-parchment/85">
+              {t(`offers.${key}.description`)}
+            </p>
             <ul className="mt-5">
               {points.map((point) => (
                 <li
                   key={point}
-                  className="border-t border-copper/12 py-3 text-sm leading-relaxed text-parchment/85"
+                  className="border-t border-copper/12 py-3 text-sm leading-relaxed text-mist"
                 >
                   {t(`offers.${key}.points.${point}`)}
                 </li>
