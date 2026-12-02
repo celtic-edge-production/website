@@ -4,9 +4,8 @@ import { AboutSection } from "@/components/sections/home/about-section";
 import { GamesShowcase } from "@/components/sections/home/games-showcase";
 import { HomeHero } from "@/components/sections/home/hero";
 import { LatestArticles } from "@/components/sections/home/latest-articles";
-import { NewsletterSection } from "@/components/sections/home/newsletter-section";
+import { WorkWithUs } from "@/components/sections/home/work-with-us";
 import { PartnersMarquee } from "@/components/sections/home/partners-marquee";
-import { SubmitBanner } from "@/components/sections/home/submit-banner";
 import { JsonLd } from "@/components/shared/json-ld";
 import { siteConfig } from "@/config/site";
 import { getArticles, getGames, getPartners, getUpcomingGames } from "@/content";
@@ -47,13 +46,10 @@ export default async function HomePage({ params }: PageProps<"/[locale]">) {
       />
       <HomeHero />
       <AboutSection />
-      <SubmitBanner />
+      <WorkWithUs />
       <GamesShowcase games={games} upcoming={upcoming} />
       <PartnersMarquee partners={partners} />
       <LatestArticles articles={articles} />
-      <div id="newsletter">
-        <NewsletterSection />
-      </div>
     </>
   );
 }

@@ -131,21 +131,6 @@ export function UploadIcon(props: IconProps) {
   );
 }
 
-export function QuestionIcon(props: IconProps) {
-  return (
-    <Svg viewBox="0 0 16 16" size={16} {...props}>
-      <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="0.85" />
-      <path
-        d="M6.5 6C6.5 5.17 7.17 4.5 8 4.5s1.5.67 1.5 1.5c0 1-1.5 1.5-1.5 2.5"
-        stroke="currentColor"
-        strokeWidth="0.85"
-        strokeLinecap="square"
-      />
-      <circle cx="8" cy="11.5" r="0.65" fill="currentColor" />
-    </Svg>
-  );
-}
-
 export function InfoIcon(props: IconProps) {
   return (
     <Svg viewBox="0 0 20 20" size={20} {...props}>

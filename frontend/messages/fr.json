@@ -90,7 +90,7 @@
     "metaDescription": "Celtic Edge est un studio de jeu vidéo indépendant basé à Rennes : jeux originaux, adaptations numériques de jeux de société et applications pour les éditeurs.",
     "partners": "Partenaires & Collaborateurs",
     "hero": {
-      "title": "Une nouvelle<br></br><accent>manière</accent><br></br>de jouer.",
+      "title": "Du plateau<br></br><accent>à l'écran</accent>.",
       "description": "Celtic Edge est un studio rennais qui crée ses propres jeux et donne une vie numérique aux jeux de société. Chaque projet est façonné avec soin.",
       "primaryCta": "Proposer un jeu",
       "secondaryCta": "Voir {title}",
@@ -107,8 +107,6 @@
       "title": "Suggérez votre projet",
       "description": "Vous êtes auteur, concepteur indépendant ou éditeur ? Présentez-nous votre projet de jeu vidéo, ou votre jeu de société à numériser. Nous étudions les projets qui correspondent à notre activité.",
       "cta": "Soumettre mon projet",
-      "faqTitle": "Questions fréquentes",
-      "faqDescription": "Quels projets étudions-nous ? Quel délai pour une réponse ? Qui conserve les droits ?",
       "faqCta": "Voir la FAQ"
     },
     "games": {
@@ -119,10 +117,6 @@
       "title": "Dernières publications",
       "description": "Suivez le développement de Celtic Edge : devlogs, annonces studio et événements.",
       "cta": "Accéder au blog"
-    },
-    "newsletter": {
-      "title": "Rejoignez la forge",
-      "description": "Recevez nos actualités directement dans votre boîte mail. Davantage de signal, moins de bruit."
     },
     "publishers": {
       "title": "Donnez une vie numérique à vos jeux",

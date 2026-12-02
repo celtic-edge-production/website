@@ -25,7 +25,7 @@ textes dans `messages/*.json` → `Emails`, actions dans `src/actions/`.
 
 Les e-mails reprennent la charte du site (`src/lib/mail/templates.ts`) : fond encre, carte
 « surface » bordée de cuivre, sur-titre cuivre encadré de filets, titres Caesar Dressing, séparateur à
-losange, bouton sarcelle, emblème Blade en en-tête (`public/email/blade.png`, chargé depuis
+losange, bouton sarcelle, logo du studio en en-tête (`public/email/logo.png`, chargé depuis
 `NEXT_PUBLIC_SITE_URL` : il n'apparaît pas dans les e-mails envoyés depuis un poste local).
 
 Limites propres aux clients mail :

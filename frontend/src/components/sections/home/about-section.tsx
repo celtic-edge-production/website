@@ -9,9 +9,9 @@ export async function AboutSection() {
 
   return (
     <Container as="section" className="py-24 md:py-32">
-      <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
+      <div className="mx-auto max-w-2xl text-center">
         <Reveal>
-          <SectionHeading title={t("title")} />
+          <SectionHeading center title={t("title")} />
           <p className="mt-6 mb-4 text-base leading-relaxed text-mist">{t("paragraph1")}</p>
           <p className="mb-8 text-base leading-relaxed text-mist">{t("paragraph2")}</p>
           <ArrowLink href="/studio">{t("cta")}</ArrowLink>
