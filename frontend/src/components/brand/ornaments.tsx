@@ -13,6 +13,11 @@ export function LineDivider({ className }: { className?: string }) {
   );
 }
 
+/** Séparateur discret entre deux sections d'une page : simple filet cuivre. */
+export function SectionRule({ className }: { className?: string }) {
+  return <div className={cn("h-px bg-copper/15", className)} role="separator" />;
+}
+
 /** Voile de grain argentique appliqué sur tout le site. */
 export function FilmGrain() {
   return (

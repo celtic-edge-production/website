@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { LineDivider } from "@/components/brand/ornaments";
+import { SectionRule } from "@/components/brand/ornaments";
 import { FeatureGrid } from "@/components/sections/game/feature-grid";
 import { GameDetails } from "@/components/sections/game/game-details";
 import { GameHero } from "@/components/sections/game/game-hero";
@@ -78,12 +78,12 @@ export default async function GamePage({ params }: Props) {
 
         {game.storeLinks.length > 0 && <StoreLinks links={game.storeLinks} />}
 
-        <LineDivider />
+        <SectionRule />
         <FeatureGrid title={t("features.title")} features={game.features} />
 
         {game.gallery.length > 0 && (
           <>
-            <LineDivider />
+            <SectionRule />
             <section className="py-20 md:py-24">
               <Reveal className="mb-12">
                 <SectionHeading title={t("gallery.title")} />
@@ -104,7 +104,7 @@ export default async function GamePage({ params }: Props) {
 
         {news.length > 0 && (
           <>
-            <LineDivider />
+            <SectionRule />
             <section className="py-20 md:py-24">
               <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-5">
                 <SectionHeading title={t("news.title")} />
@@ -121,7 +121,7 @@ export default async function GamePage({ params }: Props) {
           </>
         )}
 
-        <LineDivider />
+        <SectionRule />
         <GameDetails game={game} />
       </Container>
     </>

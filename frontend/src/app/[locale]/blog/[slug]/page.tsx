@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { ArrowLeftIcon } from "@/components/brand/icons";
-import { LineDivider } from "@/components/brand/ornaments";
+import { SectionRule } from "@/components/brand/ornaments";
 import { LinkedGameCallout } from "@/components/sections/blog/linked-game-callout";
 import { ShareLinks } from "@/components/sections/blog/share-links";
 import { BlogCard } from "@/components/shared/blog-card";
@@ -125,7 +125,7 @@ export default async function ArticlePage({ params }: Props) {
         {/* Devlog lié à un jeu : invitation à découvrir sa fiche */}
         {article.category === "devlog" && article.game && <LinkedGameCallout game={article.game} />}
 
-        <LineDivider className="my-10" />
+        <SectionRule className="my-10" />
 
         <footer className="flex flex-wrap items-center justify-between gap-5">
           <div className="flex items-center gap-2">

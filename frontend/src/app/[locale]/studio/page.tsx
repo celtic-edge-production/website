@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { LineDivider } from "@/components/brand/ornaments";
+import { SectionRule } from "@/components/brand/ornaments";
 import { JoinSection } from "@/components/sections/studio/join-section";
 import { NameStory } from "@/components/sections/studio/name-story";
 import { TeamSection } from "@/components/sections/studio/team-section";
@@ -36,15 +36,15 @@ export default async function StudioPage({ params }: PageProps<"/[locale]/studio
       <PageBanner title={t("title")} description={t("description")} />
       <NameStory />
       <Container>
-        <LineDivider />
+        <SectionRule />
       </Container>
       <ValuesSection />
       <Container>
-        <LineDivider />
+        <SectionRule />
       </Container>
       <TeamSection members={team} />
       <Container>
-        <LineDivider />
+        <SectionRule />
       </Container>
       <JoinSection />
     </>

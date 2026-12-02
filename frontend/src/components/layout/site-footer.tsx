@@ -46,9 +46,8 @@ export async function SiteFooter() {
   ]);
 
   return (
-    <footer className="bg-ink">
-      <Container className="pb-8">
-        <LineDivider className="mb-14" />
+    <footer className="border-t border-copper/12 bg-ink">
+      <Container className="pt-14 pb-8">
         <div className="mb-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Marque */}
           <div>
@@ -118,7 +117,9 @@ export async function SiteFooter() {
           </div>
         </div>
 
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-copper/12 pt-7 sm:flex-row">
+        <LineDivider />
+
+        <div className="mt-7 flex flex-col items-center justify-between gap-4 sm:flex-row">
           <p className="text-xs tracking-wide text-mist/65">{t("copyright", { year })}</p>
           <div className="flex flex-wrap items-center justify-center gap-5">
             <Link
