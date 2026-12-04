@@ -18,7 +18,11 @@ export async function OffersSection() {
       </Reveal>
       <ul>
         {offers.map((key) => (
-          <li key={key} className="border-t border-copper/15 first:border-t-0">
+          <li
+            key={key}
+            // Fond légèrement éclairci au survol, débordant un peu sur les côtés pour garder le texte aligné
+            className="-mx-4 border-t border-copper/15 px-4 transition-colors duration-200 first:border-t-0 hover:bg-surface md:-mx-8 md:px-8"
+          >
             <Reveal className="grid items-start gap-8 py-14 md:grid-cols-2 md:gap-16">
               <div>
                 <h3 className="font-display text-3xl leading-tight text-parchment md:text-4xl">
@@ -35,7 +39,9 @@ export async function OffersSection() {
               <ul className="space-y-4 md:pt-2">
                 {points.map((point) => (
                   <li key={point} className="flex gap-3 text-base leading-relaxed text-mist">
-                    <span aria-hidden="true" className="mt-3 h-px w-3 shrink-0 bg-copper" />
+                    <span aria-hidden="true" className="shrink-0 text-copper">
+                      –
+                    </span>
                     {t(`offers.${key}.points.${point}`)}
                   </li>
                 ))}
