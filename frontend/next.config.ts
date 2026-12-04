@@ -25,6 +25,8 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
 
   experimental: {
+    // Mises à jour de Next.js assistées par agent : correctifs de sécurité uniquement
+    agentUpgrade: "security",
     // 404 pour les URLs qui ne matchent aucune route (layout racine sous [locale]).
     globalNotFound: true,
     serverActions: {
