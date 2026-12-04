@@ -22,6 +22,10 @@ import { slugParams } from "@/lib/static-params";
 
 type Props = PageProps<"/[locale]/jeux/[slug]">;
 
+// Toute la page dépend du jeu de l'URL : la navigation attend la fiche (pré-rendue au build)
+// plutôt que d'afficher un squelette.
+export const instant = false;
+
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   return slugParams(await getGameSlugs(params.locale as AppLocale));
 }
