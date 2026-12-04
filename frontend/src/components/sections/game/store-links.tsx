@@ -24,9 +24,12 @@ export async function StoreLinks({ links }: { links: StoreLink[] }) {
             <>
               <Image src={visual.logo} alt="" className="size-14 shrink-0 object-contain" />
               <span className="flex min-w-0 flex-1 flex-col items-start gap-1 text-left">
-                <span className="font-display text-xs tracking-[0.26em] text-mist/55 uppercase">
-                  {store.url ? t("visit") : t("soon")}
-                </span>
+                {/* Seules les boutiques sans lien portent une mention (« Bientôt ») */}
+                {!store.url && (
+                  <span className="font-display text-xs tracking-[0.26em] text-mist/55 uppercase">
+                    {t("soon")}
+                  </span>
+                )}
                 <span className="font-display text-base tracking-[0.08em] text-parchment">
                   {visual.name}
                 </span>
@@ -38,7 +41,7 @@ export async function StoreLinks({ links }: { links: StoreLink[] }) {
           return (
             <Reveal as="li" key={store.platform} delay={index * 0.08}>
               <div
-                className="group relative overflow-hidden border-2 transition-transform duration-200 chamfer-10 hover:-translate-y-0.5"
+                className="group relative overflow-hidden border-2 transition-[filter] duration-200 chamfer-10 hover:brightness-125"
                 style={{ borderColor: visual.border, background: visual.background }}
               >
                 <div

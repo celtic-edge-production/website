@@ -78,13 +78,6 @@ export default async function GamePage({ params }: Props) {
       <Container>
         <GameOverview game={game} />
 
-        {game.gamefoundUrl && <GamefoundCallout url={game.gamefoundUrl} />}
-
-        {game.storeLinks.length > 0 && <StoreLinks links={game.storeLinks} />}
-
-        <SectionRule />
-        <FeatureGrid title={t("features.title")} features={game.features} />
-
         {game.gallery.length > 0 && (
           <>
             <SectionRule />
@@ -105,6 +98,18 @@ export default async function GamePage({ params }: Props) {
             </section>
           </>
         )}
+
+        <SectionRule />
+        <FeatureGrid title={t("features.title")} features={game.features} />
+
+        {game.storeLinks.length > 0 && (
+          <>
+            <SectionRule />
+            <StoreLinks links={game.storeLinks} />
+          </>
+        )}
+
+        {game.gamefoundUrl && <GamefoundCallout url={game.gamefoundUrl} />}
 
         {news.length > 0 && (
           <>

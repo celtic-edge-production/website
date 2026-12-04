@@ -2,7 +2,6 @@ import { getTranslations } from "next-intl/server";
 import { ArrowRightIcon } from "@/components/brand/icons";
 import { MarkdownContent } from "@/components/shared/markdown";
 import { Reveal } from "@/components/shared/reveal";
-import { SectionHeading } from "@/components/shared/section-heading";
 import type { Game } from "@/content";
 import { cn } from "@/lib/utils";
 
@@ -20,11 +19,9 @@ export async function GameOverview({ game }: { game: Game }) {
   return (
     <section className="py-20 md:py-24">
       <Reveal className="grid gap-12 lg:grid-cols-2 lg:gap-20">
-        <div>
-          <SectionHeading title={game.title} />
-          {game.description && (
-            <MarkdownContent className="mt-6">{game.description}</MarkdownContent>
-          )}
+        {/* Pas de titre : le nom du jeu est déjà affiché en grand dans le hero juste au-dessus */}
+        <div className="self-center">
+          {game.description && <MarkdownContent>{game.description}</MarkdownContent>}
         </div>
         <div className="flex items-center justify-center">
           {trailer?.embedUrl ? (
