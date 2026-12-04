@@ -43,12 +43,7 @@ export async function WorkWithUs() {
             <Button asChild>
               <Link href="/soumettre">{t("submit.cta")}</Link>
             </Button>
-            <ArrowLink
-              href={withHash("/soumettre", "faq")}
-              className="text-copper hover:text-copper/80"
-            >
-              {t("submit.faqCta")}
-            </ArrowLink>
+            <ArrowLink href={withHash("/soumettre", "faq")}>{t("submit.faqCta")}</ArrowLink>
           </div>
         </Reveal>
       </Container>

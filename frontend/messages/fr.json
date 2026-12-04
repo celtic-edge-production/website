@@ -535,6 +535,8 @@
     "offers": {
       "companion": {
         "title": "Application compagnon",
+        "audience": "Pour les éditeurs qui veulent enrichir leurs boîtes",
+        "cta": "Demander une démo",
         "description": "Une application unique pour tous vos jeux, que vos joueurs ouvrent depuis un QR code placé dans la boîte ou la notice.",
         "points": {
           "p1": "Compteur de points pour chaque jeu de votre catalogue",
@@ -544,6 +546,8 @@
       },
       "adaptation": {
         "title": "Adaptation numérique",
+        "audience": "Pour les éditeurs qui veulent une version jouable",
+        "cta": "Parler d'une adaptation",
         "description": "Une version numérique de vos jeux, fidèle aux règles, jouable sur mobile et sur ordinateur.",
         "points": {
           "p1": "Mise en place de l'application, puis ajout de jeux au fil du temps",
@@ -553,7 +557,9 @@
       },
       "prototype": {
         "title": "Prototype numérique",
-        "description": "Pour les auteurs et les petites maisons indépendantes : un prototype jouable pour présenter votre jeu à des éditeurs, à des joueurs ou à un financement participatif.",
+        "audience": "Pour les auteurs et les petites maisons indépendantes",
+        "cta": "Parler de votre prototype",
+        "description": "Un prototype jouable pour présenter votre jeu à des éditeurs, à des joueurs ou à un financement participatif.",
         "points": {
           "p1": "Une version jouable de votre jeu",
           "p2": "Cadrage du projet et du budget avant de commencer",

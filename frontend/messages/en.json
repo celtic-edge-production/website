@@ -535,6 +535,8 @@
     "offers": {
       "companion": {
         "title": "Companion app",
+        "audience": "For publishers who want to enrich their boxes",
+        "cta": "Request a demo",
         "description": "One app for all your games, which your players open from a QR code placed in the box or the rulebook.",
         "points": {
           "p1": "Score counter for every game in your catalogue",
@@ -544,6 +546,8 @@
       },
       "adaptation": {
         "title": "Digital adaptation",
+        "audience": "For publishers who want a playable version",
+        "cta": "Discuss an adaptation",
         "description": "A digital version of your games, faithful to the rules, playable on mobile and on computer.",
         "points": {
           "p1": "Set-up of the app, then games added over time",
@@ -553,7 +557,9 @@
       },
       "prototype": {
         "title": "Digital prototype",
-        "description": "For authors and small independent publishers: a playable prototype to present your game to publishers, players or a crowdfunding campaign.",
+        "audience": "For authors and small independent publishers",
+        "cta": "Discuss your prototype",
+        "description": "A playable prototype to present your game to publishers, players or a crowdfunding campaign.",
         "points": {
           "p1": "A playable version of your game",
           "p2": "Project and budget scoping before we start",

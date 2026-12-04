@@ -62,7 +62,8 @@ export default async function LocaleLayout({ children }: LayoutProps<"/[locale]"
       data-scroll-behavior="smooth"
       className={`${caesar.variable} ${lato.variable}`}
     >
-      <body className="flex min-h-svh flex-col">
+      {/* Les extensions de navigateur ajoutent des attributs à <body> avant l’hydratation */}
+      <body className="flex min-h-svh flex-col" suppressHydrationWarning>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-60 focus:bg-teal focus:px-4 focus:py-2 focus:font-display focus:text-xs focus:text-ink-deep focus:uppercase"
