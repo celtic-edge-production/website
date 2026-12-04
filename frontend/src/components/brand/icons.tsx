@@ -149,16 +149,6 @@ export function InfoIcon(props: IconProps) {
   );
 }
 
-export function LockIcon(props: IconProps) {
-  return (
-    <Svg viewBox="0 0 32 32" size={32} {...props}>
-      <rect x="5" y="15" width="22" height="14" stroke="currentColor" strokeWidth="0.75" />
-      <path d="M10 15V11a6 6 0 0 1 12 0v4" stroke="currentColor" strokeWidth="0.75" />
-      <circle cx="16" cy="22" r="2" fill="currentColor" opacity="0.4" />
-    </Svg>
-  );
-}
-
 export function CloseIcon(props: IconProps) {
   return (
     <Svg viewBox="0 0 11 11" size={11} {...props}>

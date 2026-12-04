@@ -1,18 +1,15 @@
 import { getTranslations } from "next-intl/server";
+import { GameFeature } from "@/components/sections/games/game-feature";
 import { ArrowLink } from "@/components/shared/arrow-link";
 import { Container } from "@/components/shared/container";
-import { ComingSoonCard, GameCard } from "@/components/shared/game-card";
 import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
 import type { Game, UpcomingGame } from "@/content";
-import { cn } from "@/lib/utils";
-
-/** Emplacements de la colonne latérale (sous le jeu mis en avant). */
-const SIDE_SLOTS = 2;
+import { withHash } from "@/i18n/navigation";
 
 /**
- * Vitrine des créations : le premier jeu annoncé en grand, puis les suivants
- * et les projets non annoncés (« Projet 0X — À venir ») dans la colonne latérale.
+ * Vitrine des créations : le premier jeu annoncé en bande pleine largeur (comme le catalogue),
+ * puis une ligne pour les projets non annoncés.
  */
 export async function GamesShowcase({
   games,
@@ -21,13 +18,13 @@ export async function GamesShowcase({
   games: Game[];
   upcoming: UpcomingGame[];
 }) {
-  const t = await getTranslations("HomePage.games");
-  const [featured, ...others] = games;
-  const secondary = others.slice(0, SIDE_SLOTS);
-  const placeholders = upcoming.slice(0, SIDE_SLOTS - secondary.length);
-  const hasSide = secondary.length + placeholders.length > 0;
+  const [t, tGames] = await Promise.all([
+    getTranslations("HomePage.games"),
+    getTranslations("GamesPage"),
+  ]);
+  const featured = games[0];
 
-  if (!featured && placeholders.length === 0) return null;
+  if (!featured && upcoming.length === 0) return null;
 
   return (
     <Container as="section" className="py-24 md:py-32">
@@ -35,23 +32,20 @@ export async function GamesShowcase({
         <SectionHeading title={t("title")} />
         <ArrowLink href="/jeux">{t("cta")}</ArrowLink>
       </Reveal>
-      <div className="grid gap-5 md:grid-cols-3">
-        {featured && (
-          <Reveal delay={0.05} className={cn(hasSide ? "md:col-span-2" : "md:col-span-3")}>
-            <GameCard game={featured} size="large" />
-          </Reveal>
-        )}
-        {hasSide && (
-          <Reveal delay={0.12} className="flex flex-col gap-5">
-            {secondary.map((game) => (
-              <GameCard key={game.slug} game={game} />
-            ))}
-            {placeholders.map((project) => (
-              <ComingSoonCard key={project.number} index={project.number} />
-            ))}
-          </Reveal>
-        )}
-      </div>
+      {featured && (
+        <Reveal delay={0.05}>
+          <GameFeature game={featured} />
+        </Reveal>
+      )}
+      {upcoming.length > 0 && (
+        <Reveal
+          delay={0.12}
+          className="mt-10 flex flex-col items-start justify-between gap-4 border-t border-copper/15 pt-8 sm:flex-row sm:items-center"
+        >
+          <p className="text-base text-mist">{tGames("upcoming", { count: upcoming.length })}</p>
+          <ArrowLink href={withHash("/", "newsletter")}>{tGames("upcomingCta")}</ArrowLink>
+        </Reveal>
+      )}
     </Container>
   );
 }

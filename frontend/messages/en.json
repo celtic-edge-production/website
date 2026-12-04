@@ -6,9 +6,6 @@
   "Common": {
     "discover": "Discover",
     "readArticle": "Read the article",
-    "comingSoon": "Coming soon",
-    "projectNumber": "Project {number}",
-    "comingSoonDescription": "This project will be revealed soon.",
     "readingTime": "{minutes} min read",
     "skipToContent": "Skip to content"
   },
