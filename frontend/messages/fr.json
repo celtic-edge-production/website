@@ -129,7 +129,8 @@
     "metaDescription": "Les jeux de Celtic Edge : des projets façonnés avec soin, conçus pour marquer.",
     "title": "Nos créations",
     "description": "Des projets façonnés avec soin, conçus pour marquer. Chaque titre naît d'une intention précise.",
-    "note": "De nouveaux titres seront annoncés au fur et à mesure de leur développement. Rejoignez notre newsletter pour être informé en avant-première."
+    "upcoming": "{count, plural, one {Un autre projet est en préparation.} other {# autres projets sont en préparation.}}",
+    "upcomingCta": "Être prévenu de leur annonce"
   },
   "GamePage": {
     "hero": {

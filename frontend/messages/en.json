@@ -129,7 +129,8 @@
     "metaDescription": "Celtic Edge's games: projects crafted with care, made to leave a mark.",
     "title": "Our creations",
     "description": "Projects crafted with care, made to leave a mark. Every title is born from a precise intention.",
-    "note": "New titles will be announced as they are developed. Join our newsletter to be the first to know."
+    "upcoming": "{count, plural, one {Another project is in the works.} other {# more projects are in the works.}}",
+    "upcomingCta": "Hear when they are announced"
   },
   "GamePage": {
     "hero": {

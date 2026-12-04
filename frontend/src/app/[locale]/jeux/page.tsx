@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { InfoIcon } from "@/components/brand/icons";
 import { Container } from "@/components/shared/container";
-import { ComingSoonCard, GameCard } from "@/components/shared/game-card";
+import { GameFeature } from "@/components/sections/games/game-feature";
+import { ArrowLink } from "@/components/shared/arrow-link";
 import { PageBanner } from "@/components/shared/page-banner";
-import { Panel } from "@/components/shared/panel";
 import { Reveal } from "@/components/shared/reveal";
 import { getGames, getUpcomingGames } from "@/content";
+import { withHash } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/seo";
 
@@ -34,30 +34,24 @@ export default async function GamesPage({ params }: PageProps<"/[locale]/jeux">)
       <PageBanner title={t("title")} description={t("description")} />
 
       <Container as="section" className="py-20 md:py-28">
-        <ul className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {/* Un jeu par bande pleine largeur, côtés alternés */}
+        <ul className="space-y-10">
           {games.map((game, i) => (
-            <Reveal as="li" key={game.slug} delay={i * 0.08} className="h-full">
-              <GameCard game={game} />
-            </Reveal>
-          ))}
-          {upcoming.map((project, i) => (
-            <Reveal
-              as="li"
-              key={`upcoming-${project.number}`}
-              delay={(games.length + i) * 0.08}
-              className="h-full"
-            >
-              <ComingSoonCard index={project.number} variant="full" />
+            <Reveal as="li" key={game.slug} delay={i * 0.08}>
+              <GameFeature game={game} reverse={i % 2 === 1} />
             </Reveal>
           ))}
         </ul>
 
-        <Reveal delay={0.3} className="mt-16">
-          <Panel className="flex items-center gap-4 border-copper/14 px-7 py-5">
-            <InfoIcon className="shrink-0 text-copper" />
-            <p className="text-xs leading-relaxed text-mist/55">{t("note")}</p>
-          </Panel>
-        </Reveal>
+        {upcoming.length > 0 && (
+          <Reveal
+            delay={0.2}
+            className="mt-14 flex flex-col items-start justify-between gap-4 border-t border-copper/15 pt-8 sm:flex-row sm:items-center"
+          >
+            <p className="text-base text-mist">{t("upcoming", { count: upcoming.length })}</p>
+            <ArrowLink href={withHash("/", "newsletter")}>{t("upcomingCta")}</ArrowLink>
+          </Reveal>
+        )}
       </Container>
     </>
   );
