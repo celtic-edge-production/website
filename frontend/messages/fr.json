@@ -377,7 +377,8 @@
       },
       "success": {
         "title": "Message envoyé.",
-        "description": "Merci de nous avoir contactés. Nous répondons généralement sous 3 à 5 jours ouvrés."
+        "description": "Merci de nous avoir contactés. Nous répondons généralement sous 3 à 5 jours ouvrés.",
+        "again": "Envoyer un autre message"
       },
       "submitting": "Envoi en cours…"
     },

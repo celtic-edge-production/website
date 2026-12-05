@@ -377,7 +377,8 @@
       },
       "success": {
         "title": "Message sent.",
-        "description": "Thank you for contacting us. We usually reply within 3 to 5 business days."
+        "description": "Thank you for contacting us. We usually reply within 3 to 5 business days.",
+        "again": "Send another message"
       },
       "submitting": "Sending…"
     },

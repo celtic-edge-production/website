@@ -1,6 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
+import { useState } from "react";
 import { sendContactMessage, type ContactField } from "@/actions/contact";
 import { CONTACT_LIMITS, CONTACT_SUBJECTS } from "@/actions/contact.config";
 import { FormExtras, FormMessage } from "@/components/forms/form-extras";
@@ -11,8 +12,16 @@ import { Button } from "@/components/ui/button";
 import { Checkbox, FormField, Input, NativeSelect, Textarea } from "@/components/ui/form";
 import { Link } from "@/i18n/navigation";
 
-/** Formulaire de contact : envoyé par e-mail au studio (Mailjet), accusé de réception au visiteur. */
+/**
+ * Formulaire de contact : envoyé par e-mail au studio (Mailjet), accusé de réception au visiteur.
+ * Après un envoi réussi, « Envoyer un autre message » remonte un formulaire neuf (nouvelle clé).
+ */
 export function ContactForm() {
+  const [formKey, setFormKey] = useState(0);
+  return <MessageForm key={formKey} reset={() => setFormKey((k) => k + 1)} />;
+}
+
+function MessageForm({ reset }: { reset: () => void }) {
   const t = useTranslations("ContactPage.form");
   const tForm = useTranslations("Forms");
 
@@ -43,7 +52,18 @@ export function ContactForm() {
     });
 
   if (state.status === "success") {
-    return <FormSuccess title={t("success.title")}>{t("success.description")}</FormSuccess>;
+    return (
+      <FormSuccess
+        title={t("success.title")}
+        action={
+          <Button type="button" onClick={reset}>
+            {t("success.again")}
+          </Button>
+        }
+      >
+        {t("success.description")}
+      </FormSuccess>
+    );
   }
 
   return (
