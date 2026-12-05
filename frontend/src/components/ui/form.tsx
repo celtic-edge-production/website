@@ -57,7 +57,7 @@ export function FormField({
         )}
       </label>
       {children}
-      {hint && <p className="mt-1 text-xs text-mist/35">{hint}</p>}
+      {hint && <p className="mt-1.5 text-sm text-mist/70">{hint}</p>}
       {error && (
         <p id={`${htmlFor}-error`} className="mt-1.5 text-xs text-copper" role="alert">
           {error}
@@ -96,7 +96,7 @@ export function Checkbox({
         >
           <CheckIcon />
         </span>
-        <span className="text-xs leading-relaxed text-mist/60 transition-colors group-hover:text-mist">
+        <span className="text-sm leading-relaxed text-mist transition-colors group-hover:text-parchment">
           {label}
         </span>
       </label>

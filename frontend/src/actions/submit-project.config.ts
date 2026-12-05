@@ -1,5 +1,5 @@
 /** Règles du formulaire de soumission, partagées client / serveur (et alignées sur Strapi). */
-export const PROJECT_TYPES = ["game", "prototype", "collaboration", "other"] as const;
+export const PROJECT_TYPES = ["game", "adaptation", "prototype", "collaboration", "other"] as const;
 
 export const SUBMISSION_LIMITS = {
   minDescription: 80,

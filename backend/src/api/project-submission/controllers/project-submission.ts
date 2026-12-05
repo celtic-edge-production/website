@@ -36,7 +36,7 @@ export default factories.createCoreController(UID, ({ strapi }) => ({
 
     const projectType = asEnum(
       body.projectType,
-      ['game', 'prototype', 'collaboration', 'other'] as const,
+      ['game', 'adaptation', 'prototype', 'collaboration', 'other'] as const,
       null
     );
     const data = {

@@ -965,7 +965,9 @@ export interface ApiProjectSubmissionProjectSubmission extends Struct.Collection
     > &
       Schema.Attribute.Private;
     presentationUrl: Schema.Attribute.String & Schema.Attribute.Private;
-    projectType: Schema.Attribute.Enumeration<['game', 'prototype', 'collaboration', 'other']> &
+    projectType: Schema.Attribute.Enumeration<
+      ['game', 'adaptation', 'prototype', 'collaboration', 'other']
+    > &
       Schema.Attribute.Required &
       Schema.Attribute.Private;
     publishedAt: Schema.Attribute.DateTime;

@@ -16,7 +16,7 @@
     "studio": { "type": "string", "private": true },
     "projectType": {
       "type": "enumeration",
-      "enum": ["game", "prototype", "collaboration", "other"],
+      "enum": ["game", "adaptation", "prototype", "collaboration", "other"],
       "required": true,
       "private": true
     },

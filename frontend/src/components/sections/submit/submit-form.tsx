@@ -15,8 +15,17 @@ import { Link } from "@/i18n/navigation";
 
 const MB = 1024 * 1024;
 
-/** Formulaire « Soumettre un projet » : enregistré dans Strapi (« Projet soumis »). */
+/**
+ * Formulaire « Soumettre un projet » : enregistré dans Strapi (« Projet soumis »).
+ * Après un envoi réussi, « Soumettre un autre projet » remonte un formulaire neuf (nouvelle clé) :
+ * l'état d'une Server Action ne peut pas être remis à zéro autrement.
+ */
 export function SubmitForm() {
+  const [formKey, setFormKey] = useState(0);
+  return <ProjectForm key={formKey} reset={() => setFormKey((k) => k + 1)} />;
+}
+
+function ProjectForm({ reset }: { reset: () => void }) {
   const t = useTranslations("SubmitPage.form");
   const tForm = useTranslations("Forms");
   const [descriptionLength, setDescriptionLength] = useState(0);
@@ -49,6 +58,7 @@ export function SubmitForm() {
             : files.some((f) => f.size > SUBMISSION_LIMITS.maxFileSize)
               ? t("errors.fileSize", { max: SUBMISSION_LIMITS.maxFileSize / MB })
               : undefined,
+        rights: data.get("rights") ? undefined : t("errors.rights"),
         consent: data.get("consent") ? undefined : tForm("errors.consent"),
       };
     });
@@ -58,12 +68,17 @@ export function SubmitForm() {
       <FormSuccess
         title={t("success.title")}
         action={
-          <Link
-            href="/"
-            className="font-display text-xs tracking-[0.2em] text-teal uppercase transition-colors hover:text-teal-light"
-          >
-            {t("success.back")}
-          </Link>
+          <div className="flex flex-wrap items-center justify-center gap-6">
+            <Button type="button" onClick={reset}>
+              {t("success.again")}
+            </Button>
+            <Link
+              href="/"
+              className="font-display text-xs tracking-[0.2em] text-teal uppercase transition-colors hover:text-teal-light"
+            >
+              {t("success.back")}
+            </Link>
+          </div>
         }
       >
         {t("success.description")}
@@ -180,6 +195,12 @@ export function SubmitForm() {
           </p>
         )}
       </div>
+
+      <p className="border-l-2 border-copper/40 pl-4 text-sm leading-relaxed text-mist">
+        {t("disclaimer")}
+      </p>
+
+      <Checkbox id="sub-rights" name="rights" error={errors.rights} label={t("rightsConfirm")} />
 
       <Checkbox
         id="sub-consent"

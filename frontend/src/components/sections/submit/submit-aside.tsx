@@ -1,9 +1,7 @@
 import { getTranslations } from "next-intl/server";
-import { ArrowRightIcon } from "@/components/brand/icons";
 import { Panel, PanelTitle } from "@/components/shared/panel";
-import { Link, withHash } from "@/i18n/navigation";
 
-/** Colonne latérale de la page de soumission : critères, processus, accès FAQ. */
+/** Colonne latérale de la page de soumission : critères et processus. */
 export async function SubmitAside() {
   const t = await getTranslations("SubmitPage.aside");
   const criteria = ["identity", "universe", "commitment", "intent"] as const;
@@ -38,19 +36,6 @@ export async function SubmitAside() {
           ))}
         </ol>
       </Panel>
-
-      <Link
-        href={withHash("/soumettre", "faq")}
-        className="group flex w-full items-center justify-between gap-3 border-2 border-teal/14 bg-teal/[0.025] p-4 text-left text-teal transition-colors chamfer-8"
-      >
-        <span>
-          <span className="mb-0.5 block font-display text-xs tracking-[0.18em] text-teal/70 uppercase transition-colors group-hover:text-teal">
-            {t("faqTitle")}
-          </span>
-          <span className="block text-xs text-mist/50">{t("faqDescription")}</span>
-        </span>
-        <ArrowRightIcon />
-      </Link>
     </div>
   );
 }

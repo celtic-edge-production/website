@@ -278,6 +278,7 @@
       "type": "Type de projet",
       "types": {
         "game": "Nouveau jeu",
+        "adaptation": "Adaptation d'un jeu de société",
         "prototype": "Prototype",
         "collaboration": "Collaboration",
         "other": "Autre"
@@ -303,7 +304,8 @@
       "success": {
         "title": "Dossier reçu.",
         "description": "Merci d'avoir partagé votre projet. Nous l'étudierons, et nous reviendrons vers vous s'il correspond à notre activité.",
-        "back": "Retour à l'accueil"
+        "back": "Retour à l'accueil",
+        "again": "Soumettre un autre projet"
       },
       "submitting": "Envoi en cours…",
       "filesRules": "PDF, ZIP, PNG ou JPG — {max} fichiers maximum, {size} Mo chacun",
@@ -321,12 +323,10 @@
       "process": "Le processus",
       "steps": {
         "submit": "Vous soumettez votre dossier via ce formulaire.",
-        "review": "Nous l'étudions dans les meilleurs délais.",
+        "review": "Nous l'étudions et vous répondons sous 3 à 5 jours ouvrés.",
         "contact": "Si le projet correspond à notre activité, nous prenons contact.",
         "decide": "Nous définissons ensemble si une collaboration a du sens."
-      },
-      "faqTitle": "Vous avez des questions ?",
-      "faqDescription": "Consultez la FAQ complète"
+      }
     }
   },
   "Faq": {

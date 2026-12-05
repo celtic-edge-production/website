@@ -278,6 +278,7 @@
       "type": "Project type",
       "types": {
         "game": "New game",
+        "adaptation": "Board game adaptation",
         "prototype": "Prototype",
         "collaboration": "Collaboration",
         "other": "Other"
@@ -303,7 +304,8 @@
       "success": {
         "title": "Submission received.",
         "description": "Thank you for sharing your project. We will review it, and will get back to you if it fits our activity.",
-        "back": "Back to home"
+        "back": "Back to home",
+        "again": "Submit another project"
       },
       "submitting": "Sending…",
       "filesRules": "PDF, ZIP, PNG or JPG — {max} files maximum, {size} MB each",
@@ -321,12 +323,10 @@
       "process": "The process",
       "steps": {
         "submit": "You submit your project through this form.",
-        "review": "We review it as soon as we can.",
+        "review": "We review it and reply within 3 to 5 working days.",
         "contact": "If the project fits our activity, we get in touch.",
         "decide": "Together we decide whether a collaboration makes sense."
-      },
-      "faqTitle": "Do you have questions?",
-      "faqDescription": "See the full FAQ"
+      }
     }
   },
   "Faq": {
