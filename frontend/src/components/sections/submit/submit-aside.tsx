@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { KnotBullet } from "@/components/brand/ornaments";
 import { Panel, PanelTitle } from "@/components/shared/panel";
 
 /** Colonne latérale de la page de soumission : critères et processus. */
@@ -14,9 +15,7 @@ export async function SubmitAside() {
         <ul className="space-y-3">
           {criteria.map((key) => (
             <li key={key} className="flex items-start gap-2.5">
-              <span aria-hidden="true" className="mt-0.5 shrink-0 text-xs text-teal">
-                ◈
-              </span>
+              <KnotBullet className="mt-0.5 size-4" />
               <span className="text-xs leading-relaxed text-mist">{t(`criteria.${key}`)}</span>
             </li>
           ))}
@@ -28,7 +27,7 @@ export async function SubmitAside() {
         <ol className="space-y-4">
           {steps.map((key, i) => (
             <li key={key} className="flex items-start gap-3">
-              <span className="flex size-5 shrink-0 items-center justify-center border-2 border-teal/28 font-display text-xs text-teal chamfer-3">
+              <span className="w-3 shrink-0 text-xs leading-relaxed font-bold text-copper tabular-nums">
                 {i + 1}
               </span>
               <span className="text-xs leading-relaxed text-mist">{t(`steps.${key}`)}</span>

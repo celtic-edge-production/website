@@ -29,7 +29,9 @@ export default async function ContactPage() {
       <PageBanner title={t("title")} description={t("description")} />
       <Container as="section" className="py-20">
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_340px] lg:gap-16">
-          <ContactForm />
+          <Reveal>
+            <ContactForm />
+          </Reveal>
           <Reveal delay={0.1} className="lg:sticky lg:top-28">
             <ContactAside />
           </Reveal>

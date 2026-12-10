@@ -196,7 +196,7 @@ function ProjectForm({ reset }: { reset: () => void }) {
         )}
       </div>
 
-      <p className="border-l-2 border-copper/40 pl-4 text-sm leading-relaxed text-mist">
+      <p className="border-l-2 border-copper/40 pl-4 text-sm leading-relaxed text-mist italic">
         {t("disclaimer")}
       </p>
 

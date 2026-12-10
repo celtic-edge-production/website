@@ -1,4 +1,5 @@
 import { getTranslations } from "next-intl/server";
+import { KnotBullet } from "@/components/brand/ornaments";
 import { ArrowLink } from "@/components/shared/arrow-link";
 import { Container } from "@/components/shared/container";
 import { Reveal } from "@/components/shared/reveal";
@@ -39,9 +40,7 @@ export async function OffersSection() {
               <ul className="space-y-4 md:pt-2">
                 {points.map((point) => (
                   <li key={point} className="flex gap-3 text-base leading-relaxed text-mist">
-                    <span aria-hidden="true" className="shrink-0 text-copper">
-                      –
-                    </span>
+                    <KnotBullet className="mt-1" />
                     {t(`offers.${key}.points.${point}`)}
                   </li>
                 ))}

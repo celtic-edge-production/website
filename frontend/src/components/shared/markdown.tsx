@@ -61,7 +61,9 @@ export function MarkdownContent({
             );
           },
           ul: ({ children }) => (
-            <ul className="mb-4 ml-5 list-disc space-y-1.5 marker:text-teal">{children}</ul>
+            <ul className="mb-4 space-y-1.5 [&>li]:relative [&>li]:pl-7 [&>li]:before:absolute [&>li]:before:top-[0.3em] [&>li]:before:left-0 [&>li]:before:size-4 [&>li]:before:bg-copper [&>li]:before:content-[''] [&>li]:before:[mask:url(/shield-knot.svg)_center/contain_no-repeat]">
+              {children}
+            </ul>
           ),
           ol: ({ children }) => (
             <ol className="mb-4 ml-5 list-decimal space-y-1.5 marker:text-teal">{children}</ol>

@@ -65,7 +65,9 @@ export default async function SubmitPage({ params }: PageProps<"/[locale]/soumet
         </Reveal>
 
         <div className="grid items-start gap-12 lg:grid-cols-[1fr_340px] lg:gap-16">
-          <SubmitForm />
+          <Reveal>
+            <SubmitForm />
+          </Reveal>
           <Reveal delay={0.1} className="lg:sticky lg:top-28">
             <SubmitAside />
           </Reveal>

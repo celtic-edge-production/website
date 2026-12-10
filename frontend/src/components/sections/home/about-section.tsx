@@ -25,7 +25,10 @@ export async function AboutSection() {
         <Reveal delay={0.1}>
           <ul className="space-y-6">
             {values.map((key) => (
-              <li key={key} className="border-t-2 border-copper/55 pt-4">
+              <li
+                key={key}
+                className="border-t-2 border-copper/55 pt-4 first:border-t-0 first:pt-0"
+              >
                 <p className="font-display text-2xl leading-tight text-parchment">
                   {tValues(`items.${key}.title`)}
                 </p>

@@ -18,6 +18,19 @@ export function SectionRule({ className }: { className?: string }) {
   return <div className={cn("h-px bg-copper/15", className)} role="separator" />;
 }
 
+/** Puce de liste : nœud bouclier celtique. Placer `mt-*` pour le centrer sur la première ligne. */
+export function KnotBullet({ className }: { className?: string }) {
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "block size-[1.125rem] shrink-0 bg-copper [mask:url(/shield-knot.svg)_center/contain_no-repeat]",
+        className,
+      )}
+    />
+  );
+}
+
 /** Voile de grain argentique appliqué sur tout le site. */
 export function FilmGrain() {
   return (
