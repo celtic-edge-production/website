@@ -191,10 +191,10 @@
       "description": "Un studio indépendant fondé sur le goût du détail et du travail bien fait."
     },
     "story": {
-      "title": "L'histoire du nom",
-      "celtic": "<em>Celtic</em> — parce que nos racines culturelles nourrissent notre regard. L'art celtique, avec ses entrelacs, ses motifs répétés, ses symétries cachées, nous rappelle que la complexité peut émerger de règles simples, tracées avec patience.",
-      "edge": "<em>Edge</em> — parce que nous travaillons à la frontière. Entre l'artisanat et la technologie. Entre la tradition du jeu et ses formes à venir. Entre ce qui est maîtrisé et ce qui reste à explorer.",
-      "together": "Ensemble, ces deux mots décrivent notre posture : des gens qui taillent avec soin, sur le bord de quelque chose de nouveau.",
+      "title": "Notre histoire",
+      "origin": "Tout a commencé par un projet de fin d'études. Enzo jouait à des jeux de société que peu de gens connaissent, et trouver des joueurs n'était pas toujours simple. D'où une question : et si on les numérisait ? On pourrait y jouer seul, ou avec n'importe qui, sans frontières. Il a proposé l'idée à Jovan et Ethan, et ils ont dit oui. Avant d'être une équipe, nous sommes trois amis, qui aiment les défis, les jeux vidéo et les jeux de société.",
+      "formerName": "À l'époque, nous nous appelions <em>OMGG</em>, pour <em>One More Good Game</em>. C'était court, un peu geek, avec un clin d'œil à « OMG » et au « GG » des joueurs. Mais en deux ans de projet, les gens se trompaient souvent ou le retenaient mal, et il ne collait plus à notre identité. Il nous fallait un nom avec du caractère, et plus professionnel.",
+      "name": "Nous sommes devenus Celtic Edge. <em>Celtic</em>, pour nos racines et pour l'art des entrelacs, où la complexité naît de règles simples, un peu comme dans un bon jeu de société. <em>Edge</em>, parce que nous travaillons à la frontière, entre le plateau et l'écran.",
       "imageAlt": "L'atelier du studio"
     },
     "values": {

@@ -191,10 +191,10 @@
       "description": "An independent studio built on an eye for detail and well-made work."
     },
     "story": {
-      "title": "The story of the name",
-      "celtic": "<em>Celtic</em> — because our cultural roots shape how we see. Celtic art, with its interlacing, repeated patterns and hidden symmetries, reminds us that complexity can emerge from simple rules, traced with patience.",
-      "edge": "<em>Edge</em> — because we work at the frontier. Between craft and technology. Between the tradition of play and its forms to come. Between what is mastered and what remains to be explored.",
-      "together": "Together, these two words describe our stance: people who cut with care, on the edge of something new.",
+      "title": "Our story",
+      "origin": "It all started as a final-year student project. Enzo was playing board games that few people know, and finding players wasn't always easy. Which raised a question: what if we made them digital? You could play them alone, or with anyone, without borders. He pitched the idea to Jovan and Ethan, and they said yes. Before being a team, we are three friends who love challenges, video games and board games.",
+      "formerName": "Back then we were called <em>OMGG</em>, for <em>One More Good Game</em>. It was short, a bit geeky, with a nod to “OMG” and the players' “GG”. But over two years of the project, people often got it wrong or struggled to remember it, and it no longer matched our identity. We needed a name with character, and a more professional one.",
+      "name": "We became Celtic Edge. <em>Celtic</em>, for our roots and for the art of interlacing, where complexity grows out of simple rules, much like in a good board game. <em>Edge</em>, because we work at the frontier, between the table and the screen.",
       "imageAlt": "The studio workshop"
     },
     "values": {

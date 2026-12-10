@@ -9,6 +9,7 @@ const emphasis = (chunks: React.ReactNode) => (
   <em className="text-parchment/70 not-italic">{chunks}</em>
 );
 
+/** Naissance du studio, de son premier nom (OMGG) à Celtic Edge. */
 export async function NameStory() {
   const t = await getTranslations("StudioPage.story");
 
@@ -18,9 +19,9 @@ export async function NameStory() {
         <Reveal>
           <SectionHeading title={t("title")} />
           <div className="mt-6 space-y-4 text-base leading-relaxed text-mist">
-            <p>{t.rich("celtic", { em: emphasis })}</p>
-            <p>{t.rich("edge", { em: emphasis })}</p>
-            <p>{t("together")}</p>
+            <p>{t("origin")}</p>
+            <p>{t.rich("formerName", { em: emphasis })}</p>
+            <p>{t.rich("name", { em: emphasis })}</p>
           </div>
         </Reveal>
         <Reveal delay={0.1} className="relative">
