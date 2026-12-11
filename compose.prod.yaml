@@ -64,9 +64,10 @@ services:
       dockerfile: docker/frontend.Dockerfile
     image: celtic-edge-frontend:latest
     restart: unless-stopped
+    # Démarre sans attendre que Strapi soit prêt, pour afficher la page de maintenance au plus tôt
+    # (docker/frontend-start.sh attend ensuite Strapi avant le build)
     depends_on:
-      strapi:
-        condition: service_healthy
+      - strapi
     environment:
       # Strapi sur le réseau interne (build + rendus à la demande) ; adresse publique pour le navigateur
       STRAPI_URL: http://strapi:1337

@@ -174,7 +174,8 @@ Deux workflows GitHub Actions :
 
 `docker/deploy.sh` aligne le dépôt sur `origin/main` (`git reset --hard`), relance
 `dcp up -d --build` et attend que les services soient en bonne santé : le workflow échoue si le
-site ne démarre pas. Le site est indisponible 1 à 3 min pendant son build. Le contenu saisi dans
+site ne démarre pas. Pendant son build (1 à 3 min), le site affiche une page de maintenance
+(`docker/maintenance.mjs`). Le contenu saisi dans
 Strapi ne passe pas par là (webhooks).
 
 Le **premier déploiement se fait à la main** (section ci-dessus) : `.env.production`, le compte
@@ -238,7 +239,7 @@ perte, en générer une autre). Tester avec Actions → **Deploy** → **Run wor
 | Besoin                    | Commande                                                                                                          |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | État / logs               | `dcp ps` · `dcp logs -f strapi`                                                                                   |
-| Mettre à jour le code     | automatique au push sur `main` ; à la main : `sh docker/deploy.sh` (site indisponible 1 à 3 min)                  |
+| Mettre à jour le code     | automatique au push sur `main` ; à la main : `sh docker/deploy.sh` (maintenance affichée 1 à 3 min)               |
 | Reconstruire le site seul | `dcp restart frontend`                                                                                            |
 | Régénérer les tokens      | `dcp run --rm strapi node scripts/create-api-tokens.js --regenerate` puis `dcp up -d`                             |
 | Sauvegarder la base       | `dcp exec -T postgres pg_dump -U strapi strapi \| gzip > strapi-$(date +%F).sql.gz`                               |
