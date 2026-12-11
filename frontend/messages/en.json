@@ -158,9 +158,8 @@
       "title": "Gallery",
       "open": "Enlarge",
       "close": "Close",
-      "previous": "Previous",
-      "next": "Next",
-      "viewer": "Image gallery"
+      "viewer": "Game gallery",
+      "video": "Video"
     },
     "news": {
       "title": "Project news",

@@ -158,9 +158,8 @@
       "title": "Galerie",
       "open": "Agrandir",
       "close": "Fermer",
-      "previous": "Précédente",
-      "next": "Suivante",
-      "viewer": "Galerie d'images"
+      "viewer": "Galerie du jeu",
+      "video": "Vidéo"
     },
     "news": {
       "title": "Actualités du projet",

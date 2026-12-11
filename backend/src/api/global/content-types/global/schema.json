@@ -26,6 +26,12 @@
       "required": true,
       "pluginOptions": { "i18n": { "localized": true } }
     },
+    "heroVideo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["videos"],
+      "pluginOptions": { "i18n": { "localized": false } }
+    },
     "defaultSeo": {
       "type": "component",
       "repeatable": false,

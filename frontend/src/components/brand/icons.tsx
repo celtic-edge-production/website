@@ -158,35 +158,6 @@ export function CloseIcon(props: IconProps) {
 }
 
 /** Flèches de la visionneuse (précédente / suivante) */
-export function PreviousIcon(props: IconProps) {
-  return (
-    <Svg viewBox="0 0 11 9" size={11} height={9} {...props}>
-      <path d="M5 1L1 4.5 5 8M1 4.5h9" stroke="currentColor" strokeWidth="1" />
-    </Svg>
-  );
-}
-
-export function NextIcon(props: IconProps) {
-  return (
-    <Svg viewBox="0 0 11 9" size={11} height={9} {...props}>
-      <path d="M6 1l4 3.5L6 8M10 4.5H1" stroke="currentColor" strokeWidth="1" />
-    </Svg>
-  );
-}
-
-export function ExpandIcon(props: IconProps) {
-  return (
-    <Svg viewBox="0 0 20 20" size={20} {...props}>
-      <path
-        d="M8 3H3v5M17 12v5h-5M12 3h5v5M3 12v5h5"
-        stroke="currentColor"
-        strokeWidth="1"
-        strokeLinecap="square"
-      />
-    </Svg>
-  );
-}
-
 export function LinkIcon(props: IconProps) {
   return (
     <Svg viewBox="0 0 10 10" size={10} {...props}>

@@ -86,13 +86,12 @@ export default async function GamePage({ params }: Props) {
                 <SectionHeading title={t("gallery.title")} />
               </Reveal>
               <Gallery
-                images={game.gallery}
+                items={game.gallery}
                 labels={{
                   open: t("gallery.open"),
                   close: t("gallery.close"),
-                  previous: t("gallery.previous"),
-                  next: t("gallery.next"),
                   viewer: t("gallery.viewer"),
+                  video: t("gallery.video"),
                 }}
               />
             </section>

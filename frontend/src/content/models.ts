@@ -55,6 +55,12 @@ export interface Trailer {
   embedUrl: string | null;
 }
 
+/** Élément de la galerie d'un jeu : capture, vidéo envoyée dans Strapi ou vidéo YouTube / Vimeo. */
+export type GalleryItem =
+  | ({ type: "image" } & ImageAsset)
+  | { type: "video"; src: string; alt: string }
+  | { type: "embed"; embedUrl: string; url: string; thumbnail: string | null; alt: string };
+
 export interface Game {
   slug: string;
   title: string;
@@ -74,7 +80,7 @@ export interface Game {
   pressKitUrl: string | null;
   storeLinks: StoreLink[];
   features: { title: string; description: string }[];
-  gallery: ImageAsset[];
+  gallery: GalleryItem[];
   techInfo: { platforms: string; languages: string; developer: string; publisher: string };
   seo: Seo | null;
 }
@@ -238,6 +244,41 @@ export function toTrailer(url: string | null | undefined): Trailer | null {
   return { url, embedUrl: null };
 }
 
+/** Galerie dans l'ordre de Steam : les vidéos (liens puis fichiers), ensuite les captures. */
+function toGallery(game: StrapiGame): GalleryItem[] {
+  const label = (i: number) => `${game.title} — ${i + 1}`;
+
+  const embeds = (game.videoLinks ?? []).flatMap(({ url }, i): GalleryItem[] => {
+    const video = toTrailer(url);
+    if (!video?.embedUrl) return [];
+    const youtubeId = video.embedUrl.match(/youtube-nocookie\.com\/embed\/([\w-]+)/)?.[1];
+    return [
+      {
+        type: "embed",
+        embedUrl: video.embedUrl,
+        url,
+        thumbnail: youtubeId ? `https://i.ytimg.com/vi/${youtubeId}/mqdefault.jpg` : null,
+        alt: label(i),
+      },
+    ];
+  });
+
+  const files = (game.gallery ?? []).flatMap((media, i): GalleryItem[] => {
+    if (media.mime?.startsWith("video/")) {
+      const src = getStrapiPublicMediaUrl(media.url);
+      return src ? [{ type: "video", src, alt: media.alternativeText || label(i) }] : [];
+    }
+    const image = toImage(media, label(i));
+    return image ? [{ type: "image", ...image }] : [];
+  });
+
+  return [
+    ...embeds,
+    ...files.filter((item) => item.type === "video"),
+    ...files.filter((item) => item.type === "image"),
+  ];
+}
+
 export function toGame(game: StrapiGame): Game {
   const storeLinks = (game.storeLinks ?? []).map(({ platform, url }) => ({
     platform,
@@ -261,9 +302,7 @@ export function toGame(game: StrapiGame): Game {
     pressKitUrl: getStrapiPublicMediaUrl(game.pressKit?.url),
     storeLinks,
     features: (game.features ?? []).map(({ title, description }) => ({ title, description })),
-    gallery: (game.gallery ?? [])
-      .map((media, i) => toImage(media, `${game.title} — ${i + 1}`))
-      .filter((img): img is ImageAsset => img !== null),
+    gallery: toGallery(game),
     techInfo: {
       platforms: game.techInfo?.platforms ?? "",
       languages: game.techInfo?.languages ?? "",

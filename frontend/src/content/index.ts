@@ -1,4 +1,5 @@
 import "server-only";
+import { getGlobal, getStrapiPublicMediaUrl } from "@/lib/strapi";
 import type { AppLocale } from "@/i18n/routing";
 import { fetchArticleBySlug, fetchArticles } from "@/lib/strapi/queries/articles";
 import { fetchFaqItems } from "@/lib/strapi/queries/faq";
@@ -33,6 +34,14 @@ import {
 
 export type * from "./models";
 export type { LegalDocumentKind };
+
+// ─── Accueil ───────────────────────────────────────────────────────────────
+
+/** URL publique de la vidéo du hero, ou `null` si aucune n'est renseignée dans Strapi. */
+export async function getHeroVideo(locale: AppLocale): Promise<string | null> {
+  const global = await getGlobal(locale);
+  return getStrapiPublicMediaUrl(global?.heroVideo?.url);
+}
 
 // ─── Jeux ──────────────────────────────────────────────────────────────────
 

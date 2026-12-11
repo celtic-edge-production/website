@@ -3,7 +3,7 @@ import * as rootParams from "next/root-params";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/shared/container";
 import { Button } from "@/components/ui/button";
-import { getGames } from "@/content";
+import { getGames, getHeroVideo } from "@/content";
 import { unsplash } from "@/content/images";
 import { Link } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
@@ -12,7 +12,11 @@ import { ParallaxLayer } from "./parallax-layer";
 /** Hero plein écran de l'accueil. Animations d'entrée en CSS pur (visibles sans JS). */
 export async function HomeHero() {
   const locale = (await rootParams.locale()) as AppLocale;
-  const [t, games] = await Promise.all([getTranslations("HomePage.hero"), getGames(locale)]);
+  const [t, games, video] = await Promise.all([
+    getTranslations("HomePage.hero"),
+    getGames(locale),
+    getHeroVideo(locale),
+  ]);
   // Jeu mis en avant : le premier du catalogue
   const game = games[0];
 
@@ -28,6 +32,18 @@ export async function HomeHero() {
           className="object-cover brightness-18 hue-rotate-155 saturate-65"
         />
       </ParallaxLayer>
+      {/* Vidéo choisie dans Strapi, par-dessus le puits de lumière (qui reste si animations réduites) */}
+      {video && (
+        <video
+          src={video}
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+          className="absolute inset-0 size-full object-cover brightness-40 saturate-75 motion-reduce:hidden"
+        />
+      )}
       <div className="absolute inset-0 bg-linear-to-b from-ink/85 via-ink/25 to-ink" />
       <div
         aria-hidden="true"

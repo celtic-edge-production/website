@@ -8,7 +8,10 @@ export async function getGlobal(locale: AppLocale): Promise<Global | null> {
   const response = await strapiFetch<Global>("/global", {
     query: {
       locale,
-      populate: { defaultSeo: { populate: ["shareImage"] } },
+      populate: {
+        defaultSeo: { populate: ["shareImage"] },
+        heroVideo: { fields: ["url", "mime"] },
+      },
     },
     tags: ["strapi:global"],
   });

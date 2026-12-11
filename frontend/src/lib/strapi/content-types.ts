@@ -26,6 +26,8 @@ export interface Global extends StrapiDocument {
   siteName: string;
   siteDescription: string;
   defaultSeo: SharedSeo | null;
+  /** Vidéo de fond du hero de l'accueil ; sans elle, le puits de lumière */
+  heroVideo?: StrapiMedia | null;
 }
 
 // ─── Jeux ──────────────────────────────────────────────────────────────────
@@ -49,6 +51,9 @@ export interface StrapiGame extends StrapiDocument {
   gamefoundUrl: string | null;
   storeLinks: { id: number; platform: StrapiStorePlatform; url: string | null }[];
   features: { id: number; title: string; description: string }[];
+  /** Vidéos YouTube / Vimeo de la galerie */
+  videoLinks?: { id: number; url: string }[] | null;
+  /** Images et vidéos envoyées dans Strapi */
   gallery: StrapiMedia[] | null;
   techInfo: {
     platforms: string | null;
