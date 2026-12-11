@@ -31,7 +31,11 @@ export function isHoneypotFilled(formData: FormData): boolean {
 
 export async function clientKey(scope: string): Promise<string> {
   const h = await headers();
-  const ip = h.get("x-forwarded-for")?.split(",")[0]?.trim() || h.get("x-real-ip") || "local";
+  // X-Real-IP est posé par le reverse proxy (Nginx Proxy Manager : $remote_addr) et ne peut
+  // pas être falsifié par le visiteur. Le PREMIER élément de X-Forwarded-For, lui, vient du
+  // visiteur (le proxy ajoute l'IP réelle à la fin) : s'y fier rendrait la limite contournable.
+  const ip =
+    h.get("x-real-ip")?.trim() || h.get("x-forwarded-for")?.split(",").at(-1)?.trim() || "local";
   return `${scope}:${ip}`;
 }
 
