@@ -11,7 +11,6 @@ const dataUrl = (file, type) => `data:${type};base64,${read(file).toString("base
 const display = dataUrl("src/fonts/caesardressing-regular.ttf", "font/ttf");
 const body = dataUrl("src/fonts/lato-regular.ttf", "font/ttf");
 const logo = dataUrl("public/logo.png", "image/png");
-const knot = dataUrl("public/celtic-knot.svg", "image/svg+xml");
 
 function page(locale) {
   const { Status } = JSON.parse(read(`messages/${locale}.json`));
@@ -38,12 +37,6 @@ img { height: 40px; width: auto; margin-bottom: 56px; }
 .code { font: 128px/1 Caesar, serif; color: #b8703f; }
 h1 { margin-top: 24px; font: 400 36px/1.15 Caesar, serif; color: #ede6d6; }
 p.text { margin-top: 16px; max-width: 28rem; }
-.knot {
-  width: 100%; max-width: 28rem; height: 24px; margin-top: 64px; opacity: .7;
-  background: url(${knot}) center / auto 100% repeat-x;
-  -webkit-mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
-  mask-image: linear-gradient(90deg, transparent, #000 20%, #000 80%, transparent);
-}
 </style>
 </head>
 <body>
@@ -51,7 +44,6 @@ p.text { margin-top: 16px; max-width: 28rem; }
 <div class="code" aria-hidden="true">503</div>
 <h1>${title}</h1>
 <p class="text">${description}</p>
-<div class="knot"></div>
 </body>
 </html>`;
 }

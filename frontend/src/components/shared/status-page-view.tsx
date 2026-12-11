@@ -1,4 +1,3 @@
-import { LineDivider } from "@/components/brand/ornaments";
 import { Button } from "@/components/ui/button";
 import { Link } from "@/i18n/navigation";
 
@@ -56,8 +55,6 @@ export function StatusPageView({
           )}
         </Button>
       </div>
-
-      <LineDivider className="mt-16 w-full max-w-md" />
     </section>
   );
 }
