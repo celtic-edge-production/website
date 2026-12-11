@@ -124,6 +124,7 @@ export interface StrapiLegalDocument extends StrapiDocument {
 /** Collection `partner` (non traduite) */
 export interface StrapiPartner extends StrapiDocument {
   name: string;
+  logo: StrapiMedia | null;
   url: string | null;
   sortOrder: number | null;
 }

@@ -21,7 +21,6 @@
   --font-sans: var(--font-lato), "Lato", ui-sans-serif, system-ui, sans-serif;
 
   --animate-fade-up: fade-up 0.8s ease both;
-  --animate-marquee: marquee 28s linear infinite;
   --animate-scroll-cue: scroll-cue 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
 
   @keyframes fade-up {
@@ -41,15 +40,6 @@
     }
     to {
       transform: translateY(100%);
-    }
-  }
-
-  @keyframes marquee {
-    from {
-      transform: translateX(0);
-    }
-    to {
-      transform: translateX(-50%);
     }
   }
 }

@@ -7,6 +7,7 @@ export function fetchPartners() {
   return strapiFetchAll<StrapiPartner>("/partners", {
     query: {
       fields: ["name", "url", "sortOrder"],
+      populate: { logo: { fields: ["url", "alternativeText", "width", "height"] } },
       sort: ["sortOrder:asc", "name:asc"],
     },
     tags: ["strapi:partner"],

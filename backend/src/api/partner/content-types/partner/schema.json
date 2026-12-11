@@ -16,6 +16,11 @@
       "required": true,
       "maxLength": 60
     },
+    "logo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"]
+    },
     "url": {
       "type": "string",
       "regex": "^https?://.+"

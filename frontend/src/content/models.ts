@@ -172,6 +172,8 @@ export interface LegalDocument {
 
 export interface Partner {
   name: string;
+  /** Logo ; à défaut, le nom est affiché */
+  logo: ImageAsset | null;
   /** Site du partenaire (optionnel) */
   url: string | null;
 }
@@ -352,5 +354,9 @@ export function toLegalDocument(doc: StrapiLegalDocument): LegalDocument {
 }
 
 export function toPartner(partner: StrapiPartner): Partner {
-  return { name: partner.name, url: partner.url || null };
+  return {
+    name: partner.name,
+    logo: toImage(partner.logo, partner.name),
+    url: partner.url || null,
+  };
 }

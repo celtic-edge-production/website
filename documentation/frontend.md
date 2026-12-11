@@ -50,7 +50,7 @@ Utilitaires propres à la charte :
 - `chamfer-{n}` — coins biseautés (haut-gauche / bas-droit) de `n` px, ex. `chamfer-8`
 - `eyebrow` — sur-titre Caesar Dressing en capitales espacées
 - `rule-copper` — filet horizontal dégradé cuivre
-- `animate-fade-up`, `animate-marquee` — animations du hero et du bandeau partenaires
+- `animate-fade-up` — animation d’entrée du hero
 
 ## Rendu sans JavaScript
 
