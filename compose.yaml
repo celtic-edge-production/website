@@ -1,0 +1,120 @@
+# Environnement de DÉVELOPPEMENT — voir documentation/docker.md
+#
+#   docker compose up        → site http://localhost:3000 · admin Strapi http://localhost:1337/admin
+#
+# Le dépôt est monté dans les conteneurs : toute modification du code est prise en compte à
+# chaud (Next.js et Strapi). Au premier lancement, Strapi est rempli avec le contenu de
+# démonstration et un compte admin est créé (identifiants ci-dessous).
+#
+# Production : compose.prod.yaml.
+
+name: celtic-edge-dev
+
+x-dev-image: &dev-image
+  build:
+    context: .
+    dockerfile: docker/dev.Dockerfile
+  image: celtic-edge-dev:latest
+
+services:
+  # Installe les dépendances (pnpm) dans des volumes Linux, puis s'arrête.
+  install:
+    <<: *dev-image
+    command: pnpm install --frozen-lockfile --store-dir /pnpm/store
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+      - frontend_node_modules:/app/frontend/node_modules
+      - backend_node_modules:/app/backend/node_modules
+      - pnpm_store:/pnpm/store
+
+  strapi:
+    <<: *dev-image
+    command: sh docker/dev/strapi.sh
+    depends_on:
+      install:
+        condition: service_completed_successfully
+    ports:
+      - "1337:1337"
+    environment:
+      HOST: 0.0.0.0
+      PORT: 1337
+      PUBLIC_URL: http://localhost:1337
+      # Secrets de DÉVELOPPEMENT uniquement (publics, dans le dépôt) : jamais en production
+      APP_KEYS: dev-app-key-1,dev-app-key-2
+      API_TOKEN_SALT: dev-api-token-salt
+      ADMIN_JWT_SECRET: dev-admin-jwt-secret
+      TRANSFER_TOKEN_SALT: dev-transfer-token-salt
+      JWT_SECRET: dev-jwt-secret
+      ENCRYPTION_KEY: dev-encryption-key-0123456789abcd
+      DATABASE_CLIENT: sqlite
+      DATABASE_FILENAME: .tmp/data.db
+      # Compte admin créé au premier lancement
+      STRAPI_ADMIN_EMAIL: ${STRAPI_ADMIN_EMAIL:-admin@celticedge.local}
+      STRAPI_ADMIN_PASSWORD: ${STRAPI_ADMIN_PASSWORD:-CelticEdge-dev-2026}
+      # Rechargement à chaud malgré Docker Desktop (Windows, macOS)
+      CHOKIDAR_USEPOLLING: "true"
+      STRAPI_TELEMETRY_DISABLED: "true"
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+      - frontend_node_modules:/app/frontend/node_modules
+      - backend_node_modules:/app/backend/node_modules
+      - strapi_data:/app/backend/.tmp
+      - strapi_uploads:/app/backend/public/uploads
+      - shared:/shared
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://127.0.0.1:1337/_health').then(r=>process.exit(r.status===204?0:1),()=>process.exit(1))
+      interval: 5s
+      timeout: 5s
+      retries: 6
+      start_period: 5m
+
+  frontend:
+    <<: *dev-image
+    command: sh docker/dev/frontend.sh
+    depends_on:
+      strapi:
+        condition: service_healthy
+    ports:
+      - "3000:3000"
+    environment:
+      STRAPI_URL: http://strapi:1337
+      # Adresse de Strapi vue par le navigateur (liens vers les médias, e-mails)
+      STRAPI_ADMIN_URL: http://localhost:1337
+      NEXT_PUBLIC_SITE_URL: http://localhost:3000
+      # Sans clés Mailjet, les e-mails s'affichent dans les logs (docker compose logs -f frontend)
+      MAILJET_API_KEY: ${MAILJET_API_KEY:-}
+      MAILJET_SECRET_KEY: ${MAILJET_SECRET_KEY:-}
+      MAIL_FROM_EMAIL: ${MAIL_FROM_EMAIL:-}
+      MAIL_STUDIO_TO: ${MAIL_STUDIO_TO:-}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-}
+      MAILJET_LIST_NEWS_ID: ${MAILJET_LIST_NEWS_ID:-}
+      NEWSLETTER_TOKEN_SECRET: ${NEWSLETTER_TOKEN_SECRET:-}
+      NEWSLETTER_WEBHOOK_SECRET: ${NEWSLETTER_WEBHOOK_SECRET:-}
+      # true : Mailjet valide les envois sans les distribuer (défaut en local, par prudence)
+      MAILJET_SANDBOX: ${MAILJET_SANDBOX:-true}
+      # Rechargement à chaud malgré Docker Desktop (0 : surveillance native, Linux)
+      NEXT_WATCH_POLL_MS: ${NEXT_WATCH_POLL_MS:-1000}
+      NEXT_TELEMETRY_DISABLED: "1"
+    volumes:
+      - .:/app
+      - node_modules:/app/node_modules
+      - frontend_node_modules:/app/frontend/node_modules
+      - backend_node_modules:/app/backend/node_modules
+      - frontend_next:/app/frontend/.next
+      - shared:/shared:ro
+
+volumes:
+  node_modules:
+  frontend_node_modules:
+  backend_node_modules:
+  pnpm_store:
+  frontend_next:
+  strapi_data:
+  strapi_uploads:
+  shared:

@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_game_tags",
+  "info": {
+    "displayName": "Genre",
+    "icon": "hashtag",
+    "description": "Genre ou mot-clé (Aventure, Exploration…)"
+  },
+  "options": {},
+  "attributes": {
+    "label": {
+      "type": "string",
+      "required": true,
+      "maxLength": 40
+    }
+  }
+}

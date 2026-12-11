@@ -1,0 +1,21 @@
+{
+  "collectionName": "components_game_features",
+  "info": {
+    "displayName": "Caractéristique",
+    "icon": "star",
+    "description": "Point fort du gameplay (section « Caractéristiques »)"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80
+    },
+    "description": {
+      "type": "text",
+      "required": true,
+      "maxLength": 300
+    }
+  }
+}

@@ -1,0 +1,31 @@
+{
+  "collectionName": "components_shared_social_links",
+  "info": {
+    "displayName": "Lien social",
+    "icon": "link",
+    "description": "Portfolio ou réseau social"
+  },
+  "options": {},
+  "attributes": {
+    "platform": {
+      "type": "enumeration",
+      "enum": [
+        "portfolio",
+        "linkedin",
+        "instagram",
+        "facebook",
+        "x",
+        "bluesky",
+        "tiktok",
+        "reddit"
+      ],
+      "required": true,
+      "default": "portfolio"
+    },
+    "url": {
+      "type": "string",
+      "required": true,
+      "regex": "^https?://.+"
+    }
+  }
+}

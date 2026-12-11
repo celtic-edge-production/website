@@ -1,0 +1,71 @@
+packages:
+  - frontend
+  - backend
+
+# Strapi (React 18) et Next.js (React 19) cohabitent : garder le linker isolé par défaut de pnpm
+# (ne pas passer en node-linker=hoisted) pour que chaque app résolve sa propre version de React.
+
+# Next.js importe `react` / `react-dom` dans ses fichiers de types sans les déclarer : pnpm les
+# résout alors via son dossier caché (node_modules/.pnpm/node_modules), qui peut contenir les
+# types React 18 de Strapi → erreurs TypeScript « Two different types with this name exist ».
+# Les déclarer en peers optionnels fait utiliser à Next les types React 19 du frontend.
+packageExtensions:
+  next:
+    peerDependencies:
+      "@types/react": "*"
+      "@types/react-dom": "*"
+    peerDependenciesMeta:
+      "@types/react":
+        optional: true
+      "@types/react-dom":
+        optional: true
+
+# Dépendances autorisées à exécuter leurs scripts d'installation (binaires natifs)
+allowBuilds:
+  "@swc/core": true
+  better-sqlite3: true
+  core-js-pure: true
+  esbuild: true
+  sharp: true
+  unrs-resolver: true
+  "@parcel/watcher": false
+
+# pnpm bloque par défaut les versions publiées depuis moins de 24 h (protection supply-chain).
+# Exceptions ajoutées automatiquement lors de l'installation initiale : peuvent être retirées
+# une fois ces versions plus anciennes que le délai.
+minimumReleaseAgeExclude:
+  - "@next/env@16.4.0"
+  - "@next/eslint-plugin-next@16.4.0"
+  - "@next/swc-darwin-arm64@16.4.0"
+  - "@next/swc-darwin-x64@16.4.0"
+  - "@next/swc-linux-arm64-gnu@16.4.0"
+  - "@next/swc-linux-arm64-musl@16.4.0"
+  - "@next/swc-linux-x64-gnu@16.4.0"
+  - "@next/swc-linux-x64-musl@16.4.0"
+  - "@next/swc-win32-arm64-msvc@16.4.0"
+  - "@next/swc-win32-x64-msvc@16.4.0"
+  - "@strapi/admin@5.57.0"
+  - "@strapi/cloud-cli@5.57.0"
+  - "@strapi/content-manager@5.57.0"
+  - "@strapi/content-releases@5.57.0"
+  - "@strapi/content-type-builder@5.57.0"
+  - "@strapi/core@5.57.0"
+  - "@strapi/data-transfer@5.57.0"
+  - "@strapi/database@5.57.0"
+  - "@strapi/email@5.57.0"
+  - "@strapi/generators@5.57.0"
+  - "@strapi/i18n@5.57.0"
+  - "@strapi/logger@5.57.0"
+  - "@strapi/openapi@5.57.0"
+  - "@strapi/permissions@5.57.0"
+  - "@strapi/plugin-users-permissions@5.57.0"
+  - "@strapi/provider-email-sendmail@5.57.0"
+  - "@strapi/provider-upload-local@5.57.0"
+  - "@strapi/review-workflows@5.57.0"
+  - "@strapi/strapi@5.57.0"
+  - "@strapi/types@5.57.0"
+  - "@strapi/typescript-utils@5.57.0"
+  - "@strapi/upload@5.57.0"
+  - "@strapi/utils@5.57.0"
+  - eslint-config-next@16.4.0
+  - next@16.4.0

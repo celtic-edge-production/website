@@ -1,0 +1,86 @@
+[
+  {
+    "category": "before",
+    "sortOrder": 10,
+    "fr": {
+      "question": "Quels types de projets acceptez-vous ?",
+      "answer": "Des jeux vidéo, et des jeux de société à adapter en version numérique. Nous n'imposons aucun genre : ce qui compte, c'est que le jeu ait une identité bien à lui."
+    },
+    "en": {
+      "question": "What kinds of projects do you accept?",
+      "answer": "Video games, and board games to adapt into digital versions. We don't require any particular genre: what matters is that the game has an identity of its own."
+    }
+  },
+  {
+    "category": "before",
+    "sortOrder": 20,
+    "fr": {
+      "question": "Où en doit être mon projet pour vous le soumettre ?",
+      "answer": "Il n'y a pas de stade minimum : une idée bien avancée, des règles écrites ou un prototype jouable. Plus nous avons d'éléments concrets, plus notre réponse sera précise."
+    },
+    "en": {
+      "question": "How far along should my project be before I submit it?",
+      "answer": "There is no minimum stage: a well-developed idea, written rules or a playable prototype. The more concrete material we have, the more precise our answer will be."
+    }
+  },
+  {
+    "category": "before",
+    "sortOrder": 30,
+    "fr": {
+      "question": "Y a-t-il des frais pour soumettre un projet ?",
+      "answer": "Non. C'est gratuit et ça ne vous engage à rien."
+    },
+    "en": {
+      "question": "Is there a fee to submit a project?",
+      "answer": "No. It's free and commits you to nothing."
+    }
+  },
+  {
+    "category": "process",
+    "sortOrder": 40,
+    "fr": {
+      "question": "Combien de temps pour obtenir une réponse ?",
+      "answer": "Nous vous répondons sous 3 à 5 jours ouvrés, que la réponse soit positive ou non."
+    },
+    "en": {
+      "question": "How long does it take to get a reply?",
+      "answer": "We reply within 3 to 5 working days, whether the answer is yes or no."
+    }
+  },
+  {
+    "category": "process",
+    "sortOrder": 50,
+    "fr": {
+      "question": "Que dois-je inclure dans ma soumission ?",
+      "answer": "Une description du jeu, son état d'avancement et quelques mots sur vous. Si vous en avez, ajoutez des images, les règles ou un lien vers un prototype."
+    },
+    "en": {
+      "question": "What should I include in my submission?",
+      "answer": "A description of the game, how far along it is and a few words about you. If you have them, add images, the rules or a link to a prototype."
+    }
+  },
+  {
+    "category": "rights",
+    "sortOrder": 60,
+    "fr": {
+      "question": "Est-ce que je conserve mes droits sur mon projet ?",
+      "answer": "Oui. Soumettre un projet ne nous transfère aucun droit. Si nous travaillons ensemble, tout sera défini dans un contrat avant de commencer."
+    },
+    "en": {
+      "question": "Do I keep the rights to my project?",
+      "answer": "Yes. Submitting a project transfers no rights to us. If we work together, everything will be set out in a contract before we start."
+    }
+  },
+  {
+    "category": "rights",
+    "sortOrder": 70,
+    "fr": {
+      "question": "Ma soumission reste-t-elle confidentielle ?",
+      "answer": "Nous utilisons votre dossier uniquement pour l'étudier, et nous ne le diffusons pas sans votre accord. Si certains éléments sont sensibles, contactez-nous avant de les envoyer."
+    },
+    "en": {
+      "question": "Is my submission kept confidential?",
+      "answer": "We only use your submission to review it, and we don't share it without your consent. If some material is sensitive, contact us before sending it."
+    }
+  }
+]

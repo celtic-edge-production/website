@@ -1,0 +1,31 @@
+# Contexte de build Docker : uniquement le code source.
+# Les dépendances sont installées dans l'image (binaires natifs Linux, pas ceux de Windows/macOS).
+**/node_modules
+**/.next
+**/.turbo
+**/dist
+**/build
+**/coverage
+**/*.tsbuildinfo
+**/next-env.d.ts
+
+# Secrets : jamais dans une image (fournis à l'exécution par compose)
+**/.env
+**/.env.*
+!**/.env.example
+
+# Données locales de Strapi (base SQLite, médias, cache)
+backend/.tmp
+backend/.strapi
+backend/public/uploads/*
+!backend/public/uploads/.gitkeep
+
+# Divers
+.git
+.github
+.vscode
+.idea
+**/*.log
+**/.DS_Store
+**/Thumbs.db
+documentation
