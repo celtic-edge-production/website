@@ -23,9 +23,6 @@ export interface SharedSocialLink {
 
 /** Single type `global` */
 export interface Global extends StrapiDocument {
-  siteName: string;
-  siteDescription: string;
-  defaultSeo: SharedSeo | null;
   /** Vidéo de fond du hero de l'accueil ; sans elle, le puits de lumière */
   heroVideo?: StrapiMedia | null;
 }
