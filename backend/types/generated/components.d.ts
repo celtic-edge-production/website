@@ -74,6 +74,18 @@ export interface GameTechInfo extends Struct.ComponentSchema {
   };
 }
 
+export interface GameVideoLink extends Struct.ComponentSchema {
+  collectionName: 'components_game_video_links';
+  info: {
+    description: 'Lien YouTube ou Vimeo affich\u00E9 dans la galerie du jeu';
+    displayName: 'Vid\u00E9o en ligne';
+    icon: 'play';
+  };
+  attributes: {
+    url: Schema.Attribute.String & Schema.Attribute.Required;
+  };
+}
+
 export interface LegalSection extends Struct.ComponentSchema {
   collectionName: 'components_legal_sections';
   info: {
@@ -137,6 +149,7 @@ declare module '@strapi/strapi' {
       'game.store-link': GameStoreLink;
       'game.tag': GameTag;
       'game.tech-info': GameTechInfo;
+      'game.video-link': GameVideoLink;
       'legal.section': LegalSection;
       'shared.seo': SharedSeo;
       'shared.social-link': SharedSocialLink;

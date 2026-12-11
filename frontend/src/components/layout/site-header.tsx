@@ -1,8 +1,9 @@
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import * as rootParams from "next/root-params";
 import { Button } from "@/components/ui/button";
 import { getGames } from "@/content";
-import { Link } from "@/i18n/navigation";
+import { Link, withHash } from "@/i18n/navigation";
 import type { AppLocale } from "@/i18n/routing";
 import { DesktopNav } from "./desktop-nav";
 import { HeaderShell } from "./header-shell";
@@ -35,18 +36,22 @@ export async function SiteHeader() {
       items: [
         { label: t("about"), href: "/studio" },
         { label: t("contact"), href: "/contact" },
+        { label: t("faq"), href: withHash("/soumettre", "faq") },
       ],
     },
+    { label: t("publishers"), href: "/editeurs", match: ["/editeurs"] },
     { label: t("blog"), href: "/blog", match: ["/blog"] },
   ];
 
   return (
     <HeaderShell>
       <div className="mx-auto flex h-16 max-w-6xl items-center justify-between gap-6 px-5 sm:px-8">
-        <Link href="/" className="group flex shrink-0 items-center gap-2.5" aria-label={t("home")}>
-          <span className="font-display text-[13px] tracking-[0.35em] text-parchment uppercase transition-colors group-hover:text-teal">
-            Celtic Edge
-          </span>
+        <Link
+          href="/"
+          className="shrink-0 transition-opacity hover:opacity-80"
+          aria-label={t("home")}
+        >
+          <Image src="/logo.png" alt="" width={1619} height={390} priority className="h-8 w-auto" />
         </Link>
 
         <DesktopNav entries={entries} label={t("mainNav")} />

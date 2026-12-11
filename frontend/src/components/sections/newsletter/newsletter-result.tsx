@@ -11,7 +11,7 @@ export async function NewsletterResult({ kind }: { kind: "confirmed" | "error" }
 
   return (
     <>
-      <PageBanner eyebrow={t("eyebrow")} title={t("title")} />
+      <PageBanner title={t("title")} />
       <Container size="prose" className="py-16 md:py-20">
         {kind === "confirmed" ? (
           <FormSuccess

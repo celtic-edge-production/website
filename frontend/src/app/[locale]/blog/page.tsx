@@ -39,7 +39,7 @@ export default async function BlogPage({ params }: PageProps<"/[locale]/blog">) 
 
   return (
     <>
-      <PageBanner eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />
+      <PageBanner title={t("title")} description={t("description")} />
       <Container as="section" className="py-16 md:py-20">
         <ArticleFilter
           categories={CATEGORIES.map((value) => ({ value, label: tCategory(value) }))}

@@ -17,7 +17,15 @@ import {
 import { PROJECT_TYPES, SUBMISSION_LIMITS } from "./submit-project.config";
 
 export type SubmitField =
-  "name" | "email" | "studio" | "type" | "description" | "link" | "attachments" | "consent";
+  | "name"
+  | "email"
+  | "studio"
+  | "type"
+  | "description"
+  | "link"
+  | "attachments"
+  | "rights"
+  | "consent";
 export type SubmitState = FormState<SubmitField>;
 
 /**
@@ -65,6 +73,7 @@ export async function submitProject(
     errors.attachments = t("errors.fileSize", { max: SUBMISSION_LIMITS.maxFileSize / 1024 / 1024 });
   else if (files.some((f) => !(SUBMISSION_LIMITS.mimeTypes as readonly string[]).includes(f.type)))
     errors.attachments = t("errors.fileType");
+  if (!checked(formData, "rights")) errors.rights = t("errors.rights");
   if (!checked(formData, "consent")) errors.consent = tForm("errors.consent");
 
   if (Object.keys(errors).length > 0) return { status: "error", errors, values };

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getFormatter, getTranslations } from "next-intl/server";
 import { ArrowLeftIcon } from "@/components/brand/icons";
-import { LineDivider } from "@/components/brand/ornaments";
+import { SectionRule } from "@/components/brand/ornaments";
 import { LinkedGameCallout } from "@/components/sections/blog/linked-game-callout";
 import { ShareLinks } from "@/components/sections/blog/share-links";
 import { BlogCard } from "@/components/shared/blog-card";
@@ -125,7 +125,7 @@ export default async function ArticlePage({ params }: Props) {
         {/* Devlog lié à un jeu : invitation à découvrir sa fiche */}
         {article.category === "devlog" && article.game && <LinkedGameCallout game={article.game} />}
 
-        <LineDivider className="my-10" />
+        <SectionRule className="my-10" />
 
         <footer className="flex flex-wrap items-center justify-between gap-5">
           <div className="flex items-center gap-2">
@@ -158,7 +158,7 @@ export default async function ArticlePage({ params }: Props) {
         <aside className="border-t border-copper/10">
           <Container className="py-20">
             <Reveal className="mb-10">
-              <SectionHeading eyebrow={t("related.eyebrow")} title={t("related.title")} />
+              <SectionHeading title={t("related.title")} />
             </Reveal>
             <ul className="grid gap-5 md:grid-cols-2 lg:grid-cols-3">
               {related.map((item, i) => (

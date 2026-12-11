@@ -42,7 +42,6 @@ export function FaqList({
     <>
       <div className="mb-8 flex flex-col gap-4 sm:flex-row [@media(scripting:none)]:hidden">
         <div className="relative max-w-sm flex-1">
-          <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-mist/35" />
           <label htmlFor="faq-search" className="sr-only">
             {labels.search}
           </label>
@@ -52,8 +51,10 @@ export function FaqList({
             value={query}
             onChange={(e) => setQuery(e.target.value)}
             placeholder={labels.search}
-            className="w-full border-2 border-input bg-ink py-2.5 pr-4 pl-9 text-sm text-parchment chamfer-6 outline-none placeholder:text-mist/30 focus:border-teal/50"
+            className="peer w-full border-2 border-input bg-ink py-2.5 pr-4 pl-9 text-sm text-parchment chamfer-6 outline-none placeholder:text-mist/30 focus:border-teal"
           />
+          {/* Après le champ pour suivre son focus (`peer`), comme la bordure */}
+          <SearchIcon className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-copper/70 transition-colors peer-focus:text-teal" />
         </div>
         <div role="group" aria-label={labels.filter} className="flex flex-wrap gap-2">
           {[{ value: "all", label: labels.all }, ...categories].map((cat) => (

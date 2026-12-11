@@ -131,21 +131,6 @@ export function UploadIcon(props: IconProps) {
   );
 }
 
-export function QuestionIcon(props: IconProps) {
-  return (
-    <Svg viewBox="0 0 16 16" size={16} {...props}>
-      <circle cx="8" cy="8" r="6.5" stroke="currentColor" strokeWidth="0.85" />
-      <path
-        d="M6.5 6C6.5 5.17 7.17 4.5 8 4.5s1.5.67 1.5 1.5c0 1-1.5 1.5-1.5 2.5"
-        stroke="currentColor"
-        strokeWidth="0.85"
-        strokeLinecap="square"
-      />
-      <circle cx="8" cy="11.5" r="0.65" fill="currentColor" />
-    </Svg>
-  );
-}
-
 export function InfoIcon(props: IconProps) {
   return (
     <Svg viewBox="0 0 20 20" size={20} {...props}>
@@ -164,16 +149,6 @@ export function InfoIcon(props: IconProps) {
   );
 }
 
-export function LockIcon(props: IconProps) {
-  return (
-    <Svg viewBox="0 0 32 32" size={32} {...props}>
-      <rect x="5" y="15" width="22" height="14" stroke="currentColor" strokeWidth="0.75" />
-      <path d="M10 15V11a6 6 0 0 1 12 0v4" stroke="currentColor" strokeWidth="0.75" />
-      <circle cx="16" cy="22" r="2" fill="currentColor" opacity="0.4" />
-    </Svg>
-  );
-}
-
 export function CloseIcon(props: IconProps) {
   return (
     <Svg viewBox="0 0 11 11" size={11} {...props}>
@@ -183,35 +158,6 @@ export function CloseIcon(props: IconProps) {
 }
 
 /** Flèches de la visionneuse (précédente / suivante) */
-export function PreviousIcon(props: IconProps) {
-  return (
-    <Svg viewBox="0 0 11 9" size={11} height={9} {...props}>
-      <path d="M5 1L1 4.5 5 8M1 4.5h9" stroke="currentColor" strokeWidth="1" />
-    </Svg>
-  );
-}
-
-export function NextIcon(props: IconProps) {
-  return (
-    <Svg viewBox="0 0 11 9" size={11} height={9} {...props}>
-      <path d="M6 1l4 3.5L6 8M10 4.5H1" stroke="currentColor" strokeWidth="1" />
-    </Svg>
-  );
-}
-
-export function ExpandIcon(props: IconProps) {
-  return (
-    <Svg viewBox="0 0 20 20" size={20} {...props}>
-      <path
-        d="M8 3H3v5M17 12v5h-5M12 3h5v5M3 12v5h5"
-        stroke="currentColor"
-        strokeWidth="1"
-        strokeLinecap="square"
-      />
-    </Svg>
-  );
-}
-
 export function LinkIcon(props: IconProps) {
   return (
     <Svg viewBox="0 0 10 10" size={10} {...props}>
@@ -259,52 +205,6 @@ export function MobileIcon(props: IconProps) {
     <Svg viewBox="0 0 20 20" size={20} {...props}>
       <rect x="5.5" y="1.5" width="9" height="17" stroke="currentColor" strokeWidth="0.9" />
       <line x1="9" y1="16" x2="11" y2="16" stroke="currentColor" strokeWidth="0.9" />
-    </Svg>
-  );
-}
-
-// ─── Valeurs du studio ─────────────────────────────────────────────────────
-
-export function CraftIcon(props: IconProps) {
-  return (
-    <Svg viewBox="0 0 36 36" size={36} {...props}>
-      <polygon points="18,3 33,18 18,33 3,18" className="stroke-teal" strokeWidth="1" />
-      <polygon points="18,9 27,18 18,27 9,18" className="stroke-teal" strokeWidth="0.65" />
-      <polygon
-        points="18,14 22,18 18,22 14,18"
-        className="fill-copper/15 stroke-copper"
-        strokeWidth="0.8"
-      />
-    </Svg>
-  );
-}
-
-export function IndependenceIcon(props: IconProps) {
-  return (
-    <Svg viewBox="0 0 36 36" size={36} {...props}>
-      <circle cx="18" cy="18" r="14" className="stroke-teal" strokeWidth="1" />
-      <circle cx="18" cy="18" r="6" className="stroke-teal" strokeWidth="0.65" />
-      <path d="M18 4v8M18 24v8M4 18h8M24 18h8" className="stroke-teal" strokeWidth="0.75" />
-      <circle cx="18" cy="18" r="2" className="fill-copper" />
-    </Svg>
-  );
-}
-
-export function CuriosityIcon(props: IconProps) {
-  return (
-    <Svg viewBox="0 0 36 36" size={36} {...props}>
-      <circle cx="15" cy="15" r="10" className="stroke-teal" strokeWidth="1" />
-      <circle cx="15" cy="15" r="4.5" className="stroke-teal" strokeWidth="0.65" />
-      <line
-        x1="22"
-        y1="22"
-        x2="32"
-        y2="32"
-        className="stroke-copper"
-        strokeWidth="1.6"
-        strokeLinecap="square"
-      />
-      <path d="M15 9v3M15 18v3M9 15h3M18 15h3" className="stroke-teal" strokeWidth="0.75" />
     </Svg>
   );
 }

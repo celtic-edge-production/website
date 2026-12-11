@@ -13,6 +13,21 @@ const nextConfig: NextConfig = {
   outputFileTracingRoot: path.join(import.meta.dirname, ".."),
   poweredByHeader: false,
 
+  // Anciennes URL du site OMGG (omgg.fr redirige vers ce site en gardant le chemin) : pages
+  // renommées en français et anciennes pages légales. Évaluées dans l'ordre, la première qui
+  // correspond gagne. Les URL anglaises /en/games et /en/submit n'ont pas changé.
+  async redirects() {
+    return [
+      { source: "/fr/games", destination: "/fr/jeux", permanent: true },
+      { source: "/fr/games/:slug", destination: "/fr/jeux/:slug", permanent: true },
+      { source: "/fr/submit", destination: "/fr/soumettre", permanent: true },
+      { source: "/fr/site-policy/privacy", destination: "/fr/confidentialite", permanent: true },
+      { source: "/en/site-policy/privacy", destination: "/en/privacy-policy", permanent: true },
+      { source: "/fr/site-policy/:slug*", destination: "/fr/mentions-legales", permanent: true },
+      { source: "/en/site-policy/:slug*", destination: "/en/legal-notice", permanent: true },
+    ];
+  },
+
   // Docker Desktop (Windows, macOS) : les modifications de fichiers du dépôt monté n'arrivent pas
   // toujours jusqu'au conteneur → scrutation périodique, activée par compose.yaml
   // (NEXT_WATCH_POLL_MS). Hors Docker : surveillance native, plus économe.
@@ -25,6 +40,8 @@ const nextConfig: NextConfig = {
   reactCompiler: true,
 
   experimental: {
+    // Mises à jour de Next.js assistées par agent : correctifs de sécurité uniquement
+    agentUpgrade: "security",
     // 404 pour les URLs qui ne matchent aucune route (layout racine sous [locale]).
     globalNotFound: true,
     serverActions: {

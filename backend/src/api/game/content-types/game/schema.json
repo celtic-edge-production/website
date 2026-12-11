@@ -71,7 +71,7 @@
       "regex": "^https?://.+",
       "pluginOptions": { "i18n": { "localized": false } }
     },
-    "gamefoundUrl": {
+    "campaignUrl": {
       "type": "string",
       "regex": "^https?://.+",
       "pluginOptions": { "i18n": { "localized": false } }
@@ -88,10 +88,16 @@
       "component": "game.feature",
       "pluginOptions": { "i18n": { "localized": true } }
     },
+    "videoLinks": {
+      "type": "component",
+      "repeatable": true,
+      "component": "game.video-link",
+      "pluginOptions": { "i18n": { "localized": false } }
+    },
     "gallery": {
       "type": "media",
       "multiple": true,
-      "allowedTypes": ["images"],
+      "allowedTypes": ["images", "videos"],
       "pluginOptions": { "i18n": { "localized": false } }
     },
     "techInfo": {

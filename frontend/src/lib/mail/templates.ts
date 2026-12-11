@@ -140,7 +140,8 @@ async function layout({
 }): Promise<string> {
   const t = await getTranslations({ locale, namespace: "Emails.common" });
   const site = env.siteUrl.replace(/^https?:\/\//, "");
-  const emblem = `${env.siteUrl}/email/blade.png`;
+  // Logo du studio en 2x (266 × 64) pour les écrans haute densité
+  const logo = `${env.siteUrl}/email/logo.png`;
   return `<!doctype html>
 <html lang="${locale}">
 <head>
@@ -164,10 +165,7 @@ async function layout({
 <tr><td align="center" style="padding:36px 14px 44px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="max-width:580px">
 <tr><td style="padding:0 4px 22px">
-<table role="presentation" cellpadding="0" cellspacing="0"><tr>
-<td style="padding:0 12px 0 0;vertical-align:middle"><img src="${escapeHtml(emblem)}" width="22" height="22" alt="" style="display:block;border:0"></td>
-<td style="vertical-align:middle;font-family:${fonts.display};font-size:13px;letter-spacing:5px;text-transform:uppercase;color:${colors.parchment}">Celtic Edge</td>
-</tr></table>
+<img src="${escapeHtml(logo)}" width="133" height="32" alt="Celtic Edge" style="display:block;border:0;font-family:${fonts.display};font-size:16px;color:${colors.parchment}">
 </td></tr>
 <tr><td style="padding:0">
 ${hairline("copper")}
@@ -221,15 +219,6 @@ const signature = (text: string) =>
 /** Mention en petits caractères (pourquoi ce mail est reçu). */
 const notice = (text: string) =>
   `<p ${ink("faint")} style="margin:0;font-size:12px;line-height:1.6">${escapeHtml(text)}</p>`;
-
-/** Liste à puces en losanges sarcelle (comme les listes « ◈ » du site). */
-const topicList = (items: string[]) =>
-  `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 6px">${items
-    .map(
-      (item) =>
-        `<tr><td style="padding:3px 10px 3px 0;vertical-align:top;color:${colors.teal};font-size:12px">&#9672;</td><td style="padding:3px 0;color:${colors.parchment}">${escapeHtml(item)}</td></tr>`,
-    )
-    .join("")}</table>`;
 
 /** Libellé de section dans le corps (« Message », « Description »). */
 const label = (text: string) =>
@@ -406,14 +395,9 @@ export async function submissionAckMail(input: Pick<ProjectSubmissionMail, "type
 export async function newsletterConfirmMail(input: {
   locale: AppLocale;
   confirmUrl: string;
-  topics: ("offers" | "news")[];
   validityHours: number;
 }): Promise<RenderedMail> {
-  const [t, tTopics] = await Promise.all([
-    getTranslations({ locale: input.locale, namespace: "Emails.newsletterConfirm" }),
-    getTranslations({ locale: input.locale, namespace: "Newsletter.topics" }),
-  ]);
-  const topics = input.topics.map((topic) => tTopics(topic));
+  const t = await getTranslations({ locale: input.locale, namespace: "Emails.newsletterConfirm" });
   const body = t("body", { hours: input.validityHours });
   const title = t("title");
   return {
@@ -423,9 +407,9 @@ export async function newsletterConfirmMail(input: {
       preheader: body,
       eyebrow: t("eyebrow"),
       title,
-      body: `${paragraphs(body)}${label(t("topics"))}${topicList(topics)}${button(input.confirmUrl, t("cta"))}<p style="margin:0 0 6px;font-size:12px;color:${colors.muted}">${escapeHtml(t("fallback"))}</p><p style="margin:0;font-size:12px;line-height:1.5;word-break:break-all"><a href="${escapeHtml(input.confirmUrl)}" style="color:${colors.teal}">${escapeHtml(input.confirmUrl)}</a></p>${divider()}${notice(t("notice"))}`,
+      body: `${paragraphs(body)}${button(input.confirmUrl, t("cta"))}<p style="margin:0 0 6px;font-size:12px;color:${colors.muted}">${escapeHtml(t("fallback"))}</p><p style="margin:0;font-size:12px;line-height:1.5;word-break:break-all"><a href="${escapeHtml(input.confirmUrl)}" style="color:${colors.teal}">${escapeHtml(input.confirmUrl)}</a></p>${divider()}${notice(t("notice"))}`,
     }),
-    text: `${title}\n\n${body}\n\n${t("topics")}\n${topics.map((topic) => `- ${topic}`).join("\n")}\n\n${t("cta")} : ${input.confirmUrl}\n\n${t("notice")}\n`,
+    text: `${title}\n\n${body}\n\n${t("cta")} : ${input.confirmUrl}\n\n${t("notice")}\n`,
   };
 }
 

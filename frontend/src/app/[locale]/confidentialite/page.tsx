@@ -1,5 +1,4 @@
 import type { Metadata } from "next";
-import { getTranslations } from "next-intl/server";
 import { LegalDocument } from "@/components/sections/legal/legal-document";
 import { PageBanner } from "@/components/shared/page-banner";
 import { getLegalDocument } from "@/content";
@@ -22,18 +21,11 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 export default async function PrivacyPolicyPage({ params }: Props) {
   const locale = (await params).locale as AppLocale;
-  const [t, document] = await Promise.all([
-    getTranslations("LegalPage.privacyPolicy"),
-    getLegalDocument(locale, "privacy-policy"),
-  ]);
+  const document = await getLegalDocument(locale, "privacy-policy");
 
   return (
     <>
-      <PageBanner
-        eyebrow={t("eyebrow")}
-        title={document.title}
-        description={document.description}
-      />
+      <PageBanner title={document.title} description={document.description} />
       <LegalDocument document={document} />
     </>
   );

@@ -1,0 +1,16 @@
+{
+  "collectionName": "components_game_video_links",
+  "info": {
+    "displayName": "Vidéo en ligne",
+    "icon": "play",
+    "description": "Lien YouTube ou Vimeo affiché dans la galerie du jeu"
+  },
+  "options": {},
+  "attributes": {
+    "url": {
+      "type": "string",
+      "required": true,
+      "regex": "^https?://.+"
+    }
+  }
+}

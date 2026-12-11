@@ -1,67 +1,114 @@
 "use client";
 
 import Image from "next/image";
-import { useRef, useState } from "react";
-import { CloseIcon, ExpandIcon, NextIcon, PreviousIcon } from "@/components/brand/icons";
+import { useEffect, useRef, useState } from "react";
+import { CloseIcon } from "@/components/brand/icons";
 import { Button } from "@/components/ui/button";
-import type { ImageAsset } from "@/content";
+import type { GalleryItem } from "@/content";
+import { cn } from "@/lib/utils";
 
-export type GalleryImage = ImageAsset;
+/** Lien vers le média (sans JavaScript) : URL publique, pas l'adresse interne de Strapi. */
+function itemHref(item: GalleryItem) {
+  if (item.type === "embed") return item.url;
+  if (item.type === "video") return item.src;
+  return item.href ?? (typeof item.src === "string" ? item.src : item.src.src);
+}
 
-/** Lien vers l'image en grand (sans JavaScript) : URL publique, pas l'adresse interne de Strapi. */
-const imageHref = (image: GalleryImage) =>
-  image.href ?? (typeof image.src === "string" ? image.src : image.src.src);
+function PlayBadge() {
+  return (
+    <span className="absolute inset-0 flex items-center justify-center">
+      <span className="flex size-10 items-center justify-center rounded-full bg-ink/75">
+        <span className="ml-1 border-y-[7px] border-l-[11px] border-y-transparent border-l-parchment" />
+      </span>
+    </span>
+  );
+}
+
+/** Miniature d'un élément : capture, image de la vidéo ou vignette YouTube. */
+function Thumbnail({ item, sizes }: { item: GalleryItem; sizes: string }) {
+  return (
+    <>
+      {item.type === "image" && (
+        <Image src={item.src} alt="" fill sizes={sizes} className="object-cover" />
+      )}
+      {item.type === "video" && (
+        // `#t=1` : affiche une image de la vidéo en guise de miniature
+        <video
+          src={`${item.src}#t=1`}
+          muted
+          preload="metadata"
+          tabIndex={-1}
+          className="size-full object-cover"
+        />
+      )}
+      {item.type === "embed" && item.thumbnail && (
+        <Image src={item.thumbnail} alt="" fill unoptimized className="object-cover" />
+      )}
+      {item.type !== "image" && <PlayBadge />}
+    </>
+  );
+}
 
 /**
- * Galerie avec visionneuse plein écran (`<dialog>` natif : focus piégé, Échap et fond gérés par
- * le navigateur). Navigation précédente / suivante aux boutons et aux flèches du clavier.
- * Sans JavaScript, chaque vignette reste un lien vers l'image en grand.
+ * Galerie : une rangée de miniatures (vidéos puis captures). Un clic ouvre l'élément en plein
+ * écran (`<dialog>` natif), avec la rangée en dessous et les flèches du clavier pour naviguer.
+ * Sans JavaScript, chaque miniature reste un lien vers le média.
  */
 export function Gallery({
-  images,
+  items,
   labels,
 }: {
-  images: GalleryImage[];
-  labels: { open: string; close: string; previous: string; next: string; viewer: string };
+  items: GalleryItem[];
+  labels: { open: string; close: string; viewer: string; video: string };
 }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const [index, setIndex] = useState<number | null>(null);
-  const current = index === null ? null : images[index];
-  const count = images.length;
+  const current = index === null ? null : items[index];
+  const count = items.length;
+  const stripRef = useRef<HTMLUListElement>(null);
+
+  // Plein écran : la rangée suit l’élément affiché, même hors de vue (navigation au clavier)
+  useEffect(() => {
+    if (index === null) return;
+    stripRef.current?.children[index]?.scrollIntoView({ block: "nearest", inline: "center" });
+  }, [index]);
+
+  const label = (item: GalleryItem) =>
+    `${item.type === "image" ? labels.open : labels.video} : ${item.alt}`;
 
   const open = (i: number) => (event: React.MouseEvent) => {
     event.preventDefault();
     setIndex(i);
     dialogRef.current?.showModal();
   };
-  const go = (step: 1 | -1) => setIndex((i) => (i === null ? 0 : (i + step + count) % count));
 
   const onKeyDown = (event: React.KeyboardEvent) => {
-    if (count < 2) return;
-    if (event.key === "ArrowLeft") go(-1);
-    if (event.key === "ArrowRight") go(1);
+    if (index === null || count < 2) return;
+    if (event.key === "ArrowLeft") setIndex((index - 1 + count) % count);
+    if (event.key === "ArrowRight") setIndex((index + 1) % count);
   };
 
   return (
     <>
-      <ul className="grid grid-cols-2 gap-3 lg:grid-cols-4">
-        {images.map((image, i) => (
-          <li key={imageHref(image)}>
+      <ul className="flex snap-x gap-3 overflow-x-auto">
+        {items.map((item, i) => (
+          <li
+            key={itemHref(item)}
+            // Au-delà de 4 (2 sur tablette), la suivante dépasse pour montrer qu’on peut défiler
+            className={cn(
+              "w-[70%] shrink-0 snap-start",
+              count > 2 ? "sm:w-[calc((100%-1.5rem)/2.3)]" : "sm:w-[calc((100%-0.75rem)/2)]",
+              count > 4 ? "lg:w-[calc((100%-3rem)/4.3)]" : "lg:w-[calc((100%-2.25rem)/4)]",
+            )}
+          >
             <a
-              href={imageHref(image)}
+              href={itemHref(item)}
               onClick={open(i)}
-              aria-label={`${labels.open} : ${image.alt}`}
-              className="group relative block aspect-video w-full overflow-hidden bg-ink chamfer-6"
+              aria-label={label(item)}
+              className="group relative block aspect-video w-full overflow-hidden bg-surface chamfer-6"
             >
-              <Image
-                src={image.src}
-                alt={image.alt}
-                fill
-                sizes="(min-width: 1024px) 25vw, 50vw"
-                className="object-cover brightness-60 saturate-50 transition-transform duration-500 group-hover:scale-105"
-              />
-              <span className="absolute inset-0 flex items-center justify-center bg-teal/0 transition-colors duration-300 group-hover:bg-teal/5">
-                <ExpandIcon className="text-parchment opacity-0 transition-opacity group-hover:opacity-100" />
+              <span className="absolute inset-0 brightness-70 saturate-65 transition duration-500 group-hover:scale-105 group-hover:brightness-100 group-hover:saturate-100">
+                <Thumbnail item={item} sizes="(min-width: 1024px) 25vw, 70vw" />
               </span>
             </a>
           </li>
@@ -73,7 +120,7 @@ export function Gallery({
         aria-label={labels.viewer}
         onClose={() => setIndex(null)}
         onKeyDown={onKeyDown}
-        // Clic sur le fond (hors image et boutons) : fermeture
+        // Clic sur le fond (hors média et boutons) : fermeture
         onClick={(e) => e.target === dialogRef.current && dialogRef.current.close()}
         className="fixed inset-0 m-0 h-dvh max-h-none w-dvw max-w-none items-center justify-center bg-ink/95 p-4 backdrop-blur-sm backdrop:bg-transparent open:flex"
       >
@@ -87,34 +134,66 @@ export function Gallery({
           </Button>
         </form>
 
-        {current && index !== null && (
-          <div className="flex w-full max-w-6xl flex-col items-center gap-4 pt-10">
-            <Image
-              key={imageHref(current)}
-              src={current.src}
-              alt={current.alt}
-              width={current.width ?? 1600}
-              height={current.height ?? 900}
-              sizes="(min-width: 1152px) 1152px, 100vw"
-              className="h-auto max-h-[72vh] w-auto max-w-full object-contain brightness-80 saturate-65 chamfer-8"
-            />
+        {current && (
+          <div className="flex w-full max-w-5xl flex-col gap-4 pt-10">
+            {/* La hauteur disponible limite la largeur, pour que la rangée reste à l'écran */}
+            <div className="relative mx-auto aspect-video w-full max-w-[calc((100dvh-14rem)*16/9)]">
+              {current.type === "image" && (
+                <Image
+                  key={itemHref(current)}
+                  src={current.src}
+                  alt={current.alt}
+                  fill
+                  sizes="(min-width: 1024px) 1024px, 100vw"
+                  className="object-contain"
+                />
+              )}
+              {current.type === "video" && (
+                <video
+                  key={current.src}
+                  src={current.src}
+                  controls
+                  autoPlay
+                  playsInline
+                  aria-label={current.alt}
+                  className="size-full object-contain"
+                />
+              )}
+              {current.type === "embed" && (
+                <iframe
+                  key={current.embedUrl}
+                  src={current.embedUrl}
+                  title={`${labels.video} : ${current.alt}`}
+                  allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share; fullscreen"
+                  // Sans référent, YouTube refuse la lecture intégrée (erreur 153)
+                  referrerPolicy="strict-origin-when-cross-origin"
+                  allowFullScreen
+                  className="size-full"
+                />
+              )}
+            </div>
+
             {count > 1 && (
-              <div className="flex w-full max-w-xl items-center justify-between gap-3">
-                <Button variant="ghost" size="xs" className="px-2 py-2" onClick={() => go(-1)}>
-                  <PreviousIcon />
-                  {labels.previous}
-                </Button>
-                <span
-                  aria-live="polite"
-                  className="font-display text-xs tracking-[0.2em] text-mist/50"
-                >
-                  {index + 1} / {count}
-                </span>
-                <Button variant="ghost" size="xs" className="px-2 py-2" onClick={() => go(1)}>
-                  {labels.next}
-                  <NextIcon />
-                </Button>
-              </div>
+              <ul ref={stripRef} className="mx-auto flex max-w-full gap-2 overflow-x-auto">
+                {items.map((item, i) => (
+                  <li key={itemHref(item)} className="w-20 shrink-0 sm:w-28">
+                    <button
+                      type="button"
+                      onClick={() => setIndex(i)}
+                      aria-label={label(item)}
+                      aria-current={i === index ? "true" : undefined}
+                      className={cn(
+                        "relative block aspect-video w-full cursor-pointer overflow-hidden border-2 bg-surface transition",
+                        i === index
+                          ? "border-teal"
+                          : "border-transparent opacity-50 hover:opacity-100",
+                      )}
+                    >
+                      <Thumbnail item={item} sizes="112px" />
+                    </button>
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
         )}

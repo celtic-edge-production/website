@@ -17,6 +17,8 @@ Copier les lignes affichées (`STRAPI_API_TOKEN=…`, `STRAPI_WRITE_TOKEN=…`) 
   mentions légales et politique de confidentialité.
   Chaque type n'est importé **que s'il est vide** : on peut le relancer sans doublon après l'ajout
   d'un content-type. `-- --force` **supprime** puis réimporte tout ce contenu (démo uniquement).
+  `-- --only=legal,faq` n'importe que ces parties (`team`, `games`, `articles`, `faq`, `partners`,
+  `legal`) : en production, `--only=legal` pose les pages légales sans contenu de démo.
   Textes de la FAQ et des pages légales : `backend/data/seed/faq.json` et `legal.json`.
 - `tokens` garde la valeur des tokens existants et met seulement à jour leurs permissions (à
   relancer après l'ajout d'un content-type lu par le site). `-- --regenerate` en crée de
@@ -53,7 +55,7 @@ Les libellés de l'admin sont en français ; les noms de champs (API) en anglais
 | `tags`                         | composant répétable `game.tag`                                            | traduit |
 | `cover`, `gallery`, `pressKit` | médias                                                                    | commun  |
 | `trailerUrl`                   | URL YouTube / Vimeo (intégrée)                                            | commun  |
-| `gamefoundUrl`                 | URL de campagne                                                           | commun  |
+| `campaignUrl`                  | URL de campagne (Gamefound, Kickstarter… reconnue à l'adresse)            | commun  |
 | `storeLinks`                   | composant répétable `game.store-link` (URL vide ⇒ « Bientôt disponible ») | commun  |
 | `features`                     | composant répétable `game.feature`                                        | traduit |
 | `techInfo`                     | composant `game.tech-info`                                                | traduit |
@@ -68,7 +70,7 @@ apparaît dans « Actualités du projet » de ce jeu), `seo`, `announceToSubscri
 défaut : à la publication, l'article est envoyé aux abonnés « Actualités », voir
 [emails.md](./emails.md#annonce-automatique-des-nouveaux-articles)).
 Le temps de lecture est calculé automatiquement. Un **devlog** lié à un jeu affiche en fin d'article
-l'encart « Poursuivez l'aventure » (lien vers la fiche du jeu, et vers sa campagne Gamefound si
+l'encart « Découvrez le jeu » (lien vers la fiche du jeu, et vers sa campagne de financement si
 renseignée) et alimente le filtre « Projet » du blog.
 
 **Membre de l'équipe** : `firstName`, `lastName`, `photo` (optionnelle — initiales sinon),
@@ -97,7 +99,7 @@ n'est pas publiée, le build du site échoue (on ne publie pas un site sans ment
 
 Chaque projet soumis déclenche aussi un e-mail au studio (avec un lien vers sa fiche dans l'admin) et
 une confirmation au porteur du projet. Les abonnés à la newsletter ne sont pas dans Strapi : ils sont
-gérés dans Mailjet (listes « Offres » et « Actualités », double opt-in) — voir [emails.md](./emails.md).
+gérés dans Mailjet (liste « Actualités », double opt-in) — voir [emails.md](./emails.md).
 
 ## Exposition de l'API
 

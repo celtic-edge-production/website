@@ -2,8 +2,10 @@
 #
 #   docker compose -f compose.prod.yaml --env-file .env.production up -d --build
 #
-# Caddy (HTTPS automatique) → site Next.js (SITE_DOMAIN) et Strapi (ADMIN_DOMAIN) ;
-# PostgreSQL et les médias sur des volumes persistants. Seuls les ports 80/443 sont exposés.
+# Aucun port n'est publié : le reverse proxy du serveur (Nginx Proxy Manager) gère HTTPS et
+# joint le site et Strapi par le réseau Docker externe `proxy` (PROXY_NETWORK), sous les noms
+# celtic-edge-frontend:3000 (SITE_DOMAIN) et celtic-edge-strapi:1337 (ADMIN_DOMAIN).
+# PostgreSQL reste sur le réseau interne ; base et médias sur des volumes persistants.
 
 name: celtic-edge
 
@@ -51,6 +53,10 @@ services:
       DATABASE_PASSWORD: ${POSTGRES_PASSWORD}
     volumes:
       - strapi_uploads:/app/backend/public/uploads
+    networks:
+      default:
+      proxy:
+        aliases: [celtic-edge-strapi]
 
   frontend:
     build:
@@ -58,9 +64,10 @@ services:
       dockerfile: docker/frontend.Dockerfile
     image: celtic-edge-frontend:latest
     restart: unless-stopped
+    # Démarre sans attendre que Strapi soit prêt, pour afficher la page de maintenance au plus tôt
+    # (docker/frontend-start.sh attend ensuite Strapi avant le build)
     depends_on:
-      strapi:
-        condition: service_healthy
+      - strapi
     environment:
       # Strapi sur le réseau interne (build + rendus à la demande) ; adresse publique pour le navigateur
       STRAPI_URL: http://strapi:1337
@@ -76,32 +83,21 @@ services:
       MAIL_FROM_EMAIL: ${MAIL_FROM_EMAIL:-}
       MAIL_FROM_NAME: ${MAIL_FROM_NAME:-}
       MAIL_STUDIO_TO: ${MAIL_STUDIO_TO:-}
-      MAILJET_LIST_OFFERS_ID: ${MAILJET_LIST_OFFERS_ID:-}
       MAILJET_LIST_NEWS_ID: ${MAILJET_LIST_NEWS_ID:-}
       NEWSLETTER_TOKEN_SECRET: ${NEWSLETTER_TOKEN_SECRET:-}
       NEWSLETTER_WEBHOOK_SECRET: ${NEWSLETTER_WEBHOOK_SECRET:-}
       MAILJET_SANDBOX: ${MAILJET_SANDBOX:-false}
-
-  caddy:
-    image: caddy:2-alpine
-    restart: unless-stopped
-    depends_on:
-      - strapi
-      - frontend
-    ports:
-      - "80:80"
-      - "443:443"
-      - "443:443/udp"
-    environment:
-      SITE_DOMAIN: ${SITE_DOMAIN}
-      ADMIN_DOMAIN: ${ADMIN_DOMAIN}
-    volumes:
-      - ./docker/Caddyfile:/etc/caddy/Caddyfile:ro
-      - caddy_data:/data
-      - caddy_config:/config
+    networks:
+      default:
+      proxy:
+        aliases: [celtic-edge-frontend]
 
 volumes:
   postgres_data:
   strapi_uploads:
-  caddy_data:
-  caddy_config:
+
+networks:
+  # Réseau du reverse proxy (Nginx Proxy Manager), créé en dehors de ce projet
+  proxy:
+    name: ${PROXY_NETWORK:-proxy}
+    external: true

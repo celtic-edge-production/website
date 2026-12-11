@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { LineDivider } from "@/components/brand/ornaments";
 import { FeatureGrid } from "@/components/sections/game/feature-grid";
 import { GameDetails } from "@/components/sections/game/game-details";
 import { GameHero } from "@/components/sections/game/game-hero";
 import { GameOverview } from "@/components/sections/game/game-overview";
-import { GamefoundCallout } from "@/components/sections/game/gamefound-callout";
+import { CampaignCallout } from "@/components/sections/game/campaign-callout";
 import { Gallery } from "@/components/sections/game/gallery";
 import { StoreLinks } from "@/components/sections/game/store-links";
 import { ArrowLink } from "@/components/shared/arrow-link";
@@ -21,6 +20,10 @@ import { absoluteUrl, buildPageMetadata, localizedPath, shareImage } from "@/lib
 import { slugParams } from "@/lib/static-params";
 
 type Props = PageProps<"/[locale]/jeux/[slug]">;
+
+// Toute la page dépend du jeu de l'URL : la navigation attend la fiche (pré-rendue au build)
+// plutôt que d'afficher un squelette.
+export const instant = false;
 
 export async function generateStaticParams({ params }: { params: { locale: string } }) {
   return slugParams(await getGameSlugs(params.locale as AppLocale));
@@ -73,45 +76,51 @@ export default async function GamePage({ params }: Props) {
 
       <Container>
         <GameOverview game={game} />
+      </Container>
 
-        {game.gamefoundUrl && <GamefoundCallout url={game.gamefoundUrl} />}
+      {game.gallery.length > 0 && (
+        <div className="bg-surface">
+          <Container as="section" className="py-16 md:py-20">
+            <Reveal className="mb-12">
+              <SectionHeading title={t("gallery.title")} />
+            </Reveal>
+            <Gallery
+              items={game.gallery}
+              labels={{
+                open: t("gallery.open"),
+                close: t("gallery.close"),
+                viewer: t("gallery.viewer"),
+                video: t("gallery.video"),
+              }}
+            />
+          </Container>
+        </div>
+      )}
 
-        {game.storeLinks.length > 0 && <StoreLinks links={game.storeLinks} />}
+      <Container>
+        <FeatureGrid title={t("features.title")} features={game.features} />
+      </Container>
 
-        <LineDivider />
-        <FeatureGrid
-          eyebrow={t("features.eyebrow")}
-          title={t("features.title")}
-          features={game.features}
-        />
+      {game.storeLinks.length > 0 && (
+        <div className="bg-surface">
+          <Container>
+            <StoreLinks links={game.storeLinks} />
+          </Container>
+        </div>
+      )}
 
-        {game.gallery.length > 0 && (
-          <>
-            <LineDivider />
-            <section className="py-20 md:py-24">
-              <Reveal className="mb-12">
-                <SectionHeading eyebrow={t("gallery.eyebrow")} title={t("gallery.title")} />
-              </Reveal>
-              <Gallery
-                images={game.gallery}
-                labels={{
-                  open: t("gallery.open"),
-                  close: t("gallery.close"),
-                  previous: t("gallery.previous"),
-                  next: t("gallery.next"),
-                  viewer: t("gallery.viewer"),
-                }}
-              />
-            </section>
-          </>
+      <Container>
+        {game.campaignUrl && (
+          <div className="pt-16 md:pt-20">
+            <CampaignCallout url={game.campaignUrl} />
+          </div>
         )}
 
         {news.length > 0 && (
           <>
-            <LineDivider />
-            <section className="py-20 md:py-24">
+            <section className="py-16 md:py-20">
               <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-5">
-                <SectionHeading eyebrow={t("news.eyebrow")} title={t("news.title")} />
+                <SectionHeading title={t("news.title")} />
                 <ArrowLink href="/blog">{t("news.cta")}</ArrowLink>
               </Reveal>
               <ul className="grid gap-5 md:grid-cols-2">
@@ -125,7 +134,6 @@ export default async function GamePage({ params }: Props) {
           </>
         )}
 
-        <LineDivider />
         <GameDetails game={game} />
       </Container>
     </>

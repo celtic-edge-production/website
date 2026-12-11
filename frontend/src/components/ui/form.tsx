@@ -7,7 +7,7 @@ import { cn } from "@/lib/utils";
  * (accessibles, compatibles avec les Server Actions et la validation navigateur).
  */
 const fieldClass =
-  "chamfer-6 w-full border-2 border-input bg-ink px-4 py-3 font-sans text-sm text-parchment outline-none transition-colors placeholder:text-mist/30 focus:border-teal/50 aria-invalid:border-copper/70 disabled:opacity-50";
+  "chamfer-6 w-full border-2 border-input bg-ink px-4 py-3 font-sans text-sm text-parchment outline-none transition-colors placeholder:text-mist/30 focus:border-teal aria-invalid:border-copper/70 disabled:opacity-50";
 
 export function Input({ className, ...props }: React.ComponentProps<"input">) {
   return <input data-slot="input" className={cn(fieldClass, className)} {...props} />;
@@ -57,7 +57,7 @@ export function FormField({
         )}
       </label>
       {children}
-      {hint && <p className="mt-1 text-xs text-mist/35">{hint}</p>}
+      {hint && <p className="mt-1.5 text-sm text-mist/70">{hint}</p>}
       {error && (
         <p id={`${htmlFor}-error`} className="mt-1.5 text-xs text-copper" role="alert">
           {error}
@@ -96,7 +96,7 @@ export function Checkbox({
         >
           <CheckIcon />
         </span>
-        <span className="text-xs leading-relaxed text-mist/60 transition-colors group-hover:text-mist">
+        <span className="text-sm leading-relaxed text-mist transition-colors group-hover:text-parchment">
           {label}
         </span>
       </label>

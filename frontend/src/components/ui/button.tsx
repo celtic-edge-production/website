@@ -13,25 +13,26 @@ const buttonVariants = cva(
     variants: {
       variant: {
         /** Plein teal — action principale */
-        default: "bg-teal text-ink-deep chamfer-8 hover:bg-teal-light",
+        default:
+          "border-2 border-teal bg-teal text-ink-deep chamfer-8 hover:border-teal-light hover:bg-teal-light",
         /** Contour cuivre — action secondaire */
         outline:
-          "border-2 border-copper/55 text-copper chamfer-8 hover:border-copper hover:bg-copper/10",
+          "border-2 border-copper/55 text-copper chamfer-8 hover:border-copper hover:bg-copper hover:text-ink-deep",
         /** Texte seul */
         ghost: "text-teal hover:text-teal-light",
         /** Lien texte avec flèche (« Voir tout → ») */
         link: "text-teal hover:text-teal-light",
       },
       size: {
-        default: "px-6 py-3 text-[13px] tracking-[0.2em]",
-        sm: "px-4 py-2 text-xs tracking-[0.2em]",
-        xs: "px-3 py-1.5 text-xs tracking-[0.2em]",
-        lg: "px-7 py-3.5 text-xs tracking-[0.22em]",
-        inline: "p-0 text-xs tracking-[0.2em]",
+        default: "px-6 py-3 text-[13px] tracking-[0.12em]",
+        sm: "px-4 py-2 text-xs tracking-[0.12em]",
+        xs: "px-3 py-1.5 text-xs tracking-[0.12em]",
+        lg: "px-7 py-3.5 text-xs tracking-[0.14em]",
+        inline: "p-0 text-xs tracking-[0.12em]",
         icon: "size-8 p-0",
       },
     },
-    compoundVariants: [{ variant: "link", className: "p-0 text-xs tracking-[0.2em]" }],
+    compoundVariants: [{ variant: "link", className: "p-0 text-xs tracking-[0.12em]" }],
     defaultVariants: {
       variant: "default",
       size: "default",

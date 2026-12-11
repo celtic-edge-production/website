@@ -6,9 +6,6 @@
   "Common": {
     "discover": "Discover",
     "readArticle": "Read the article",
-    "comingSoon": "Coming soon",
-    "projectNumber": "Project {number}",
-    "comingSoonDescription": "This project will be revealed soon.",
     "readingTime": "{minutes} min read",
     "skipToContent": "Skip to content"
   },
@@ -45,7 +42,7 @@
     "switchTo": "{locale, select, fr {Français} en {English} other {Other}}"
   },
   "Footer": {
-    "tagline": "Explore, create, play.",
+    "tagline": "Explore, play, create.",
     "newsletterTitle": "Stay informed",
     "copyright": "© {year} Celtic Edge Production SAS. All rights reserved."
   },
@@ -53,17 +50,10 @@
     "emailLabel": "Email address",
     "emailPlaceholder": "you@email.com",
     "subscribe": "Subscribe",
-    "subscribeFull": "Subscribe me",
-    "topicsLegend": "Content you want",
-    "topics": {
-      "offers": "Exclusive offers, sales and promotions",
-      "news": "News about Celtic Edge and our games"
-    },
     "success": "Almost done: confirm your subscription using the email we have just sent you.",
-    "legal": "You can unsubscribe at any time using the link in every email. See our <link>privacy policy</link> to learn more. By subscribing, you agree to receive commercial communications from Celtic Edge.",
+    "legal": "By subscribing, you agree to receive Celtic Edge news by email. You can unsubscribe at any time. <link>Privacy policy</link>.",
     "errors": {
       "email": "Invalid email address.",
-      "topics": "Please select at least one type of content.",
       "rateLimit": "Too many attempts. Please try again in a few minutes.",
       "server": "Your subscription could not be saved. Please try again in a moment."
     }
@@ -90,57 +80,47 @@
     "metaDescription": "Celtic Edge is an independent video game studio based in Rennes: original games, digital adaptations of board games and apps for publishers.",
     "partners": "Partners & Collaborators",
     "hero": {
-      "title": "A new<br></br><accent>way</accent><br></br>to play.",
-      "description": "Celtic Edge is a studio from Rennes that makes its own games and gives board games a digital life. Every project is crafted with care.",
-      "primaryCta": "Discover our creations",
-      "secondaryCta": "Submit a project",
+      "title": "From the table<br></br><accent>to the screen</accent>.",
+      "description": "Celtic Edge is a studio from Rennes that makes its own games and gives board games a digital life.",
+      "primaryCta": "Pitch a game",
+      "secondaryCta": "See {title}",
+      "allCreations": "See our games",
       "publishersCta": "For publishers"
     },
     "about": {
-      "eyebrow": "About",
       "title": "Who are we?",
-      "paragraph1": "Celtic Edge is an independent video game studio based in Rennes. We make our own games and adapt board games into digital versions, working with their authors and publishers.",
-      "paragraph2": "We are three partners, united by an eye for detail and the wish to make games that last.",
+      "paragraph1": "We are three partners based in Rennes, and three friends first. It all started with a final-year student project and a simple idea: bring board games to the screen so you can play them with anyone, wherever they are.",
+      "paragraph2": "Today, we develop our own games and adapt other people's, in collaboration with their designers and publishers.",
       "cta": "Learn more"
     },
     "publishers": {
-      "eyebrow": "Publishers",
-      "title": "Give your games a digital life",
+      "title": "Bring your games to digital",
       "description": "Companion app, digital adaptation, prototype: find out how we support board game publishers.",
       "cta": "See our offers"
     },
     "submit": {
-      "eyebrow": "Collaboration",
-      "title": "Suggest your project",
-      "description": "Are you an author, an independent designer or a publisher? Present us your video game project, or your board game to digitise. We review the projects that fit our activity.",
+      "title": "Your game deserves to be played",
+      "description": "Still in your notebooks, or already on the table? Show it to us, and let's see if it can make it to the screen.",
       "cta": "Submit my project",
-      "faqTitle": "Frequently asked questions",
-      "faqDescription": "Which projects do we review? How long for a reply? Who keeps the rights?",
       "faqCta": "See the FAQ"
     },
     "games": {
-      "eyebrow": "Catalogue",
       "title": "Discover our creations",
       "cta": "See all our creations"
     },
     "blog": {
-      "eyebrow": "News",
       "title": "Latest posts",
       "description": "Follow Celtic Edge's progress: devlogs, studio announcements and events.",
       "cta": "Go to the blog"
-    },
-    "newsletter": {
-      "title": "Join the forge",
-      "description": "Get our news straight to your inbox. More signal, less noise."
     }
   },
   "GamesPage": {
     "metaTitle": "Our creations",
-    "metaDescription": "Celtic Edge's games: projects crafted with care, made to leave a mark.",
-    "eyebrow": "Catalogue",
+    "metaDescription": "Celtic Edge's games: our own games and our board game adaptations, released or in development.",
     "title": "Our creations",
-    "description": "Projects crafted with care, made to leave a mark. Every title is born from a precise intention.",
-    "note": "New titles will be announced as they are developed. Join our newsletter to be the first to know."
+    "description": "Our own games and our board game adaptations, released or in development.",
+    "upcoming": "{count, plural, one {Another project is in the works.} other {# more projects are in the works.}}",
+    "upcomingCta": "Hear when they are announced"
   },
   "GamePage": {
     "hero": {
@@ -148,45 +128,37 @@
       "follow": "Follow the project"
     },
     "overview": {
-      "eyebrow": "Overview",
       "trailerTitle": "{title} trailer",
       "trailerSoon": "Trailer coming soon",
       "trailerWatch": "Watch the trailer"
     },
-    "gamefound": {
-      "label": "See the campaign on Gamefound",
-      "eyebrow": "Campaign · Gamefound",
-      "title": "Discover the campaign",
-      "description": "The video game is offered as part of the Gamefound campaign for the board game, run by its publisher. See the campaign directly on Gamefound.",
-      "cta": "See the campaign on Gamefound"
+    "campaign": {
+      "label": "Crowdfunding campaign",
+      "title": "Also a board game",
+      "description": "The digital version is part of the crowdfunding for the board game, run by its publisher.",
+      "cta": "See it on {platform}",
+      "ctaOther": "See the campaign"
     },
     "stores": {
-      "eyebrow": "Platforms",
       "title": "Available on",
       "description": "Find the game on the platform of your choice.",
-      "visit": "Go to the store",
       "soon": "Coming soon"
     },
     "features": {
-      "eyebrow": "Gameplay",
       "title": "Features"
     },
     "gallery": {
-      "eyebrow": "Visuals",
       "title": "Gallery",
       "open": "Enlarge",
       "close": "Close",
-      "previous": "Previous",
-      "next": "Next",
-      "viewer": "Image gallery"
+      "viewer": "Game gallery",
+      "video": "Video"
     },
     "news": {
-      "eyebrow": "Devlog",
       "title": "Project news",
       "cta": "See all"
     },
     "details": {
-      "eyebrow": "Information",
       "title": "Technical details",
       "platforms": "Platforms",
       "status": "Status",
@@ -194,7 +166,6 @@
       "languages": "Languages",
       "developer": "Developer",
       "publisher": "Publisher",
-      "pressEyebrow": "Press",
       "pressTitle": "Press kit",
       "pressDescription": "Are you a journalist or a content creator? Download our press kit to access official visuals, screenshots and key information about the project.",
       "pressSoon": "The full press kit will be available closer to the official announcement. For any urgent request, contact us directly.",
@@ -206,49 +177,42 @@
   },
   "StudioPage": {
     "metaTitle": "The studio",
-    "metaDescription": "Celtic Edge, an independent studio built on attention to detail: our story, our values and the team.",
+    "metaDescription": "Celtic Edge, an independent studio from Rennes born from a project between friends: our story, our values and the team.",
     "banner": {
-      "eyebrow": "Studio",
       "title": "Celtic Edge",
-      "description": "An independent studio built on an eye for detail and well-made work."
+      "description": "An independent studio from Rennes, born from a project between friends."
     },
     "story": {
-      "eyebrow": "Origin",
-      "title": "The story of the name",
-      "celtic": "<em>Celtic</em> — because our cultural roots shape how we see. Celtic art, with its interlacing, repeated patterns and hidden symmetries, reminds us that complexity can emerge from simple rules, traced with patience.",
-      "edge": "<em>Edge</em> — because we work at the frontier. Between craft and technology. Between the tradition of play and its forms to come. Between what is mastered and what remains to be explored.",
-      "together": "Together, these two words describe our stance: people who cut with care, on the edge of something new.",
-      "imageAlt": "The studio workshop"
+      "title": "Our story",
+      "origin": "Enzo loved board games that no one around him played, and finding people to play with was a challenge. What if you could play them online with anyone, or against bots? He told his friends Jovan and Ethan about it. It became our final-year student project.",
+      "formerName": "Back then we were called <em>OMGG</em>, for <em>One More Good Game</em>. It was short, a bit geeky, with a nod to “OMG” and to the “GG” players drop at the end of a match. But over two years of the project, people often got it wrong or couldn't remember it, and it no longer matched who we were. We needed a name with character, and a more professional one.",
+      "name": "We became <em>Celtic Edge</em>, a name that brings us back to our roots. Under that name, our student project became a studio with one goal: to bring attention to games with digital potential, and let everyone play them without constraints.",
+      "imageAlt": "A board game being played"
     },
     "values": {
-      "eyebrow": "What guides us",
       "title": "Our values",
-      "description": "Three principles shape how we work, how we choose our projects and how we build our studio.",
       "items": {
         "craft": {
-          "title": "Craft above all",
-          "description": "Every pixel, every line of code, every note of music is worked with intention."
+          "title": "Work done right",
+          "description": "We test, we fix and we start again until the game is a pleasure to play."
         },
-        "independence": {
-          "title": "Independence in our choices",
-          "description": "We keep control of our creative choices, including when we work with partner authors and publishers. This freedom is our responsibility."
+        "respect": {
+          "title": "Respect for designers",
+          "description": "When we adapt a game, we stay true to what makes it unique, and we involve its designer in the decisions."
         },
-        "curiosity": {
-          "title": "Curiosity as a driving force",
-          "description": "We explore unusual mechanics, singular worlds and formats that have not yet found their final shape. What is known is never enough for us."
+        "creativity": {
+          "title": "Creativity as a driving force",
+          "description": "We love ideas that are out of the ordinary, and we try them to see how they turn out in play."
         }
       }
     },
     "team": {
-      "eyebrow": "The people behind",
-      "title": "The team",
-      "description": "Complementary profiles brought together by the same attention to detail and the wish to create singular experiences.",
-      "links": "Links"
+      "title": "The team"
     },
     "join": {
       "title": "Join us",
-      "description": "Celtic Edge has no open positions yet, but we are always on the lookout for singular profiles. If you share our vision, write to us.",
-      "note": "Developers, artists, composers, game designers — introduce yourself, show your work. No formal application needed: a conversation is enough.",
+      "description": "We have no open positions at the moment, but we are always curious to meet people who make games.",
+      "note": "Developers, artists, composers or game designers: write to us and show us your work. No formal application needed.",
       "cta": "Get in touch",
       "secondaryCta": "Follow our news"
     }
@@ -256,7 +220,6 @@
   "BlogPage": {
     "metaTitle": "Blog",
     "metaDescription": "Devlogs, studio announcements, events and reflections on making independent games.",
-    "eyebrow": "Journal",
     "title": "Blog",
     "description": "Devlogs, studio announcements, events and reflections on making independent games.",
     "all": "All",
@@ -274,31 +237,28 @@
     },
     "back": "Back to the blog",
     "related": {
-      "eyebrow": "Read also",
       "title": "Related articles"
     },
     "linkedGame": {
       "label": "Discover {title}",
       "eyebrow": "Related devlog · {title}",
-      "title": "Continue the adventure",
+      "title": "Discover the game",
       "description": "Find all the information, visuals and upcoming news about {title} on its dedicated page.",
-      "gamefoundDescription": "The board game's Gamefound campaign, run by its publisher, includes the video game.",
+      "campaignDescription": "The board game campaign, run by its publisher, includes the digital version.",
       "cta": "See {title}",
-      "gamefound": "See the Gamefound campaign"
+      "campaign": "See the campaign"
     }
   },
   "SubmitPage": {
     "metaTitle": "Submit a project",
     "metaDescription": "Author, independent designer or publisher? Present your game project to Celtic Edge.",
     "banner": {
-      "eyebrow": "Collaboration",
       "title": "Submit a project",
-      "description": "Projects crafted with care, for partners who share our standards."
+      "description": "A video game to develop or a board game to bring to the screen? Tell us about it."
     },
     "intro": {
-      "eyebrow": "Collaboration",
-      "title": "Share your vision",
-      "description": "Are you an author, an independent designer or a publisher? Present us your project. We review the submissions that fit our activity and will get back to you if the project seems relevant.",
+      "title": "Tell us about your project",
+      "description": "Authors, independent creators and publishers: tell us about your project, even if it isn't finished. We reply within 3 to 5 working days.",
       "faqLink": "A question? See the FAQ"
     },
     "form": {
@@ -308,6 +268,7 @@
       "type": "Project type",
       "types": {
         "game": "New game",
+        "adaptation": "Board game adaptation",
         "prototype": "Prototype",
         "collaboration": "Collaboration",
         "other": "Other"
@@ -331,9 +292,10 @@
         "rights": "You must confirm that you have the right to present this project."
       },
       "success": {
-        "title": "Submission received.",
-        "description": "Thank you for sharing your project. We will review it, and will get back to you if it fits our activity.",
-        "back": "Back to home"
+        "title": "Project received.",
+        "description": "Thank you for sharing your project. We will review it and reply within 3 to 5 working days.",
+        "back": "Back to home",
+        "again": "Submit another project"
       },
       "submitting": "Sending…",
       "filesRules": "PDF, ZIP, PNG or JPG — {max} files maximum, {size} MB each",
@@ -343,26 +305,22 @@
     "aside": {
       "lookingFor": "What we are looking for",
       "criteria": {
-        "identity": "Projects with a strong identity",
-        "universe": "Coherent and singular worlds",
-        "commitment": "Teams committed for the long term",
-        "intent": "Mechanics designed with intention"
+        "identity": "Games with an identity of their own",
+        "intent": "Rules or mechanics that have been thought through",
+        "commitment": "Creators who want to be involved"
       },
       "process": "The process",
       "steps": {
         "submit": "You submit your project through this form.",
-        "review": "We review it as soon as we can.",
-        "contact": "If the project fits our activity, we get in touch.",
-        "decide": "Together we decide whether a collaboration makes sense."
-      },
-      "faqTitle": "Do you have questions?",
-      "faqDescription": "See the full FAQ"
+        "review": "We review it and reply within 3 to 5 working days.",
+        "contact": "If it interests us, we talk it through together.",
+        "decide": "We decide on the next steps together."
+      }
     }
   },
   "Faq": {
-    "eyebrow": "Help",
     "title": "Frequently asked questions",
-    "description": "Everything you need to know before submitting your project. If you can't find your answer here, <link>you can reach us</link>.",
+    "description": "Everything you need to know before submitting your project. If you can't find your answer here, <link>write to us</link>.",
     "all": "All",
     "search": "Search a question…",
     "empty": "No question matches your search",
@@ -374,16 +332,15 @@
       "rights": "Rights and contract"
     },
     "ctaTitle": "Can't find your answer?",
-    "ctaDescription": "Our team usually replies within 3 to 5 business days.",
+    "ctaDescription": "Our team usually replies within 3 to 5 working days.",
     "cta": "Contact us"
   },
   "ContactPage": {
     "metaTitle": "Contact",
     "metaDescription": "A question, a collaboration, a press request? Contact the Celtic Edge studio.",
     "banner": {
-      "eyebrow": "Talk to us",
       "title": "Contact",
-      "description": "A question, a collaboration, a press request? We pay attention to every message."
+      "description": "A question, a collaboration, a press request? Write to us."
     },
     "form": {
       "name": "Name",
@@ -409,7 +366,8 @@
       },
       "success": {
         "title": "Message sent.",
-        "description": "Thank you for contacting us. We usually reply within 3 to 5 business days."
+        "description": "Thank you for contacting us. We usually reply within 3 to 5 working days.",
+        "again": "Send another message"
       },
       "submitting": "Sending…"
     },
@@ -426,46 +384,28 @@
   },
   "LegalPage": {
     "toc": "Contents",
-    "updated": "Updated",
-    "contact": "Contact",
-    "contactText": "For any question, contact us at",
-    "legalNotice": {
-      "eyebrow": "Legal information"
-    },
-    "privacyPolicy": {
-      "eyebrow": "Personal data"
-    }
+    "updated": "Updated"
   },
   "Status": {
-    "system": "Celtic Edge · System status",
     "home": "Back to home",
     "contact": "Contact the studio",
     "games": "Explore our games",
-    "reference": "Code",
     "retry": "Try again",
     "forbidden": {
-      "eyebrow": "Access locked",
-      "title": "This door stays sealed",
-      "description": "You do not have the permissions required to access this area of the studio.",
-      "detail": "If you think this is a mistake, contact us and tell us which page you were trying to view."
+      "title": "Access denied",
+      "description": "You don't have access to this page."
     },
     "not-found": {
-      "eyebrow": "Path not found",
-      "title": "The trail fades into the mist",
-      "description": "The page you are looking for no longer exists, has been moved, or perhaps never left the forge.",
-      "detail": "Head back to familiar ground or explore the creations the studio is currently shaping."
+      "title": "Page not found",
+      "description": "It doesn't exist or has been moved."
     },
     "server-error": {
-      "eyebrow": "Technical incident",
-      "title": "A cog has just given way",
-      "description": "An unexpected error is preventing the server from completing your request for now.",
-      "detail": "Our tools are already at work. You can try again in a few moments or report the problem to us."
+      "title": "Something went wrong",
+      "description": "Please try again in a moment."
     },
     "maintenance": {
-      "eyebrow": "Maintenance",
-      "title": "The forge is taking a break",
-      "description": "We are adjusting the site's mechanisms to prepare a more stable and more precise experience.",
-      "detail": "This interruption is temporary. Come back soon to discover what comes next."
+      "title": "Down for maintenance",
+      "description": "We'll be back very soon."
     }
   },
   "GamePlatform": {
@@ -493,7 +433,7 @@
     "contactAck": {
       "subject": "We have received your message",
       "title": "Message received",
-      "body": "Thank you for writing to us. Your message (“{topic}”) has reached Celtic Edge. We usually reply within 3 to 5 business days.",
+      "body": "Thank you for writing to us. Your message (“{topic}”) has reached Celtic Edge. We usually reply within 3 to 5 working days.",
       "signature": "The Celtic Edge team",
       "notice": "You are receiving this email because your address was entered in the contact form of {site}. If you did not send this message, simply ignore this email.",
       "eyebrow": "Contact"
@@ -518,8 +458,8 @@
     },
     "submissionAck": {
       "subject": "Your project has been received",
-      "title": "Submission received",
-      "body": "Thank you for submitting your project (“{type}”) to Celtic Edge. We review every submission and will get back to you if it fits our activity.",
+      "title": "We got your project",
+      "body": "Thank you for submitting your project (“{type}”) to Celtic Edge. We will review it and reply within 3 to 5 working days.",
       "signature": "The Celtic Edge team",
       "notice": "You are receiving this email because your address was entered in the project submission form of {site}. If you did not make this request, simply ignore this email.",
       "eyebrow": "Collaboration"
@@ -528,7 +468,6 @@
       "subject": "Confirm your newsletter subscription",
       "title": "One more step",
       "body": "To receive the Celtic Edge newsletter, confirm your address with the button below. The link is valid for {hours} hours.",
-      "topics": "Selected content:",
       "cta": "Confirm my subscription",
       "fallback": "If the button does not work, copy this link into your browser:",
       "notice": "If you did not make this request, ignore this email: you will not be subscribed.",
@@ -544,15 +483,13 @@
   "NewsletterPage": {
     "confirmed": {
       "metaTitle": "Subscription confirmed",
-      "eyebrow": "Newsletter",
       "title": "Subscription confirmed",
       "description": "Your subscription is confirmed. You will receive our next news straight to your inbox.",
       "back": "Back to home",
-      "panelTitle": "Welcome to the forge"
+      "panelTitle": "Welcome!"
     },
     "error": {
       "metaTitle": "Invalid link",
-      "eyebrow": "Newsletter",
       "title": "This link no longer works",
       "description": "The confirmation link is invalid or has expired (it is valid for 48 hours), or the subscription could not be completed. Subscribe again to receive a new link.",
       "retry": "Subscribe again"
@@ -562,18 +499,18 @@
     "metaTitle": "For publishers",
     "metaDescription": "Companion app, digital adaptation and prototype: Celtic Edge helps board game publishers go digital.",
     "banner": {
-      "eyebrow": "For publishers",
       "title": "Give your games a digital life",
       "description": "Companion apps, digital adaptations and prototypes for board game publishers."
     },
     "intro": {
-      "eyebrow": "Our offers",
       "title": "Three ways to digitise your games",
       "description": "We support publishers who want to reach new players, without changing their physical game."
     },
     "offers": {
       "companion": {
         "title": "Companion app",
+        "audience": "For publishers who want to enrich their boxes",
+        "cta": "Request a demo",
         "description": "One app for all your games, which your players open from a QR code placed in the box or the rulebook.",
         "points": {
           "p1": "Score counter for every game in your catalogue",
@@ -583,6 +520,8 @@
       },
       "adaptation": {
         "title": "Digital adaptation",
+        "audience": "For publishers who want a playable version",
+        "cta": "Discuss an adaptation",
         "description": "A digital version of your games, faithful to the rules, playable on mobile and on computer.",
         "points": {
           "p1": "Set-up of the app, then games added over time",
@@ -592,7 +531,9 @@
       },
       "prototype": {
         "title": "Digital prototype",
-        "description": "For authors and small independent publishers: a playable prototype to present your game to publishers, players or a crowdfunding campaign.",
+        "audience": "For authors and small independent publishers",
+        "cta": "Discuss your prototype",
+        "description": "A playable prototype to present your game to publishers, players or a crowdfunding campaign.",
         "points": {
           "p1": "A playable version of your game",
           "p2": "Project and budget scoping before we start",
@@ -601,7 +542,6 @@
       }
     },
     "process": {
-      "eyebrow": "How it works",
       "title": "A collaboration in four steps",
       "steps": {
         "s1": "You present your game and your goals.",
@@ -613,7 +553,7 @@
     "note": "We always work under a written contract: the rights to the game, the licence to use the app and the ownership of our tools are defined there before development begins.",
     "cta": {
       "title": "Let's talk about your catalogue",
-      "description": "A demo on one of your games, a 20-minute call?",
+      "description": "Let's spend 20 minutes seeing what one of your games could look like in digital form.",
       "button": "Contact the studio"
     }
   }

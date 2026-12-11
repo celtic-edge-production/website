@@ -1,4 +1,5 @@
 import { cacheLife } from "next/cache";
+import Image from "next/image";
 import { getTranslations } from "next-intl/server";
 import * as rootParams from "next/root-params";
 import { SocialIcon } from "@/components/brand/icons";
@@ -27,7 +28,7 @@ function FooterLink({ href, children }: { href: Href; children: React.ReactNode 
     <li>
       <Link
         href={href}
-        className="block text-xs tracking-wide text-mist/48 transition-colors hover:text-mist"
+        className="block text-xs tracking-wide text-mist/80 transition-colors hover:text-parchment"
       >
         {children}
       </Link>
@@ -50,12 +51,16 @@ export async function SiteFooter() {
         <div className="mb-12 grid gap-10 sm:grid-cols-2 lg:grid-cols-4">
           {/* Marque */}
           <div>
-            <Link href="/" className="group mb-3 inline-flex items-center gap-2.5">
-              <span className="font-display text-[13px] tracking-[0.32em] text-parchment uppercase transition-colors group-hover:text-teal">
-                {siteConfig.name}
-              </span>
+            <Link href="/" className="mb-4 inline-block transition-opacity hover:opacity-80">
+              <Image
+                src="/logo.png"
+                alt={siteConfig.name}
+                width={1619}
+                height={390}
+                className="h-10 w-auto"
+              />
             </Link>
-            <p className="mb-5 max-w-50 text-xs leading-relaxed text-mist/42">{t("tagline")}</p>
+            <p className="mb-5 max-w-50 text-xs leading-relaxed text-mist/70">{t("tagline")}</p>
             <ul className="flex flex-wrap gap-2">
               {siteConfig.socials.map((social) => (
                 <li key={social.platform}>
@@ -64,7 +69,7 @@ export async function SiteFooter() {
                     aria-label={socialLabels[social.platform]}
                     rel="noopener noreferrer"
                     target={social.url.startsWith("http") ? "_blank" : undefined}
-                    className="flex size-8 items-center justify-center border-2 border-copper/18 text-mist/45 transition-all duration-200 chamfer-5 hover:text-teal"
+                    className="flex size-8 items-center justify-center border-2 border-copper/18 text-mist/75 transition-all duration-200 chamfer-5 hover:text-teal"
                   >
                     <SocialIcon platform={social.platform} />
                   </a>
@@ -94,6 +99,7 @@ export async function SiteFooter() {
             <FooterHeading>{tNav("studio")}</FooterHeading>
             <ul className="mb-7 space-y-2.5">
               <FooterLink href="/studio">{tNav("about")}</FooterLink>
+              <FooterLink href="/editeurs">{tNav("publishers")}</FooterLink>
               <FooterLink href="/contact">{tNav("contact")}</FooterLink>
               <FooterLink href="/soumettre">{tNav("submitProject")}</FooterLink>
               <FooterLink href={withHash("/soumettre", "faq")}>{tNav("faq")}</FooterLink>
@@ -104,27 +110,27 @@ export async function SiteFooter() {
             </ul>
           </nav>
 
-          {/* Newsletter */}
-          <div>
+          {/* Newsletter (cible des liens « /#newsletter ») */}
+          <div id="newsletter" className="scroll-mt-24">
             <FooterHeading>{t("newsletterTitle")}</FooterHeading>
-            <NewsletterForm variant="compact" />
+            <NewsletterForm />
           </div>
         </div>
 
         <LineDivider />
 
         <div className="mt-7 flex flex-col items-center justify-between gap-4 sm:flex-row">
-          <p className="text-xs tracking-wide text-mist/28">{t("copyright", { year })}</p>
+          <p className="text-xs tracking-wide text-mist/65">{t("copyright", { year })}</p>
           <div className="flex flex-wrap items-center justify-center gap-5">
             <Link
               href="/mentions-legales"
-              className="text-xs tracking-wide text-mist/28 transition-colors hover:text-mist/60"
+              className="text-xs tracking-wide text-mist/65 transition-colors hover:text-parchment"
             >
               {tNav("legalNotice")}
             </Link>
             <Link
               href="/confidentialite"
-              className="text-xs tracking-wide text-mist/28 transition-colors hover:text-mist/60"
+              className="text-xs tracking-wide text-mist/65 transition-colors hover:text-parchment"
             >
               {tNav("privacy")}
             </Link>

@@ -16,7 +16,7 @@ Le site envoie ses e-mails avec [Mailjet](https://www.mailjet.com/) (société f
 - Les e-mails au studio sont toujours en français ; ceux aux visiteurs dans la langue du formulaire.
 - Répondre à une notification écrit directement au visiteur (en-tête « Répondre à »).
 - L'annonce des nouveaux articles part automatiquement (voir ci-dessous). Les autres newsletters
-  (offres, promotions…) se rédigent et s'envoient depuis Mailjet (campagnes).
+  (une campagne ponctuelle, par exemple) se rédigent et s'envoient depuis Mailjet.
 
 Code : `src/lib/mail/mailjet.ts` (client API), `src/lib/mail/templates.ts` (gabarits HTML + texte),
 textes dans `messages/*.json` → `Emails`, actions dans `src/actions/`.
@@ -25,7 +25,7 @@ textes dans `messages/*.json` → `Emails`, actions dans `src/actions/`.
 
 Les e-mails reprennent la charte du site (`src/lib/mail/templates.ts`) : fond encre, carte
 « surface » bordée de cuivre, sur-titre cuivre encadré de filets, titres Caesar Dressing, séparateur à
-losange, bouton sarcelle, emblème Blade en en-tête (`public/email/blade.png`, chargé depuis
+losange, bouton sarcelle, logo du studio en en-tête (`public/email/logo.png`, chargé depuis
 `NEXT_PUBLIC_SITE_URL` : il n'apparaît pas dans les e-mails envoyés depuis un poste local).
 
 Limites propres aux clients mail :
@@ -57,18 +57,13 @@ Limites propres aux clients mail :
    puis redirige vers `/fr/newsletter/confirmation` (ou la page d'erreur si le lien est invalide/expiré).
 3. Le lien peut être cliqué plusieurs fois sans effet de bord.
 
-Listes Mailjet :
+Une seule liste Mailjet, **Celtic Edge — Actualités** (`MAILJET_LIST_NEWS_ID`) : actualités du
+studio et sorties des jeux. Chaque contact porte la propriété `langue` (`fr` / `en`) : dans
+Mailjet, créer un segment `langue = "fr"` pour envoyer chaque campagne dans la bonne langue. Le
+lien de désinscription est ajouté automatiquement par Mailjet aux campagnes.
 
-| Liste                    | Variable                 | Case du formulaire                       |
-| ------------------------ | ------------------------ | ---------------------------------------- |
-| Celtic Edge — Offres     | `MAILJET_LIST_OFFERS_ID` | Offres exclusives, ventes et promotions  |
-| Celtic Edge — Actualités | `MAILJET_LIST_NEWS_ID`   | Actualités de Celtic Edge et de nos jeux |
-
-Un abonné aux deux contenus est dans les deux listes. Chaque contact porte la propriété `langue`
-(`fr` / `en`) : dans Mailjet, créer un segment `langue = "fr"` pour envoyer chaque campagne dans la
-bonne langue. Le lien de désinscription est ajouté automatiquement par Mailjet aux campagnes.
-
-Le formulaire du pied de page inscrit aux actualités uniquement ; celui de l'accueil propose les deux.
+Le formulaire d'inscription est dans le pied de page, avec la mention RGPD et le lien vers la
+politique de confidentialité.
 
 ## Annonce automatique des nouveaux articles
 
@@ -109,14 +104,13 @@ gabarit `articleAnnouncementMail` dans `src/lib/mail/templates.ts`.
    ensuite en `quarantine`). Sans cela, Gmail et Yahoo rejettent ou classent en spam.
 2. **Clés API** → _Account settings_ → _API Key Management_ : copier la clé et la clé secrète dans
    `frontend/.env.local` (`MAILJET_API_KEY`, `MAILJET_SECRET_KEY`).
-3. Créer les listes et la propriété `langue` :
+3. Créer la liste et la propriété `langue` :
 
    ```bash
    pnpm --filter frontend mailjet:setup
    ```
 
-   Le script est idempotent et affiche les lignes à copier (`MAILJET_LIST_OFFERS_ID`,
-   `MAILJET_LIST_NEWS_ID`, et un `NEWSLETTER_TOKEN_SECRET` généré s'il manque).
+   Le script est idempotent et affiche les lignes à copier (`MAILJET_LIST_NEWS_ID`, et un `NEWSLETTER_TOKEN_SECRET` généré s'il manque).
 
 4. Renseigner l'expéditeur et la boîte du studio (voir variables ci-dessous), relancer le site.
 5. Annonce des articles : définir `NEWSLETTER_WEBHOOK_SECRET` (valeur aléatoire, ex.
@@ -134,7 +128,6 @@ gabarit `articleAnnouncementMail` dans `src/lib/mail/templates.ts`.
 | `MAIL_FROM_EMAIL`           | Expéditeur (adresse du domaine validé dans Mailjet)                | `bonjour@celtic-edge.fr` |
 | `MAIL_FROM_NAME`            | Nom de l'expéditeur                                                | `Celtic Edge`            |
 | `MAIL_STUDIO_TO`            | Boîte qui reçoit les messages de contact et les projets            | `bonjour@celtic-edge.fr` |
-| `MAILJET_LIST_OFFERS_ID`    | Liste « Offres »                                                   | —                        |
 | `MAILJET_LIST_NEWS_ID`      | Liste « Actualités »                                               | —                        |
 | `NEWSLETTER_TOKEN_SECRET`   | Signature des liens de confirmation (32 caractères min., secret)   | —                        |
 | `NEWSLETTER_WEBHOOK_SECRET` | Secret du webhook « article publié » (vide : annonces désactivées) | —                        |
@@ -142,6 +135,12 @@ gabarit `articleAnnouncementMail` dans `src/lib/mail/templates.ts`.
 | `MAILJET_SANDBOX`           | `true` : Mailjet valide les envois sans les distribuer (tests)     | `false`                  |
 
 Changer `NEWSLETTER_TOKEN_SECRET` invalide les liens de confirmation déjà envoyés (48 h au plus).
+
+## Développement avec Docker
+
+`compose.yaml` lit les variables dans un fichier `.env` **à la racine du dépôt** (pas dans
+`frontend/.env.local`). Le mode test (`MAILJET_SANDBOX=true`) y est activé par défaut : même avec
+de vraies clés, aucun e-mail n'est distribué tant qu'on ne le passe pas à `false`.
 
 ## Développement sans compte Mailjet
 

@@ -15,6 +15,7 @@ const GAME_POPULATE = {
   storeLinks: true,
   features: true,
   gallery: media,
+  videoLinks: true,
   techInfo: true,
   pressKit: { fields: ["url", "name", "mime", "size"] },
   seo: { populate: { shareImage: media } },

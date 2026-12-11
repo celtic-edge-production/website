@@ -7,7 +7,7 @@ Deux environnements, à la racine du dépôt :
 | `compose.yaml`      | **Développement** : tester le site, modifier le code      | `docker compose up`                                                            |
 | `compose.prod.yaml` | **Production** sur un VPS : HTTPS, PostgreSQL, sauvegarde | `docker compose -f compose.prod.yaml --env-file .env.production up -d --build` |
 
-Fichiers associés : `docker/` (Dockerfiles, scripts, Caddyfile), `.dockerignore`,
+Fichiers associés : `docker/` (Dockerfiles, scripts), `.dockerignore`,
 `docker/production.env.example` (modèle de `.env.production`).
 
 ## Développement
@@ -74,14 +74,18 @@ Créer un fichier `.env` à la racine (lu automatiquement par `docker compose`, 
 ## Production (VPS)
 
 ```
-Internet ─▶ Caddy :80/:443 ─┬─▶ frontend:3000   SITE_DOMAIN   (site Next.js)
-            (HTTPS auto)    └─▶ strapi:1337     ADMIN_DOMAIN  (admin, médias, webhooks)
-                                    └─▶ postgres:5432           (réseau interne uniquement)
+Internet ─▶ Nginx Proxy Manager :80/:443 ─┬─▶ celtic-edge-frontend:3000  SITE_DOMAIN   (site Next.js)
+            (HTTPS, réseau `proxy`)       └─▶ celtic-edge-strapi:1337    ADMIN_DOMAIN  (admin, médias, webhooks)
+                                                   └─▶ postgres:5432                   (réseau interne uniquement)
 ```
+
+Le projet ne publie **aucun port**. Le reverse proxy déjà installé sur le serveur,
+[Nginx Proxy Manager](https://nginxproxymanager.com/) (NPM), gère les certificats HTTPS et joint le site
+et Strapi par le réseau Docker externe `proxy` (variable `PROXY_NETWORK`). Le serveur peut ainsi
+héberger d'autres projets derrière le même NPM.
 
 | Service    | Image                        | Données persistantes (volume) |
 | ---------- | ---------------------------- | ----------------------------- |
-| `caddy`    | `caddy:2-alpine`             | `caddy_data` (certificats)    |
 | `frontend` | `docker/frontend.Dockerfile` | —                             |
 | `strapi`   | `docker/backend.Dockerfile`  | `strapi_uploads` (médias)     |
 | `postgres` | `postgres:17-alpine`         | `postgres_data` (contenu)     |
@@ -93,35 +97,61 @@ Strapi pendant `next build`, et Strapi n'est joignable que sur le réseau intern
 ### Prérequis
 
 - Un VPS Linux avec Docker Engine + Compose v2, **4 Go de RAM** conseillés (build de Next.js).
+- Nginx Proxy Manager en service, branché sur le réseau Docker `proxy` (ports 80 et 443 ouverts).
+  Sans NPM : `docker network create proxy`, puis installer NPM sur ce réseau, ou un autre reverse
+  proxy qui joint les deux noms ci-dessus.
 - Enregistrements DNS `A` (et `AAAA`) de `SITE_DOMAIN`, `www.SITE_DOMAIN` et `ADMIN_DOMAIN` vers
-  le serveur ; ports **80 et 443** ouverts. Pas de `www` : supprimer le bloc correspondant de
-  `docker/Caddyfile`.
+  le serveur.
 
 ### Premier déploiement
 
 ```bash
-git clone <dépôt> && cd website
+# Clone par l'utilisateur qui déploie : voir « Déploiement automatique », étape 1
+cd ~/celtic-edge-website
 alias dcp='docker compose -f compose.prod.yaml --env-file .env.production'
 
 # 1. Variables : secrets générés automatiquement, puis renseigner domaines et Mailjet
 sh docker/init-env.sh
 nano .env.production
 
-# 2. Démarrage (Strapi, PostgreSQL, Caddy). Le site attend ses tokens : c'est normal.
+# 2. Démarrage (Strapi, PostgreSQL). Le site attend ses tokens : c'est normal.
+#    Puis, dans NPM, créer le proxy host de ADMIN_DOMAIN (section suivante).
 dcp up -d --build
 
 # 3. Créer le compte administrateur : https://<ADMIN_DOMAIN>/admin
-#    puis créer et PUBLIER au moins les mentions légales et la politique de confidentialité
-#    (obligatoires pour construire le site). Contenu de démonstration à la place : dcp run --rm strapi node scripts/seed.js
+#    Mentions légales et politique de confidentialité (obligatoires pour construire le site),
+#    importées et publiées depuis backend/data/seed/legal.json, sans le contenu de démo :
+dcp run --rm strapi node scripts/seed.js --only=legal
 
 # 4. Tokens d'API du site → à copier dans .env.production (STRAPI_API_TOKEN, STRAPI_WRITE_TOKEN)
 dcp run --rm strapi node scripts/create-api-tokens.js
 nano .env.production
 
-# 5. Le site se construit et démarre
+# 5. Le site se construit et démarre ; puis, dans NPM, créer le proxy host de SITE_DOMAIN
 dcp up -d
 dcp logs -f frontend        # « Démarrage du serveur » : en ligne sur https://<SITE_DOMAIN>
 ```
+
+### Nginx Proxy Manager
+
+Dans l'interface de NPM → **Hosts** :
+
+| Type             | Domaine           | Destination (onglet Details)             | Custom Nginx Configuration (onglet Advanced) |
+| ---------------- | ----------------- | ---------------------------------------- | -------------------------------------------- |
+| Proxy Host       | `ADMIN_DOMAIN`    | `http` · `celtic-edge-strapi` · `1337`   | `client_max_body_size 200m;` (médias)        |
+| Proxy Host       | `SITE_DOMAIN`     | `http` · `celtic-edge-frontend` · `3000` | `client_max_body_size 32m;` (pièces jointes) |
+| Redirection Host | `www.SITE_DOMAIN` | `SITE_DOMAIN`, code 301, chemin conservé | —                                            |
+
+Pour chaque entrée : cocher **Block Common Exploits**, puis dans l'onglet **SSL** demander un
+certificat Let's Encrypt et cocher **Force SSL** et **HTTP/2 Support**. Le site se construit en
+1 à 3 min au démarrage : NPM répond `502` pendant ce temps, c'est normal.
+
+Avant l'ouverture au public, une **Access List** (identifiant et mot de passe) sur le proxy host
+de `SITE_DOMAIN` évite que le site soit indexé trop tôt.
+
+**Ancien domaine** : les anciennes URL du site OMGG sont redirigées dans `frontend/next.config.ts`
+(`redirects`). Il suffit d'ajouter dans NPM un Redirection Host de l'ancien domaine vers
+`SITE_DOMAIN` (code 301, chemin conservé).
 
 ### Webhooks Strapi
 
@@ -133,12 +163,83 @@ les secrets de `.env.production` :
 | Revalidation | `http://frontend:3000/api/revalidate`                   | `x-revalidate-secret` = `REVALIDATE_SECRET`      | voir [strapi.md](./strapi.md#webhook-de-revalidation-optionnel) |
 | Annonce      | `http://frontend:3000/api/newsletter/article-published` | `x-webhook-secret` = `NEWSLETTER_WEBHOOK_SECRET` | Entry → Publish                                                 |
 
+### Déploiement automatique
+
+Deux workflows GitHub Actions :
+
+| Workflow                       | Déclencheur                            | Rôle                                                    |
+| ------------------------------ | -------------------------------------- | ------------------------------------------------------- |
+| `.github/workflows/ci.yml`     | chaque pull request, push sur dev/main | formatage, lint, types, build de Strapi                 |
+| `.github/workflows/deploy.yml` | push sur `main` (ou bouton **Run**)    | se connecte au VPS en SSH, qui lance `docker/deploy.sh` |
+
+`docker/deploy.sh` aligne le dépôt sur `origin/main` (`git reset --hard`), relance
+`dcp up -d --build` et attend que les services soient en bonne santé : le workflow échoue si le
+site ne démarre pas. Pendant son build (1 à 3 min), le site affiche une page de maintenance
+(`docker/maintenance.mjs`). Le contenu saisi dans
+Strapi ne passe pas par là (webhooks).
+
+Le **premier déploiement se fait à la main** (section ci-dessus) : `.env.production`, le compte
+admin, les tokens et les proxy hosts ne s'automatisent pas. Le dépôt doit être cloné par
+l'utilisateur qui déploie (ici `deploy`, membre du groupe `docker`), dans
+`/home/deploy/celtic-edge-website`.
+
+**1. Le VPS lit le dépôt** (dépôt privé : clé de déploiement en lecture seule), en tant que `deploy` :
+
+```bash
+ssh-keygen -t ed25519 -N "" -C "vps-read-celtic-edge-website" -f ~/.ssh/github_celtic_edge
+cat >> ~/.ssh/config <<'EOF'
+Host github-celtic-edge
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/github_celtic_edge
+  IdentitiesOnly yes
+EOF
+cat ~/.ssh/github_celtic_edge.pub   # GitHub → dépôt → Settings → Deploy keys → Add (sans « write access »)
+git clone git@github-celtic-edge:celtic-edge-production/website.git ~/celtic-edge-website
+```
+
+**2. GitHub se connecte au VPS** avec une clé qui ne peut **que** lancer le script de déploiement :
+
+```bash
+# Sur le PC : nouvelle paire de clés, sans phrase de passe (GitHub l'utilise seul)
+ssh-keygen -t ed25519 -N "" -C "github-actions-celtic-edge-website" -f deploy_celtic_edge
+```
+
+Sur le VPS, ajouter une ligne à `/home/deploy/.ssh/authorized_keys` (contenu de
+`deploy_celtic_edge.pub` après les options) :
+
+```text
+command="sh /home/deploy/celtic-edge-website/docker/deploy.sh",restrict ssh-ed25519 AAAA… github-actions-celtic-edge-website
+```
+
+`command=` impose la commande, quoi que demande le client ; `restrict` coupe redirections de
+ports, agent et terminal. Une clé volée ne peut donc que redéployer `main`.
+
+**3. Empreinte du VPS**, lue directement sur le serveur (ligne `known_hosts`) :
+
+```bash
+printf '%s %s\n' "<IP_DU_VPS>" "$(cut -d' ' -f1,2 /etc/ssh/ssh_host_ed25519_key.pub)"
+```
+
+**4. Secrets GitHub** : dépôt → Settings → Environments → **production** → Deployment branches :
+`main` uniquement, puis ces secrets d'environnement :
+
+| Secret               | Valeur                                              |
+| -------------------- | --------------------------------------------------- |
+| `DEPLOY_SSH_KEY`     | contenu de `deploy_celtic_edge` (la clé **privée**) |
+| `DEPLOY_KNOWN_HOSTS` | la ligne de l'étape 3                               |
+| `DEPLOY_HOST`        | IP du VPS                                           |
+| `DEPLOY_USER`        | `deploy`                                            |
+
+Supprimer ensuite `deploy_celtic_edge` du PC (GitHub en a la seule copie utile ; en cas de
+perte, en générer une autre). Tester avec Actions → **Deploy** → **Run workflow**.
+
 ### Exploitation
 
 | Besoin                    | Commande                                                                                                          |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | État / logs               | `dcp ps` · `dcp logs -f strapi`                                                                                   |
-| Mettre à jour le code     | `git pull && dcp up -d --build` (site indisponible 1 à 3 min pendant son build)                                   |
+| Mettre à jour le code     | automatique au push sur `main` ; à la main : `sh docker/deploy.sh` (maintenance affichée 1 à 3 min)               |
 | Reconstruire le site seul | `dcp restart frontend`                                                                                            |
 | Régénérer les tokens      | `dcp run --rm strapi node scripts/create-api-tokens.js --regenerate` puis `dcp up -d`                             |
 | Sauvegarder la base       | `dcp exec -T postgres pg_dump -U strapi strapi \| gzip > strapi-$(date +%F).sql.gz`                               |
@@ -156,13 +257,13 @@ dcp up -d
 
 ### Sécurité
 
-- Seuls les ports 80/443 (Caddy) sont exposés ; PostgreSQL, Strapi et Next.js restent sur le
-  réseau interne.
+- Le projet ne publie aucun port : seul NPM (80/443) est exposé. PostgreSQL reste sur le réseau
+  interne du projet ; le site et Strapi ne sont joignables que par NPM, via le réseau `proxy`.
 - Chaque service ne reçoit que ses variables : le site ne connaît ni les secrets de Strapi ni le
   mot de passe PostgreSQL.
 - `.env.production` est créé en droits `600` et ignoré par Git. Les images ne contiennent aucun
   secret (`.dockerignore`).
-- Strapi fait confiance aux en-têtes `X-Forwarded-*` de Caddy (`IS_PROXIED=true`) : nécessaire
+- Strapi fait confiance aux en-têtes `X-Forwarded-*` de NPM (`IS_PROXIED=true`) : nécessaire
   aux cookies sécurisés de l'admin en HTTPS.
 - Les conteneurs du site et de Strapi tournent sous l'utilisateur `node`, pas `root`.
 

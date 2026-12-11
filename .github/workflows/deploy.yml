@@ -1,0 +1,48 @@
+# Déploiement en production à chaque push sur main (ou à la main : onglet Actions → Deploy → Run).
+# Se connecte au VPS en SSH avec une clé à commande forcée : elle ne peut lancer que
+# docker/deploy.sh (voir documentation/docker.md, « Déploiement automatique »).
+name: Deploy
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+# Un seul déploiement à la fois ; un push pendant un déploiement attend son tour
+concurrency:
+  group: production
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    # Les secrets sont rangés dans l'environnement « production », réservé à la branche main
+    environment:
+      name: production
+      url: https://celtic-edge.fr
+    timeout-minutes: 20
+    steps:
+      - name: Configurer SSH
+        env:
+          DEPLOY_SSH_KEY: ${{ secrets.DEPLOY_SSH_KEY }}
+          DEPLOY_KNOWN_HOSTS: ${{ secrets.DEPLOY_KNOWN_HOSTS }}
+        run: |
+          install -m 700 -d ~/.ssh
+          printf '%s\n' "$DEPLOY_SSH_KEY" > ~/.ssh/deploy_key
+          chmod 600 ~/.ssh/deploy_key
+          # Empreinte du serveur fixée : refuse un serveur qui se ferait passer pour le VPS
+          printf '%s\n' "$DEPLOY_KNOWN_HOSTS" > ~/.ssh/known_hosts
+
+      - name: Déployer
+        env:
+          DEPLOY_HOST: ${{ secrets.DEPLOY_HOST }}
+          DEPLOY_USER: ${{ secrets.DEPLOY_USER }}
+        # La commande est imposée côté serveur (authorized_keys) : rien à envoyer
+        run: ssh -i ~/.ssh/deploy_key -o BatchMode=yes -o StrictHostKeyChecking=yes "$DEPLOY_USER@$DEPLOY_HOST"
+
+      - name: Nettoyer la clé
+        if: always()
+        run: rm -f ~/.ssh/deploy_key

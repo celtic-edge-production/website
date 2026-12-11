@@ -24,10 +24,12 @@ export function MobileNav({
   const pathname = usePathname();
   const menuRef = useRef<HTMLDetailsElement>(null);
 
-  useEffect(() => {
+  const close = () => {
     menuRef.current?.removeAttribute("open");
     menuRef.current?.querySelectorAll("details[open]").forEach((d) => d.removeAttribute("open"));
-  }, [pathname]);
+  };
+
+  useEffect(close, [pathname]);
 
   const itemClass =
     "block py-2.5 font-display text-xs tracking-widest text-mist/65 uppercase transition-colors hover:text-teal";
@@ -51,6 +53,8 @@ export function MobileNav({
 
       <nav
         aria-label={labels.nav}
+        // Referme aussi quand le lien mène à la page déjà affichée (le chemin ne change pas)
+        onClick={(event) => (event.target as HTMLElement).closest("a") && close()}
         className="absolute inset-x-0 top-16 max-h-[calc(100svh-4rem)] overflow-y-auto border-t border-copper/10 bg-ink/97 backdrop-blur-[20px]"
       >
         <div className="space-y-0.5 px-5 py-4">

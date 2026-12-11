@@ -92,8 +92,12 @@ services:
       MAILJET_SECRET_KEY: ${MAILJET_SECRET_KEY:-}
       MAIL_FROM_EMAIL: ${MAIL_FROM_EMAIL:-}
       MAIL_STUDIO_TO: ${MAIL_STUDIO_TO:-}
-      MAILJET_LIST_OFFERS_ID: ${MAILJET_LIST_OFFERS_ID:-}
+      MAIL_FROM_NAME: ${MAIL_FROM_NAME:-}
       MAILJET_LIST_NEWS_ID: ${MAILJET_LIST_NEWS_ID:-}
+      NEWSLETTER_TOKEN_SECRET: ${NEWSLETTER_TOKEN_SECRET:-}
+      NEWSLETTER_WEBHOOK_SECRET: ${NEWSLETTER_WEBHOOK_SECRET:-}
+      # true : Mailjet valide les envois sans les distribuer (défaut en local, par prudence)
+      MAILJET_SANDBOX: ${MAILJET_SANDBOX:-true}
       # Rechargement à chaud malgré Docker Desktop (0 : surveillance native, Linux)
       NEXT_WATCH_POLL_MS: ${NEXT_WATCH_POLL_MS:-1000}
       NEXT_TELEMETRY_DISABLED: "1"

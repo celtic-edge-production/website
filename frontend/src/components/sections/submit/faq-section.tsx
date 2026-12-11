@@ -14,11 +14,10 @@ export async function FaqSection({ items }: { items: FaqItem[] }) {
   const t = await getTranslations("Faq");
 
   return (
-    <section id="faq" aria-labelledby="faq-title" className="bg-surface py-24 md:py-32">
-      <div aria-hidden="true" className="h-px rule-copper" />
-      <Container className="pt-16">
+    <section id="faq" aria-labelledby="faq-title" className="bg-surface py-20 md:py-24">
+      <Container>
         <Reveal className="mb-12 max-w-2xl">
-          <SectionHeading eyebrow={t("eyebrow")} title={<span id="faq-title">{t("title")}</span>} />
+          <SectionHeading title={<span id="faq-title">{t("title")}</span>} />
           <p className="mt-4 text-base leading-relaxed text-mist">
             {t.rich("description", {
               link: (chunks) => (

@@ -1,14 +1,24 @@
 import Image from "next/image";
+import * as rootParams from "next/root-params";
 import { getTranslations } from "next-intl/server";
 import { Container } from "@/components/shared/container";
 import { Button } from "@/components/ui/button";
+import { getGames, getHeroVideo } from "@/content";
 import { unsplash } from "@/content/images";
 import { Link } from "@/i18n/navigation";
+import type { AppLocale } from "@/i18n/routing";
 import { ParallaxLayer } from "./parallax-layer";
 
 /** Hero plein écran de l'accueil. Animations d'entrée en CSS pur (visibles sans JS). */
 export async function HomeHero() {
-  const t = await getTranslations("HomePage.hero");
+  const locale = (await rootParams.locale()) as AppLocale;
+  const [t, games, video] = await Promise.all([
+    getTranslations("HomePage.hero"),
+    getGames(locale),
+    getHeroVideo(locale),
+  ]);
+  // Jeu mis en avant : le premier du catalogue
+  const game = games[0];
 
   return (
     <section className="relative flex min-h-svh items-center overflow-hidden">
@@ -22,6 +32,18 @@ export async function HomeHero() {
           className="object-cover brightness-18 hue-rotate-155 saturate-65"
         />
       </ParallaxLayer>
+      {/* Vidéo choisie dans Strapi, par-dessus le puits de lumière (qui reste si animations réduites) */}
+      {video && (
+        <video
+          src={video}
+          autoPlay
+          muted
+          loop
+          playsInline
+          aria-hidden="true"
+          className="absolute inset-0 size-full object-cover brightness-40 saturate-75 motion-reduce:hidden"
+        />
+      )}
       <div className="absolute inset-0 bg-linear-to-b from-ink/85 via-ink/25 to-ink" />
       <div
         aria-hidden="true"
@@ -41,10 +63,14 @@ export async function HomeHero() {
           </p>
           <div className="flex animate-fade-up flex-wrap gap-4 [animation-delay:0.72s]">
             <Button asChild>
-              <Link href="/jeux">{t("primaryCta")}</Link>
+              <Link href="/soumettre">{t("primaryCta")}</Link>
             </Button>
             <Button asChild variant="outline">
-              <Link href="/soumettre">{t("secondaryCta")}</Link>
+              <Link
+                href={game ? { pathname: "/jeux/[slug]", params: { slug: game.slug } } : "/jeux"}
+              >
+                {game ? t("secondaryCta", { title: game.title }) : t("allCreations")}
+              </Link>
             </Button>
           </div>
         </div>
@@ -55,7 +81,11 @@ export async function HomeHero() {
           <span className="font-display text-xs tracking-[0.35em] text-copper/78 uppercase">
             Scroll
           </span>
-          <div className="h-7 w-px bg-linear-to-b from-copper/72 to-transparent" />
+          {/* Une lueur descend le long du filet, fondue à ses deux bouts */}
+          <div className="relative h-10 w-px overflow-hidden [mask-image:linear-gradient(transparent,black_30%,black_70%,transparent)]">
+            <div className="absolute inset-0 bg-copper/20" />
+            <div className="absolute inset-0 animate-scroll-cue bg-linear-to-b from-transparent via-copper to-transparent motion-reduce:animate-none" />
+          </div>
         </div>
       </Container>
     </section>

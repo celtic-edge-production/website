@@ -6,7 +6,7 @@ import { env } from "@/lib/env";
 
 /**
  * Jeton du lien de confirmation d'inscription (double opt-in), signé HMAC-SHA256.
- * Il porte toute la demande (e-mail, contenus, langue, expiration) : rien n'est stocké
+ * Il porte toute la demande (e-mail, langue, expiration) : rien n'est stocké
  * côté serveur avant la confirmation.
  */
 
@@ -14,15 +14,11 @@ export const TOKEN_VALIDITY_HOURS = 48;
 
 export interface NewsletterRequest {
   email: string;
-  offers: boolean;
-  news: boolean;
   locale: AppLocale;
 }
 
 interface Payload {
   e: string;
-  o: 0 | 1;
-  n: 0 | 1;
   l: string;
   /** Expiration (secondes Unix) */
   x: number;
@@ -44,8 +40,6 @@ const sign = (data: string) => createHmac("sha256", secret()).update(data).diges
 export function createConfirmationToken(request: NewsletterRequest, now = Date.now()): string {
   const payload: Payload = {
     e: request.email,
-    o: request.offers ? 1 : 0,
-    n: request.news ? 1 : 0,
     l: request.locale,
     x: Math.floor(now / 1000) + TOKEN_VALIDITY_HOURS * 3600,
   };
@@ -84,6 +78,6 @@ export function verifyConfirmationToken(token: string, now = Date.now()): TokenR
 
   return {
     ok: true,
-    request: { email: payload.e, offers: payload.o === 1, news: payload.n === 1, locale },
+    request: { email: payload.e, locale },
   };
 }

@@ -1,12 +1,11 @@
 import { getTranslations } from "next-intl/server";
-import { ArrowRightIcon } from "@/components/brand/icons";
+import { KnotBullet } from "@/components/brand/ornaments";
 import { Panel, PanelTitle } from "@/components/shared/panel";
-import { Link, withHash } from "@/i18n/navigation";
 
-/** Colonne latérale de la page de soumission : critères, processus, accès FAQ. */
+/** Colonne latérale de la page de soumission : critères et processus. */
 export async function SubmitAside() {
   const t = await getTranslations("SubmitPage.aside");
-  const criteria = ["identity", "universe", "commitment", "intent"] as const;
+  const criteria = ["identity", "intent", "commitment"] as const;
   const steps = ["submit", "review", "contact", "decide"] as const;
 
   return (
@@ -16,9 +15,7 @@ export async function SubmitAside() {
         <ul className="space-y-3">
           {criteria.map((key) => (
             <li key={key} className="flex items-start gap-2.5">
-              <span aria-hidden="true" className="mt-0.5 shrink-0 text-xs text-teal">
-                ◈
-              </span>
+              <KnotBullet className="mt-0.5 size-4" />
               <span className="text-xs leading-relaxed text-mist">{t(`criteria.${key}`)}</span>
             </li>
           ))}
@@ -30,7 +27,7 @@ export async function SubmitAside() {
         <ol className="space-y-4">
           {steps.map((key, i) => (
             <li key={key} className="flex items-start gap-3">
-              <span className="flex size-5 shrink-0 items-center justify-center border-2 border-teal/28 font-display text-xs text-teal chamfer-3">
+              <span className="w-3 shrink-0 text-xs leading-relaxed font-bold text-copper tabular-nums">
                 {i + 1}
               </span>
               <span className="text-xs leading-relaxed text-mist">{t(`steps.${key}`)}</span>
@@ -38,19 +35,6 @@ export async function SubmitAside() {
           ))}
         </ol>
       </Panel>
-
-      <Link
-        href={withHash("/soumettre", "faq")}
-        className="group flex w-full items-center justify-between gap-3 border-2 border-teal/14 bg-teal/[0.025] p-4 text-left text-teal transition-colors chamfer-8"
-      >
-        <span>
-          <span className="mb-0.5 block font-display text-xs tracking-[0.18em] text-teal/70 uppercase transition-colors group-hover:text-teal">
-            {t("faqTitle")}
-          </span>
-          <span className="block text-xs text-mist/50">{t("faqDescription")}</span>
-        </span>
-        <ArrowRightIcon />
-      </Link>
     </div>
   );
 }

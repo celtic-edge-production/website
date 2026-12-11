@@ -25,6 +25,7 @@ ENV NODE_ENV=production \
 COPY --from=deps --chown=node:node /app /app
 COPY --chown=node:node frontend/ frontend/
 COPY --chown=node:node docker/frontend-start.sh /usr/local/bin/frontend-start
+COPY --chown=node:node docker/maintenance.mjs /usr/local/bin/maintenance.mjs
 RUN chmod +x /usr/local/bin/frontend-start
 USER node
 WORKDIR /app/frontend

@@ -19,6 +19,7 @@ export const routing = defineRouting({
     "/jeux": { fr: "/jeux", en: "/games" },
     "/jeux/[slug]": { fr: "/jeux/[slug]", en: "/games/[slug]" },
     "/studio": "/studio",
+    "/editeurs": { fr: "/editeurs", en: "/publishers" },
     "/blog": "/blog",
     "/blog/[slug]": "/blog/[slug]",
     "/soumettre": { fr: "/soumettre", en: "/submit" },

@@ -7,56 +7,46 @@ import { SectionHeading } from "@/components/shared/section-heading";
 import { socialLabels } from "@/config/site";
 import type { TeamMember } from "@/content";
 
-function TeamMemberCard({ member, linksLabel }: { member: TeamMember; linksLabel: string }) {
+/** Membre de l'équipe : même langage que les valeurs (filet cuivre, sans cadre). */
+function TeamMemberCard({ member }: { member: TeamMember }) {
   return (
-    <article className="group flex h-full min-h-64 flex-col border-2 border-teal/14 bg-[linear-gradient(145deg,var(--color-surface),rgb(13_19_20/0.96))] p-6 chamfer-8">
-      <div className="flex items-start gap-4">
-        <div
-          aria-hidden={member.photo ? undefined : "true"}
-          className="relative flex size-14 shrink-0 items-center justify-center overflow-hidden border-2 border-teal/24 bg-teal/10 transition-colors chamfer-6 group-hover:bg-teal/15"
-        >
-          {member.photo ? (
-            <Image
-              src={member.photo.src}
-              alt={member.photo.alt}
-              fill
-              sizes="56px"
-              className="object-cover"
-            />
-          ) : (
-            <span className="font-display text-[13px] tracking-widest text-teal">
-              {member.initials}
-            </span>
-          )}
-        </div>
-        <div className="min-w-0 pt-1">
-          <h3 className="font-display text-base text-parchment">{member.name}</h3>
-          <p className="mt-1 text-xs tracking-wide text-copper">{member.role}</p>
-        </div>
+    <article className="flex h-full flex-col border-t-2 border-copper/55 pt-6">
+      <div
+        aria-hidden={member.photo ? undefined : "true"}
+        className="relative flex size-24 shrink-0 items-center justify-center overflow-hidden bg-surface chamfer-10"
+      >
+        {member.photo ? (
+          <Image
+            src={member.photo.src}
+            alt={member.photo.alt}
+            fill
+            sizes="96px"
+            className="object-cover"
+          />
+        ) : (
+          <span className="font-display text-2xl tracking-widest text-teal">{member.initials}</span>
+        )}
       </div>
-      <p className="mt-6 flex-1 text-xs leading-relaxed text-mist">{member.quote}</p>
+      <h3 className="mt-5 font-display text-2xl leading-tight text-parchment">{member.name}</h3>
+      <p className="mt-1 text-sm text-copper">{member.role}</p>
+      <p className="mt-4 flex-1 text-base leading-relaxed text-mist">{member.quote}</p>
 
       {member.links.length > 0 && (
-        <div className="mt-6 flex items-center gap-3 border-t border-copper/15 pt-4">
-          <span className="font-display text-xs tracking-[0.2em] text-mist/50 uppercase">
-            {linksLabel}
-          </span>
-          <ul className="flex flex-wrap items-center gap-1.5">
-            {member.links.map((link) => (
-              <li key={`${link.platform}-${link.url}`}>
-                <a
-                  href={link.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`${socialLabels[link.platform]} — ${member.name}`}
-                  className="flex size-7 items-center justify-center border-2 border-mist/15 bg-parchment/4 text-parchment/65 transition-colors chamfer-8 hover:border-teal/40 hover:bg-teal/8 hover:text-teal"
-                >
-                  <SocialIcon platform={link.platform} size={14} />
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
+        <ul className="mt-5 -ml-2 flex flex-wrap items-center gap-1">
+          {member.links.map((link) => (
+            <li key={`${link.platform}-${link.url}`}>
+              <a
+                href={link.url}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`${socialLabels[link.platform]} — ${member.name}`}
+                className="flex size-9 items-center justify-center text-mist transition-colors hover:text-teal"
+              >
+                <SocialIcon platform={link.platform} size={18} />
+              </a>
+            </li>
+          ))}
+        </ul>
       )}
     </article>
   );
@@ -66,14 +56,14 @@ export async function TeamSection({ members }: { members: TeamMember[] }) {
   const t = await getTranslations("StudioPage.team");
 
   return (
-    <Container as="section" className="py-20 md:py-28">
-      <Reveal className="mb-14">
-        <SectionHeading eyebrow={t("eyebrow")} title={t("title")} description={t("description")} />
+    <Container as="section" className="py-16 md:py-20">
+      <Reveal className="mb-10">
+        <SectionHeading title={t("title")} />
       </Reveal>
-      <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {members.map((member, i) => (
           <Reveal as="li" key={member.name} delay={i * 0.08} className="h-full">
-            <TeamMemberCard member={member} linksLabel={t("links")} />
+            <TeamMemberCard member={member} />
           </Reveal>
         ))}
       </ul>
