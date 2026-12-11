@@ -17,6 +17,8 @@ Copier les lignes affichées (`STRAPI_API_TOKEN=…`, `STRAPI_WRITE_TOKEN=…`) 
   mentions légales et politique de confidentialité.
   Chaque type n'est importé **que s'il est vide** : on peut le relancer sans doublon après l'ajout
   d'un content-type. `-- --force` **supprime** puis réimporte tout ce contenu (démo uniquement).
+  `-- --only=legal,faq` n'importe que ces parties (`team`, `games`, `articles`, `faq`, `partners`,
+  `legal`) : en production, `--only=legal` pose les pages légales sans contenu de démo.
   Textes de la FAQ et des pages légales : `backend/data/seed/faq.json` et `legal.json`.
 - `tokens` garde la valeur des tokens existants et met seulement à jour leurs permissions (à
   relancer après l'ajout d'un content-type lu par le site). `-- --regenerate` en crée de

@@ -6,6 +6,9 @@
  *
  * Usage : pnpm --filter backend seed            (Strapi arrêté)
  *         pnpm --filter backend seed -- --force  ⚠️ SUPPRIME puis réimporte tout ce contenu
+ *         pnpm --filter backend seed -- --only=legal,faq   seulement ces parties (production)
+ *
+ * Parties : team, games, articles, faq, partners, legal. `--force` ne touche qu'aux parties choisies.
  *
  * Idempotent : chaque type de contenu n'est importé que s'il est encore vide. On peut donc
  * relancer le script après l'ajout d'un content-type sans dupliquer le reste.
@@ -17,6 +20,22 @@ const { withStrapi } = require('./lib/strapi-app');
 
 const SEED_DIR = path.join(__dirname, '..', 'data', 'seed');
 const FORCE = process.argv.includes('--force');
+const PARTS = ['team', 'games', 'articles', 'faq', 'partners', 'legal'];
+const ONLY = process.argv
+  .find((arg) => arg.startsWith('--only='))
+  ?.slice('--only='.length)
+  .split(',')
+  .map((part) => part.trim())
+  .filter(Boolean);
+const unknownParts = ONLY?.filter((part) => !PARTS.includes(part)) ?? [];
+if (ONLY?.length === 0 || unknownParts.length > 0) {
+  console.error(
+    `--only : parties possibles ${PARTS.join(', ')} (reçu : ${unknownParts.join(', ') || 'rien'})`
+  );
+  process.exit(1);
+}
+/** Vrai si la partie est demandée (toutes sans `--only`). */
+const wanted = (part) => !ONLY || ONLY.includes(part);
 
 // ─── Données ───────────────────────────────────────────────────────────────
 
@@ -332,7 +351,7 @@ withStrapi(async (strapi) => {
     (cover ??= await uploadImage(strapi, 'projet-01-cover.png', 'Visuel de Projet 01'));
 
   // Équipe
-  if (await shouldSeed(strapi, 'api::team-member.team-member', 'Équipe')) {
+  if (wanted('team') && (await shouldSeed(strapi, 'api::team-member.team-member', 'Équipe'))) {
     for (const member of team) {
       const { fr, en, ...shared } = member;
       await createLocalized(strapi, 'api::team-member.team-member', shared, fr, en);
@@ -341,7 +360,7 @@ withStrapi(async (strapi) => {
   }
 
   // Jeux
-  if (await shouldSeed(strapi, 'api::game.game', 'Jeux')) {
+  if (wanted('games') && (await shouldSeed(strapi, 'api::game.game', 'Jeux'))) {
     await createLocalized(
       strapi,
       'api::game.game',
@@ -357,7 +376,7 @@ withStrapi(async (strapi) => {
   }
 
   // Articles (liés aux jeux par leur slug)
-  if (await shouldSeed(strapi, 'api::article.article', 'Articles')) {
+  if (wanted('articles') && (await shouldSeed(strapi, 'api::article.article', 'Articles'))) {
     for (const article of articles) {
       const game = article.game
         ? await strapi.documents('api::game.game').findFirst({ filters: { slug: article.game } })
@@ -381,7 +400,7 @@ withStrapi(async (strapi) => {
   }
 
   // FAQ
-  if (await shouldSeed(strapi, 'api::faq-item.faq-item', 'FAQ')) {
+  if (wanted('faq') && (await shouldSeed(strapi, 'api::faq-item.faq-item', 'FAQ'))) {
     const faq = readSeed('faq.json');
     for (const { fr, en, ...shared } of faq) {
       await createLocalized(strapi, 'api::faq-item.faq-item', shared, fr, en);
@@ -390,7 +409,7 @@ withStrapi(async (strapi) => {
   }
 
   // Partenaires (non traduits : un seul document par partenaire)
-  if (await shouldSeed(strapi, 'api::partner.partner', 'Partenaires')) {
+  if (wanted('partners') && (await shouldSeed(strapi, 'api::partner.partner', 'Partenaires'))) {
     const partners = readSeed('partners.json');
     for (const partner of partners) {
       await strapi.documents('api::partner.partner').create({ status: 'published', data: partner });
@@ -400,10 +419,12 @@ withStrapi(async (strapi) => {
 
   // Pages légales (single types)
   const legal = readSeed('legal.json');
-  for (const [uid, label] of [
-    ['api::legal-notice.legal-notice', 'Mentions légales'],
-    ['api::privacy-policy.privacy-policy', 'Politique de confidentialité'],
-  ]) {
+  for (const [uid, label] of wanted('legal')
+    ? [
+        ['api::legal-notice.legal-notice', 'Mentions légales'],
+        ['api::privacy-policy.privacy-policy', 'Politique de confidentialité'],
+      ]
+    : []) {
     if (!(await shouldSeed(strapi, uid, label))) continue;
     const { fr, en, ...shared } = legal[uid.split('.')[1]];
     await createLocalized(strapi, uid, shared, fr, en);

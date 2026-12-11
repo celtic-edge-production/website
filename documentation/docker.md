@@ -119,8 +119,9 @@ nano .env.production
 dcp up -d --build
 
 # 3. Créer le compte administrateur : https://<ADMIN_DOMAIN>/admin
-#    puis créer et PUBLIER au moins les mentions légales et la politique de confidentialité
-#    (obligatoires pour construire le site). Contenu de démonstration à la place : dcp run --rm strapi node scripts/seed.js
+#    Mentions légales et politique de confidentialité (obligatoires pour construire le site),
+#    importées et publiées depuis backend/data/seed/legal.json, sans le contenu de démo :
+dcp run --rm strapi node scripts/seed.js --only=legal
 
 # 4. Tokens d'API du site → à copier dans .env.production (STRAPI_API_TOKEN, STRAPI_WRITE_TOKEN)
 dcp run --rm strapi node scripts/create-api-tokens.js
