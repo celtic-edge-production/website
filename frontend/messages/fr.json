@@ -50,17 +50,10 @@
     "emailLabel": "Adresse e-mail",
     "emailPlaceholder": "votre@email.com",
     "subscribe": "S'abonner",
-    "subscribeFull": "M'abonner",
-    "topicsLegend": "Contenus souhaités",
-    "topics": {
-      "offers": "Offres exclusives, ventes et promotions",
-      "news": "Actualités de Celtic Edge et de nos jeux"
-    },
     "success": "Presque fini : confirmez votre inscription grâce à l'e-mail que nous venons de vous envoyer.",
-    "legal": "Vous pouvez vous désabonner à tout moment via le lien présent dans chaque e-mail. Consultez notre <link>politique de confidentialité</link> pour en savoir plus. En vous inscrivant, vous acceptez de recevoir des communications commerciales de Celtic Edge.",
+    "legal": "En vous abonnant, vous acceptez de recevoir les actualités de Celtic Edge par e-mail. Désinscription possible à tout moment. <link>Politique de confidentialité</link>.",
     "errors": {
       "email": "Adresse e-mail invalide.",
-      "topics": "Veuillez sélectionner au moins un type de contenu.",
       "rateLimit": "Trop de tentatives. Réessayez dans quelques minutes.",
       "server": "L'inscription n'a pas pu être enregistrée. Réessayez dans un instant."
     }
@@ -489,7 +482,6 @@
       "subject": "Confirmez votre inscription à la newsletter",
       "title": "Encore une étape",
       "body": "Pour recevoir la newsletter de Celtic Edge, confirmez votre adresse avec le bouton ci-dessous. Le lien est valable {hours} heures.",
-      "topics": "Contenus choisis :",
       "cta": "Confirmer mon inscription",
       "fallback": "Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :",
       "notice": "Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail : vous ne serez pas inscrit.",

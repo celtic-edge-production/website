@@ -97,7 +97,7 @@ n'est pas publiée, le build du site échoue (on ne publie pas un site sans ment
 
 Chaque projet soumis déclenche aussi un e-mail au studio (avec un lien vers sa fiche dans l'admin) et
 une confirmation au porteur du projet. Les abonnés à la newsletter ne sont pas dans Strapi : ils sont
-gérés dans Mailjet (listes « Offres » et « Actualités », double opt-in) — voir [emails.md](./emails.md).
+gérés dans Mailjet (liste « Actualités », double opt-in) — voir [emails.md](./emails.md).
 
 ## Exposition de l'API
 

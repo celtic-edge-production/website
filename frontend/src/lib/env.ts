@@ -46,8 +46,7 @@ export const env = {
     fromName: process.env.MAIL_FROM_NAME || siteConfig.name,
     /** Boîte du studio qui reçoit les messages de contact et les projets soumis */
     studioTo: process.env.MAIL_STUDIO_TO || siteConfig.emails.general,
-    /** Listes Mailjet de la newsletter (créées par `pnpm --filter frontend mailjet:setup`) */
-    listOffersId: Number(process.env.MAILJET_LIST_OFFERS_ID) || undefined,
+    /** Liste Mailjet de la newsletter (créée par `pnpm --filter frontend mailjet:setup`) */
     listNewsId: Number(process.env.MAILJET_LIST_NEWS_ID) || undefined,
     /** Clé de signature des liens de confirmation d'inscription (32 caractères minimum) */
     newsletterSecret: process.env.NEWSLETTER_TOKEN_SECRET || undefined,

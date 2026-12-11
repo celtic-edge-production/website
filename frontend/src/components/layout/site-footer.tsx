@@ -113,7 +113,7 @@ export async function SiteFooter() {
           {/* Newsletter (cible des liens « /#newsletter ») */}
           <div id="newsletter" className="scroll-mt-24">
             <FooterHeading>{t("newsletterTitle")}</FooterHeading>
-            <NewsletterForm variant="compact" />
+            <NewsletterForm />
           </div>
         </div>
 

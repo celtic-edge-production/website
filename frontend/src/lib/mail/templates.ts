@@ -220,15 +220,6 @@ const signature = (text: string) =>
 const notice = (text: string) =>
   `<p ${ink("faint")} style="margin:0;font-size:12px;line-height:1.6">${escapeHtml(text)}</p>`;
 
-/** Liste à puces en losanges sarcelle (comme les listes « ◈ » du site). */
-const topicList = (items: string[]) =>
-  `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 6px">${items
-    .map(
-      (item) =>
-        `<tr><td style="padding:3px 10px 3px 0;vertical-align:top;color:${colors.teal};font-size:12px">&#9672;</td><td style="padding:3px 0;color:${colors.parchment}">${escapeHtml(item)}</td></tr>`,
-    )
-    .join("")}</table>`;
-
 /** Libellé de section dans le corps (« Message », « Description »). */
 const label = (text: string) =>
   `<p style="margin:0 0 10px;font-family:${fonts.display};font-size:10px;letter-spacing:2px;text-transform:uppercase;color:${colors.muted}">${escapeHtml(text)}</p>`;
@@ -404,14 +395,9 @@ export async function submissionAckMail(input: Pick<ProjectSubmissionMail, "type
 export async function newsletterConfirmMail(input: {
   locale: AppLocale;
   confirmUrl: string;
-  topics: ("offers" | "news")[];
   validityHours: number;
 }): Promise<RenderedMail> {
-  const [t, tTopics] = await Promise.all([
-    getTranslations({ locale: input.locale, namespace: "Emails.newsletterConfirm" }),
-    getTranslations({ locale: input.locale, namespace: "Newsletter.topics" }),
-  ]);
-  const topics = input.topics.map((topic) => tTopics(topic));
+  const t = await getTranslations({ locale: input.locale, namespace: "Emails.newsletterConfirm" });
   const body = t("body", { hours: input.validityHours });
   const title = t("title");
   return {
@@ -421,9 +407,9 @@ export async function newsletterConfirmMail(input: {
       preheader: body,
       eyebrow: t("eyebrow"),
       title,
-      body: `${paragraphs(body)}${label(t("topics"))}${topicList(topics)}${button(input.confirmUrl, t("cta"))}<p style="margin:0 0 6px;font-size:12px;color:${colors.muted}">${escapeHtml(t("fallback"))}</p><p style="margin:0;font-size:12px;line-height:1.5;word-break:break-all"><a href="${escapeHtml(input.confirmUrl)}" style="color:${colors.teal}">${escapeHtml(input.confirmUrl)}</a></p>${divider()}${notice(t("notice"))}`,
+      body: `${paragraphs(body)}${button(input.confirmUrl, t("cta"))}<p style="margin:0 0 6px;font-size:12px;color:${colors.muted}">${escapeHtml(t("fallback"))}</p><p style="margin:0;font-size:12px;line-height:1.5;word-break:break-all"><a href="${escapeHtml(input.confirmUrl)}" style="color:${colors.teal}">${escapeHtml(input.confirmUrl)}</a></p>${divider()}${notice(t("notice"))}`,
     }),
-    text: `${title}\n\n${body}\n\n${t("topics")}\n${topics.map((topic) => `- ${topic}`).join("\n")}\n\n${t("cta")} : ${input.confirmUrl}\n\n${t("notice")}\n`,
+    text: `${title}\n\n${body}\n\n${t("cta")} : ${input.confirmUrl}\n\n${t("notice")}\n`,
   };
 }
 

@@ -6,22 +6,19 @@ import type { NewsletterRequest } from "./token";
 /** Propriété de contact Mailjet portant la langue (créée par le script de configuration). */
 export const LANGUAGE_PROPERTY = "langue";
 
-/** Inscrit l'adresse confirmée aux listes Mailjet choisies (« Offres » et/ou « Actualités »). */
+/** Inscrit l'adresse confirmée à la liste Mailjet « Actualités ». */
 export async function subscribeConfirmed(request: NewsletterRequest): Promise<void> {
-  const lists = [
-    request.offers && env.mail.listOffersId,
-    request.news && env.mail.listNewsId,
-  ].filter((id): id is number => typeof id === "number");
-
-  const expected = Number(request.offers) + Number(request.news);
-  if (lists.length < expected && process.env.NODE_ENV === "production") {
-    throw new MailError("MAILJET_LIST_OFFERS_ID / MAILJET_LIST_NEWS_ID non configurés.");
+  const listId = env.mail.listNewsId;
+  if (!listId) {
+    if (process.env.NODE_ENV === "production") {
+      throw new MailError("MAILJET_LIST_NEWS_ID non configuré.");
+    }
+    console.info(`[mail:journal] inscription (sans liste configurée) : ${request.email}`);
+    return;
   }
 
-  for (const listId of lists) {
-    await addContactToList(listId, {
-      email: request.email,
-      properties: { [LANGUAGE_PROPERTY]: request.locale },
-    });
-  }
+  await addContactToList(listId, {
+    email: request.email,
+    properties: { [LANGUAGE_PROPERTY]: request.locale },
+  });
 }

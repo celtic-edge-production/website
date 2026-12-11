@@ -6,20 +6,13 @@ import { env } from "@/lib/env";
 import { sendMails } from "@/lib/mail/mailjet";
 import { newsletterConfirmMail } from "@/lib/mail/templates";
 import { createConfirmationToken, TOKEN_VALIDITY_HOURS } from "@/lib/newsletter/token";
-import {
-  checked,
-  formLocale,
-  isHoneypotFilled,
-  text,
-  tooManyRequests,
-  type FormState,
-} from "./shared";
+import { formLocale, isHoneypotFilled, text, tooManyRequests, type FormState } from "./shared";
 
-export type NewsletterField = "email" | "topics";
+export type NewsletterField = "email";
 export type NewsletterState = FormState<NewsletterField>;
 
 /**
- * Inscription à la newsletter (pied de page et accueil), en double opt-in : envoie un e-mail
+ * Inscription à la newsletter (pied de page), en double opt-in : envoie un e-mail
  * contenant un lien signé ; l'adresse n'est ajoutée aux listes Mailjet qu'au clic sur ce lien
  * (`app/api/newsletter/confirm`). Fonctionne aussi sans JavaScript.
  */
@@ -34,16 +27,10 @@ export async function subscribeNewsletter(
   // Robot détecté : on simule un succès sans rien envoyer
   if (isHoneypotFilled(formData)) return { status: "success" };
 
-  const request = {
-    email: values.email.toLowerCase(),
-    offers: checked(formData, "offers"),
-    news: checked(formData, "news"),
-    locale,
-  };
+  const request = { email: values.email.toLowerCase(), locale };
 
   const errors: NewsletterState["errors"] = {};
   if (!z.email().safeParse(request.email).success) errors.email = t("errors.email");
-  if (!request.offers && !request.news) errors.topics = t("errors.topics");
   if (Object.keys(errors).length > 0) return { status: "error", errors, values };
 
   if (await tooManyRequests("newsletter")) {
@@ -56,10 +43,6 @@ export async function subscribeNewsletter(
     const mail = await newsletterConfirmMail({
       locale,
       confirmUrl: confirmUrl.toString(),
-      topics: [
-        ...(request.offers ? ["offers" as const] : []),
-        ...(request.news ? ["news" as const] : []),
-      ],
       validityHours: TOKEN_VALIDITY_HOURS,
     });
     await sendMails([{ ...mail, to: { email: request.email }, customId: "newsletter-confirm" }]);

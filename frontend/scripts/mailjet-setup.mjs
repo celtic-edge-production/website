@@ -1,6 +1,6 @@
 /**
  * Prépare le compte Mailjet pour la newsletter du site (idempotent) :
- * - crée les listes « Celtic Edge — Offres » et « Celtic Edge — Actualités » si besoin ;
+ * - crée la liste « Celtic Edge — Actualités » si besoin ;
  * - crée la propriété de contact « langue » (fr / en) utilisée pour cibler les envois ;
  * - affiche les variables à copier dans frontend/.env.local.
  *
@@ -23,10 +23,7 @@ if (!MAILJET_API_KEY || !MAILJET_SECRET_KEY) {
   process.exit(1);
 }
 
-const LISTS = [
-  { env: "MAILJET_LIST_OFFERS_ID", name: "Celtic Edge — Offres" },
-  { env: "MAILJET_LIST_NEWS_ID", name: "Celtic Edge — Actualités" },
-];
+const LISTS = [{ env: "MAILJET_LIST_NEWS_ID", name: "Celtic Edge — Actualités" }];
 const LANGUAGE_PROPERTY = "langue";
 
 async function mailjet(method, path, body) {

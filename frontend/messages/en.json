@@ -50,17 +50,10 @@
     "emailLabel": "Email address",
     "emailPlaceholder": "you@email.com",
     "subscribe": "Subscribe",
-    "subscribeFull": "Subscribe me",
-    "topicsLegend": "Content you want",
-    "topics": {
-      "offers": "Exclusive offers, sales and promotions",
-      "news": "News about Celtic Edge and our games"
-    },
     "success": "Almost done: confirm your subscription using the email we have just sent you.",
-    "legal": "You can unsubscribe at any time using the link in every email. See our <link>privacy policy</link> to learn more. By subscribing, you agree to receive commercial communications from Celtic Edge.",
+    "legal": "By subscribing, you agree to receive Celtic Edge news by email. You can unsubscribe at any time. <link>Privacy policy</link>.",
     "errors": {
       "email": "Invalid email address.",
-      "topics": "Please select at least one type of content.",
       "rateLimit": "Too many attempts. Please try again in a few minutes.",
       "server": "Your subscription could not be saved. Please try again in a moment."
     }
@@ -489,7 +482,6 @@
       "subject": "Confirm your newsletter subscription",
       "title": "One more step",
       "body": "To receive the Celtic Edge newsletter, confirm your address with the button below. The link is valid for {hours} hours.",
-      "topics": "Selected content:",
       "cta": "Confirm my subscription",
       "fallback": "If the button does not work, copy this link into your browser:",
       "notice": "If you did not make this request, ignore this email: you will not be subscribed.",
