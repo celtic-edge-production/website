@@ -14,17 +14,13 @@ export async function StatusPage({ kind, action }: { kind: StatusKind; action?: 
       kind={kind}
       action={action}
       texts={{
-        eyebrow: t(`${kind}.eyebrow`),
         title: t(`${kind}.title`),
         description: t(`${kind}.description`),
-        detail: t(`${kind}.detail`),
       }}
       common={{
-        system: t("system"),
         home: t("home"),
         contact: t("contact"),
         games: t("games"),
-        reference: t("reference"),
       }}
     />
   );

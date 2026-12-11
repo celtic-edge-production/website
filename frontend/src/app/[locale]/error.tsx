@@ -23,17 +23,13 @@ export default function ErrorPage({
     <StatusPageView
       kind="server-error"
       texts={{
-        eyebrow: t("server-error.eyebrow"),
         title: t("server-error.title"),
         description: t("server-error.description"),
-        detail: t("server-error.detail"),
       }}
       common={{
-        system: t("system"),
         home: t("home"),
         contact: t("contact"),
         games: t("games"),
-        reference: t("reference"),
       }}
       action={
         <Button onClick={reset} className="w-full sm:w-auto">

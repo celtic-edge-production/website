@@ -254,11 +254,11 @@
     "metaDescription": "Auteur, concepteur indépendant ou éditeur ? Présentez votre projet de jeu à Celtic Edge.",
     "banner": {
       "title": "Soumettre un projet",
-      "description": "Des projets développés avec soin, pour des partenaires qui partagent nos exigences."
+      "description": "Un jeu vidéo à développer ou un jeu de société à numériser ? Racontez-nous."
     },
     "intro": {
       "title": "Partagez votre vision",
-      "description": "Vous êtes auteur, concepteur indépendant ou éditeur ? Présentez-nous votre projet. Nous étudions les dossiers qui correspondent à notre activité et reviendrons vers vous si le projet nous semble pertinent.",
+      "description": "Auteurs, créateurs indépendants et éditeurs : décrivez-nous votre projet, même s'il n'est pas terminé. Nous vous répondons sous 3 à 5 jours ouvrés.",
       "faqLink": "Une question ? Voir la FAQ"
     },
     "form": {
@@ -293,7 +293,7 @@
       },
       "success": {
         "title": "Dossier reçu.",
-        "description": "Merci d'avoir partagé votre projet. Nous l'étudierons, et nous reviendrons vers vous s'il correspond à notre activité.",
+        "description": "Merci d'avoir partagé votre projet. Nous l'étudions et vous répondons sous 3 à 5 jours ouvrés.",
         "back": "Retour à l'accueil",
         "again": "Soumettre un autre projet"
       },
@@ -305,17 +305,16 @@
     "aside": {
       "lookingFor": "Ce que nous cherchons",
       "criteria": {
-        "identity": "Des projets avec une identité forte",
-        "universe": "Des univers cohérents et singuliers",
-        "commitment": "Des équipes engagées dans la durée",
-        "intent": "Des mécaniques pensées avec intention"
+        "identity": "Des jeux avec une identité bien à eux",
+        "intent": "Des règles ou des mécaniques déjà réfléchies",
+        "commitment": "Des auteurs qui ont envie de s'impliquer"
       },
       "process": "Le processus",
       "steps": {
-        "submit": "Vous soumettez votre dossier via ce formulaire.",
+        "submit": "Vous soumettez votre projet via ce formulaire.",
         "review": "Nous l'étudions et vous répondons sous 3 à 5 jours ouvrés.",
-        "contact": "Si le projet correspond à notre activité, nous prenons contact.",
-        "decide": "Nous définissons ensemble si une collaboration a du sens."
+        "contact": "S'il nous intéresse, nous en discutons ensemble.",
+        "decide": "Nous décidons ensemble de la suite."
       }
     }
   },
@@ -388,35 +387,25 @@
     "updated": "Mis à jour"
   },
   "Status": {
-    "system": "Celtic Edge · État système",
     "home": "Retour à l'accueil",
     "contact": "Contacter le studio",
     "games": "Explorer nos jeux",
-    "reference": "Code",
     "retry": "Réessayer",
     "forbidden": {
-      "eyebrow": "Accès verrouillé",
-      "title": "Cette porte reste scellée",
-      "description": "Vous n'avez pas les autorisations nécessaires pour accéder à cette zone du studio.",
-      "detail": "Si vous pensez qu'il s'agit d'une erreur, contactez-nous et indiquez la page que vous tentiez de consulter."
+      "title": "Accès refusé",
+      "description": "Vous n'avez pas accès à cette page."
     },
     "not-found": {
-      "eyebrow": "Chemin introuvable",
-      "title": "La piste se perd dans la brume",
-      "description": "La page recherchée n'existe plus, a été déplacée ou n'a peut-être jamais quitté la forge.",
-      "detail": "Revenez vers un terrain connu ou explorez les créations actuellement développées par le studio."
+      "title": "Page introuvable",
+      "description": "Elle n'existe pas ou a été déplacée."
     },
     "server-error": {
-      "eyebrow": "Incident technique",
-      "title": "Un rouage vient de céder",
-      "description": "Une erreur inattendue empêche le serveur de terminer votre demande pour le moment.",
-      "detail": "Nos outils sont déjà à l'œuvre. Vous pouvez réessayer dans quelques instants ou nous signaler le problème."
+      "title": "Une erreur est survenue",
+      "description": "Réessayez dans quelques instants."
     },
     "maintenance": {
-      "eyebrow": "Maintenance",
-      "title": "La forge marque une pause",
-      "description": "Nous ajustons les mécanismes du site afin de préparer une expérience plus stable et plus précise.",
-      "detail": "Cette interruption est temporaire. Revenez bientôt pour découvrir la suite de nos travaux."
+      "title": "Site en maintenance",
+      "description": "Nous revenons très vite."
     }
   },
   "GamePlatform": {
@@ -470,7 +459,7 @@
     "submissionAck": {
       "subject": "Votre projet a bien été reçu",
       "title": "Dossier bien reçu",
-      "body": "Merci d'avoir soumis votre projet (« {type} ») à Celtic Edge. Nous étudions chaque dossier et reviendrons vers vous s'il correspond à notre activité.",
+      "body": "Merci d'avoir soumis votre projet (« {type} ») à Celtic Edge. Nous l'étudions et vous répondons sous 3 à 5 jours ouvrés.",
       "signature": "L'équipe Celtic Edge",
       "notice": "Vous recevez cet e-mail car votre adresse a été saisie dans le formulaire de soumission de projet de {site}. Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet e-mail.",
       "eyebrow": "Collaboration"

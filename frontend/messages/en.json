@@ -254,11 +254,11 @@
     "metaDescription": "Author, independent designer or publisher? Present your game project to Celtic Edge.",
     "banner": {
       "title": "Submit a project",
-      "description": "Projects developed with care, for partners who share our standards."
+      "description": "A video game to develop or a board game to bring to the screen? Tell us about it."
     },
     "intro": {
       "title": "Share your vision",
-      "description": "Are you an author, an independent designer or a publisher? Present us your project. We review the submissions that fit our activity and will get back to you if the project seems relevant.",
+      "description": "Authors, independent creators and publishers: tell us about your project, even if it isn't finished. We reply within 3 to 5 working days.",
       "faqLink": "A question? See the FAQ"
     },
     "form": {
@@ -293,7 +293,7 @@
       },
       "success": {
         "title": "Submission received.",
-        "description": "Thank you for sharing your project. We will review it, and will get back to you if it fits our activity.",
+        "description": "Thank you for sharing your project. We will review it and reply within 3 to 5 working days.",
         "back": "Back to home",
         "again": "Submit another project"
       },
@@ -305,17 +305,16 @@
     "aside": {
       "lookingFor": "What we are looking for",
       "criteria": {
-        "identity": "Projects with a strong identity",
-        "universe": "Coherent and singular worlds",
-        "commitment": "Teams committed for the long term",
-        "intent": "Mechanics designed with intention"
+        "identity": "Games with an identity of their own",
+        "intent": "Rules or mechanics that have been thought through",
+        "commitment": "Creators who want to be involved"
       },
       "process": "The process",
       "steps": {
         "submit": "You submit your project through this form.",
         "review": "We review it and reply within 3 to 5 working days.",
-        "contact": "If the project fits our activity, we get in touch.",
-        "decide": "Together we decide whether a collaboration makes sense."
+        "contact": "If it interests us, we talk it through together.",
+        "decide": "We decide on the next steps together."
       }
     }
   },
@@ -333,7 +332,7 @@
       "rights": "Rights and contract"
     },
     "ctaTitle": "Can't find your answer?",
-    "ctaDescription": "Our team usually replies within 3 to 5 business days.",
+    "ctaDescription": "Our team usually replies within 3 to 5 working days.",
     "cta": "Contact us"
   },
   "ContactPage": {
@@ -367,7 +366,7 @@
       },
       "success": {
         "title": "Message sent.",
-        "description": "Thank you for contacting us. We usually reply within 3 to 5 business days.",
+        "description": "Thank you for contacting us. We usually reply within 3 to 5 working days.",
         "again": "Send another message"
       },
       "submitting": "Sending…"
@@ -388,35 +387,25 @@
     "updated": "Updated"
   },
   "Status": {
-    "system": "Celtic Edge · System status",
     "home": "Back to home",
     "contact": "Contact the studio",
     "games": "Explore our games",
-    "reference": "Code",
     "retry": "Try again",
     "forbidden": {
-      "eyebrow": "Access locked",
-      "title": "This door stays sealed",
-      "description": "You do not have the permissions required to access this area of the studio.",
-      "detail": "If you think this is a mistake, contact us and tell us which page you were trying to view."
+      "title": "Access denied",
+      "description": "You don't have access to this page."
     },
     "not-found": {
-      "eyebrow": "Path not found",
-      "title": "The trail fades into the mist",
-      "description": "The page you are looking for no longer exists, has been moved, or perhaps never left the forge.",
-      "detail": "Head back to familiar ground or explore the creations the studio is currently developing."
+      "title": "Page not found",
+      "description": "It doesn't exist or has been moved."
     },
     "server-error": {
-      "eyebrow": "Technical incident",
-      "title": "A cog has just given way",
-      "description": "An unexpected error is preventing the server from completing your request for now.",
-      "detail": "Our tools are already at work. You can try again in a few moments or report the problem to us."
+      "title": "Something went wrong",
+      "description": "Please try again in a moment."
     },
     "maintenance": {
-      "eyebrow": "Maintenance",
-      "title": "The forge is taking a break",
-      "description": "We are adjusting the site's mechanisms to prepare a more stable and more precise experience.",
-      "detail": "This interruption is temporary. Come back soon to discover what comes next."
+      "title": "Down for maintenance",
+      "description": "We'll be back very soon."
     }
   },
   "GamePlatform": {
@@ -444,7 +433,7 @@
     "contactAck": {
       "subject": "We have received your message",
       "title": "Message received",
-      "body": "Thank you for writing to us. Your message (“{topic}”) has reached Celtic Edge. We usually reply within 3 to 5 business days.",
+      "body": "Thank you for writing to us. Your message (“{topic}”) has reached Celtic Edge. We usually reply within 3 to 5 working days.",
       "signature": "The Celtic Edge team",
       "notice": "You are receiving this email because your address was entered in the contact form of {site}. If you did not send this message, simply ignore this email.",
       "eyebrow": "Contact"
@@ -470,7 +459,7 @@
     "submissionAck": {
       "subject": "Your project has been received",
       "title": "Submission received",
-      "body": "Thank you for submitting your project (“{type}”) to Celtic Edge. We review every submission and will get back to you if it fits our activity.",
+      "body": "Thank you for submitting your project (“{type}”) to Celtic Edge. We will review it and reply within 3 to 5 working days.",
       "signature": "The Celtic Edge team",
       "notice": "You are receiving this email because your address was entered in the project submission form of {site}. If you did not make this request, simply ignore this email.",
       "eyebrow": "Collaboration"

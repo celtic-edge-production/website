@@ -5,7 +5,7 @@ import { Panel, PanelTitle } from "@/components/shared/panel";
 /** Colonne latérale de la page de soumission : critères et processus. */
 export async function SubmitAside() {
   const t = await getTranslations("SubmitPage.aside");
-  const criteria = ["identity", "universe", "commitment", "intent"] as const;
+  const criteria = ["identity", "intent", "commitment"] as const;
   const steps = ["submit", "review", "contact", "decide"] as const;
 
   return (
