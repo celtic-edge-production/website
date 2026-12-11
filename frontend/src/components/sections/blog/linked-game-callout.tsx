@@ -31,7 +31,7 @@ export async function LinkedGameCallout({ game }: { game: LinkedGame }) {
           />
           <p className="mt-4 max-w-xl text-base leading-relaxed text-mist">
             {t("description", { title: game.title })}
-            {game.gamefoundUrl && ` ${t("gamefoundDescription")}`}
+            {game.campaignUrl && ` ${t("campaignDescription")}`}
           </p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
             <Button asChild variant="outline" className="w-full sm:w-auto">
@@ -39,10 +39,10 @@ export async function LinkedGameCallout({ game }: { game: LinkedGame }) {
                 {t("cta", { title: game.title })}
               </Link>
             </Button>
-            {game.gamefoundUrl && (
+            {game.campaignUrl && (
               <Button asChild className="w-full sm:w-auto">
-                <a href={game.gamefoundUrl} target="_blank" rel="noopener noreferrer">
-                  {t("gamefound")}
+                <a href={game.campaignUrl} target="_blank" rel="noopener noreferrer">
+                  {t("campaign")}
                 </a>
               </Button>
             )}

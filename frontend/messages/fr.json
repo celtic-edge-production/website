@@ -81,7 +81,7 @@
     "partners": "Partenaires & Collaborateurs",
     "hero": {
       "title": "Du plateau<br></br><accent>à l'écran</accent>.",
-      "description": "Celtic Edge est un studio rennais qui crée ses propres jeux et donne une vie numérique aux jeux de société. Chaque projet est développé avec soin.",
+      "description": "Celtic Edge est un studio rennais qui crée ses propres jeux et donne une vie numérique aux jeux de société.",
       "primaryCta": "Proposer un jeu",
       "secondaryCta": "Voir {title}",
       "allCreations": "Voir nos créations",
@@ -132,12 +132,12 @@
       "trailerSoon": "Bande-annonce à venir",
       "trailerWatch": "Voir la bande-annonce"
     },
-    "gamefound": {
-      "label": "Voir la campagne sur Gamefound",
-      "eyebrow": "Campagne · Gamefound",
-      "title": "Découvrir la campagne",
-      "description": "Le jeu vidéo est proposé dans le cadre de la campagne Gamefound du jeu de plateau, menée par son éditeur. Découvrez la campagne directement sur Gamefound.",
-      "cta": "Voir la campagne sur Gamefound"
+    "campaign": {
+      "label": "Campagne de financement",
+      "title": "Aussi en jeu de plateau",
+      "description": "La version numérique fait partie du financement du jeu de plateau, mené par son éditeur.",
+      "cta": "Voir sur {platform}",
+      "ctaOther": "Voir la campagne"
     },
     "stores": {
       "title": "Disponible sur",
@@ -167,10 +167,10 @@
       "developer": "Développeur",
       "publisher": "Éditeur",
       "pressTitle": "Kit presse",
-      "pressDescription": "Vous êtes journaliste ou créateur de contenu ? Téléchargez notre kit presse pour accéder aux visuels officiels, screenshots et informations clés sur le projet.",
+      "pressDescription": "Vous êtes journaliste ou créateur de contenu ? Téléchargez notre kit presse pour accéder aux visuels officiels, captures d'écran et informations clés sur le projet.",
       "pressSoon": "Le kit presse complet sera disponible à l'approche de l'annonce officielle. Pour toute demande urgente, contactez-nous directement.",
       "contactStudio": "Contacter le studio",
-      "downloadPressKit": "Télécharger le press kit",
+      "downloadPressKit": "Télécharger le kit presse",
       "releaseDateTba": "À confirmer",
       "licenseNotice": "Adaptation numérique développée par Celtic Edge sous licence de l'éditeur du jeu de plateau."
     }
@@ -184,9 +184,9 @@
     },
     "story": {
       "title": "Notre histoire",
-      "origin": "Tout a commencé par un projet de fin d'études. Enzo jouait à des jeux de société que peu de gens connaissent, et trouver des joueurs n'était pas toujours simple. D'où une question : et si on les numérisait ? On pourrait y jouer seul, ou avec n'importe qui, sans frontières. Il a proposé l'idée à Jovan et Ethan, et ils ont dit oui. Avant d'être une équipe, nous sommes trois amis, qui aiment les défis, les jeux vidéo et les jeux de société.",
-      "formerName": "À l'époque, nous nous appelions <em>OMGG</em>, pour <em>One More Good Game</em>. C'était court, un peu geek, avec un clin d'œil à « OMG » et au « GG » des joueurs. Mais en deux ans de projet, les gens se trompaient souvent ou le retenaient mal, et il ne collait plus à notre identité. Il nous fallait un nom avec du caractère, et plus professionnel.",
-      "name": "Nous sommes devenus Celtic Edge. <em>Celtic</em>, pour nos racines et pour l'art des entrelacs, où la complexité naît de règles simples, un peu comme dans un bon jeu de société. <em>Edge</em>, parce que nous travaillons à la frontière, entre le plateau et l'écran.",
+      "origin": "Enzo aimait des jeux de société auxquels personne ne jouait dans son entourage, et trouver des partenaires de jeu relevait du défi. Et si on pouvait y jouer en ligne avec n'importe qui, ou contre des bots ? Il en a parlé à ses amis Jovan et Ethan. C'est devenu notre projet de fin d'études.",
+      "formerName": "À l'époque, nous nous appelions <em>OMGG</em>, pour <em>One More Good Game</em>. C'était court, un peu geek, avec un clin d'œil à « OMG » et au « GG » que les joueurs lâchent en fin de partie. Mais en deux ans de projet, les gens se trompaient souvent ou le retenaient mal, et il ne collait plus à notre identité. Il nous fallait un nom avec du caractère, et plus professionnel.",
+      "name": "Nous sommes devenus <em>Celtic Edge</em>, un nom qui nous ramène à nos racines. C'est sous ce nom que notre projet étudiant est devenu un studio, avec une envie : faire connaître des jeux au potentiel numérique, et permettre à chacun d'y jouer sans contraintes.",
       "imageAlt": "L'atelier du studio"
     },
     "values": {
@@ -242,11 +242,11 @@
     "linkedGame": {
       "label": "Découvrir {title}",
       "eyebrow": "Devlog lié · {title}",
-      "title": "Poursuivez l'aventure",
+      "title": "Découvrez le jeu",
       "description": "Retrouvez toutes les informations, les visuels et les prochaines actualités de {title} sur sa page dédiée.",
-      "gamefoundDescription": "La campagne Gamefound du jeu de plateau, menée par son éditeur, inclut le jeu vidéo.",
+      "campaignDescription": "La campagne du jeu de plateau, menée par son éditeur, inclut la version numérique.",
       "cta": "Voir {title}",
-      "gamefound": "Voir la campagne Gamefound"
+      "campaign": "Voir la campagne"
     }
   },
   "SubmitPage": {
@@ -257,7 +257,7 @@
       "description": "Un jeu vidéo à développer ou un jeu de société à numériser ? Racontez-nous."
     },
     "intro": {
-      "title": "Partagez votre vision",
+      "title": "Parlez-nous de votre projet",
       "description": "Auteurs, créateurs indépendants et éditeurs : décrivez-nous votre projet, même s'il n'est pas terminé. Nous vous répondons sous 3 à 5 jours ouvrés.",
       "faqLink": "Une question ? Voir la FAQ"
     },
@@ -292,7 +292,7 @@
         "rights": "Vous devez confirmer que vous avez le droit de présenter ce projet."
       },
       "success": {
-        "title": "Dossier reçu.",
+        "title": "Projet reçu.",
         "description": "Merci d'avoir partagé votre projet. Nous l'étudions et vous répondons sous 3 à 5 jours ouvrés.",
         "back": "Retour à l'accueil",
         "again": "Soumettre un autre projet"
@@ -320,7 +320,7 @@
   },
   "Faq": {
     "title": "Questions fréquentes",
-    "description": "Tout ce que vous devez savoir avant de soumettre votre projet. Si vous ne trouvez pas votre réponse ici, <link>nous sommes joignables</link>.",
+    "description": "Tout ce que vous devez savoir avant de soumettre votre projet. Si vous ne trouvez pas votre réponse ici, <link>écrivez-nous</link>.",
     "all": "Tous",
     "search": "Rechercher une question…",
     "empty": "Aucune question ne correspond à votre recherche",
@@ -458,7 +458,7 @@
     },
     "submissionAck": {
       "subject": "Votre projet a bien été reçu",
-      "title": "Dossier bien reçu",
+      "title": "Projet bien reçu",
       "body": "Merci d'avoir soumis votre projet (« {type} ») à Celtic Edge. Nous l'étudions et vous répondons sous 3 à 5 jours ouvrés.",
       "signature": "L'équipe Celtic Edge",
       "notice": "Vous recevez cet e-mail car votre adresse a été saisie dans le formulaire de soumission de projet de {site}. Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet e-mail.",
@@ -486,7 +486,7 @@
       "title": "Inscription confirmée",
       "description": "Votre inscription est confirmée. Vous recevrez nos prochaines nouvelles directement dans votre boîte mail.",
       "back": "Retour à l'accueil",
-      "panelTitle": "Bienvenue dans la forge"
+      "panelTitle": "Bienvenue !"
     },
     "error": {
       "metaTitle": "Lien invalide",
@@ -553,7 +553,7 @@
     "note": "Nous travaillons toujours dans le cadre d'un contrat écrit : les droits sur le jeu, la licence d'usage de l'application et la propriété de nos outils y sont définis avant le début du développement.",
     "cta": {
       "title": "Parlons de votre catalogue",
-      "description": "Une démo sur l'un de vos jeux, un échange de 20 minutes ?",
+      "description": "Voyons en 20 minutes ce que donnerait l'un de vos jeux en numérique.",
       "button": "Contacter le studio"
     }
   }

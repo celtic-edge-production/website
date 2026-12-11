@@ -55,7 +55,7 @@ export async function fetchArticleBySlug(locale: AppLocale, slug: string) {
         cover: media,
         // Encart « devlog lié » : visuel et campagne du jeu
         game: {
-          fields: ["slug", "title", "announced", "gamefoundUrl"],
+          fields: ["slug", "title", "announced", "campaignUrl"],
           populate: { cover: media },
         },
         seo: { populate: { shareImage: media } },

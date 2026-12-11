@@ -8,7 +8,7 @@ L'intégration reprend la maquette Figma Make « Celtic Edge » (thème sombre u
 ```
 frontend/src/
 ├── app/[locale]/              pages (une arborescence par langue, noms de dossiers = routes internes FR)
-├── assets/                    images importées statiquement (logos boutiques, Gamefound, visuels de jeu)
+├── assets/                    images importées statiquement (logos boutiques et financement participatif, visuels de jeu)
 ├── fonts/                     Caesar Dressing + Lato auto-hébergées (next/font/local, licence OFL)
 ├── config/                    site.ts (e-mails, réseaux), stores.ts (identité visuelle des boutiques)
 ├── content/                   couche de contenu éditorial (voir plus bas)

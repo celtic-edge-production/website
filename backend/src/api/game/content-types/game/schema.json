@@ -71,7 +71,7 @@
       "regex": "^https?://.+",
       "pluginOptions": { "i18n": { "localized": false } }
     },
-    "gamefoundUrl": {
+    "campaignUrl": {
       "type": "string",
       "regex": "^https?://.+",
       "pluginOptions": { "i18n": { "localized": false } }

@@ -103,7 +103,7 @@ const projet01 = {
     releaseStatus: 'dev',
     releaseDate: null,
     trailerUrl: 'https://www.youtube.com/watch?v=blhu4kErxAg',
-    gamefoundUrl: 'https://gamefound.com/fr/projects/ctrlzebre/vermines---deck-building-game',
+    campaignUrl: 'https://gamefound.com/fr/projects/ctrlzebre/vermines---deck-building-game',
     storeLinks: [
       'steam',
       'epic-games',

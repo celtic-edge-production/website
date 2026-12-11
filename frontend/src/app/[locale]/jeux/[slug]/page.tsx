@@ -5,7 +5,7 @@ import { FeatureGrid } from "@/components/sections/game/feature-grid";
 import { GameDetails } from "@/components/sections/game/game-details";
 import { GameHero } from "@/components/sections/game/game-hero";
 import { GameOverview } from "@/components/sections/game/game-overview";
-import { GamefoundCallout } from "@/components/sections/game/gamefound-callout";
+import { CampaignCallout } from "@/components/sections/game/campaign-callout";
 import { Gallery } from "@/components/sections/game/gallery";
 import { StoreLinks } from "@/components/sections/game/store-links";
 import { ArrowLink } from "@/components/shared/arrow-link";
@@ -110,9 +110,9 @@ export default async function GamePage({ params }: Props) {
       )}
 
       <Container>
-        {game.gamefoundUrl && (
+        {game.campaignUrl && (
           <div className="pt-16 md:pt-20">
-            <GamefoundCallout url={game.gamefoundUrl} />
+            <CampaignCallout url={game.campaignUrl} />
           </div>
         )}
 

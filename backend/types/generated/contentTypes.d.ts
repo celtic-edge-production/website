@@ -577,6 +577,12 @@ export interface ApiGameGame extends Struct.CollectionTypeSchema {
       }> &
       Schema.Attribute.DefaultTo<false>;
     articles: Schema.Attribute.Relation<'oneToMany', 'api::article.article'>;
+    campaignUrl: Schema.Attribute.String &
+      Schema.Attribute.SetPluginOptions<{
+        i18n: {
+          localized: false;
+        };
+      }>;
     cover: Schema.Attribute.Media<'images'> &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
@@ -598,12 +604,6 @@ export interface ApiGameGame extends Struct.CollectionTypeSchema {
         };
       }>;
     gallery: Schema.Attribute.Media<'images' | 'videos', true> &
-      Schema.Attribute.SetPluginOptions<{
-        i18n: {
-          localized: false;
-        };
-      }>;
-    gamefoundUrl: Schema.Attribute.String &
       Schema.Attribute.SetPluginOptions<{
         i18n: {
           localized: false;

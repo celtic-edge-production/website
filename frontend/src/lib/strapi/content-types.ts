@@ -48,7 +48,7 @@ export interface StrapiGame extends StrapiDocument {
   tags: { id: number; label: string }[];
   cover: StrapiMedia | null;
   trailerUrl: string | null;
-  gamefoundUrl: string | null;
+  campaignUrl: string | null;
   storeLinks: { id: number; platform: StrapiStorePlatform; url: string | null }[];
   features: { id: number; title: string; description: string }[];
   /** Vidéos YouTube / Vimeo de la galerie */
@@ -83,10 +83,10 @@ export interface StrapiArticle extends StrapiDocument {
   category: "devlog" | "studio" | "announcement" | "event";
   date: string;
   cover: StrapiMedia | null;
-  /** `cover` et `gamefoundUrl` : seulement sur la page article (encart « devlog lié ») */
+  /** `cover` et `campaignUrl` : seulement sur la page article (encart « devlog lié ») */
   game:
     | (Pick<StrapiGame, "slug" | "title" | "announced"> &
-        Partial<Pick<StrapiGame, "cover" | "gamefoundUrl">>)
+        Partial<Pick<StrapiGame, "cover" | "campaignUrl">>)
     | null;
   seo: SharedSeo | null;
 }

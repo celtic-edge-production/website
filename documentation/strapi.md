@@ -55,7 +55,7 @@ Les libellés de l'admin sont en français ; les noms de champs (API) en anglais
 | `tags`                         | composant répétable `game.tag`                                            | traduit |
 | `cover`, `gallery`, `pressKit` | médias                                                                    | commun  |
 | `trailerUrl`                   | URL YouTube / Vimeo (intégrée)                                            | commun  |
-| `gamefoundUrl`                 | URL de campagne                                                           | commun  |
+| `campaignUrl`                  | URL de campagne (Gamefound, Kickstarter… reconnue à l'adresse)            | commun  |
 | `storeLinks`                   | composant répétable `game.store-link` (URL vide ⇒ « Bientôt disponible ») | commun  |
 | `features`                     | composant répétable `game.feature`                                        | traduit |
 | `techInfo`                     | composant `game.tech-info`                                                | traduit |
@@ -70,7 +70,7 @@ apparaît dans « Actualités du projet » de ce jeu), `seo`, `announceToSubscri
 défaut : à la publication, l'article est envoyé aux abonnés « Actualités », voir
 [emails.md](./emails.md#annonce-automatique-des-nouveaux-articles)).
 Le temps de lecture est calculé automatiquement. Un **devlog** lié à un jeu affiche en fin d'article
-l'encart « Poursuivez l'aventure » (lien vers la fiche du jeu, et vers sa campagne Gamefound si
+l'encart « Découvrez le jeu » (lien vers la fiche du jeu, et vers sa campagne de financement si
 renseignée) et alimente le filtre « Projet » du blog.
 
 **Membre de l'équipe** : `firstName`, `lastName`, `photo` (optionnelle — initiales sinon),

@@ -81,7 +81,7 @@
     "partners": "Partners & Collaborators",
     "hero": {
       "title": "From the table<br></br><accent>to the screen</accent>.",
-      "description": "Celtic Edge is a studio from Rennes that makes its own games and gives board games a digital life. Every project is developed with care.",
+      "description": "Celtic Edge is a studio from Rennes that makes its own games and gives board games a digital life.",
       "primaryCta": "Pitch a game",
       "secondaryCta": "See {title}",
       "allCreations": "See our games",
@@ -132,12 +132,12 @@
       "trailerSoon": "Trailer coming soon",
       "trailerWatch": "Watch the trailer"
     },
-    "gamefound": {
-      "label": "See the campaign on Gamefound",
-      "eyebrow": "Campaign · Gamefound",
-      "title": "Discover the campaign",
-      "description": "The video game is offered as part of the Gamefound campaign for the board game, run by its publisher. See the campaign directly on Gamefound.",
-      "cta": "See the campaign on Gamefound"
+    "campaign": {
+      "label": "Crowdfunding campaign",
+      "title": "Also a board game",
+      "description": "The digital version is part of the crowdfunding for the board game, run by its publisher.",
+      "cta": "See it on {platform}",
+      "ctaOther": "See the campaign"
     },
     "stores": {
       "title": "Available on",
@@ -184,9 +184,9 @@
     },
     "story": {
       "title": "Our story",
-      "origin": "It all started as a final-year student project. Enzo was playing board games that few people know, and finding players wasn't always easy. Which raised a question: what if we made them digital? You could play them alone, or with anyone, without borders. He pitched the idea to Jovan and Ethan, and they said yes. Before being a team, we are three friends who love challenges, video games and board games.",
-      "formerName": "Back then we were called <em>OMGG</em>, for <em>One More Good Game</em>. It was short, a bit geeky, with a nod to “OMG” and the players' “GG”. But over two years of the project, people often got it wrong or struggled to remember it, and it no longer matched our identity. We needed a name with character, and a more professional one.",
-      "name": "We became Celtic Edge. <em>Celtic</em>, for our roots and for the art of interlacing, where complexity grows out of simple rules, much like in a good board game. <em>Edge</em>, because we work at the frontier, between the table and the screen.",
+      "origin": "Enzo loved board games that no one around him played, and finding people to play with was a challenge. What if you could play them online with anyone, or against bots? He told his friends Jovan and Ethan about it. It became our final-year student project.",
+      "formerName": "Back then we were called <em>OMGG</em>, for <em>One More Good Game</em>. It was short, a bit geeky, with a nod to “OMG” and to the “GG” players drop at the end of a match. But over two years of the project, people often got it wrong or couldn't remember it, and it no longer matched who we were. We needed a name with character, and a more professional one.",
+      "name": "We became <em>Celtic Edge</em>, a name that brings us back to our roots. Under that name, our student project became a studio with one goal: to bring attention to games with digital potential, and let everyone play them without constraints.",
       "imageAlt": "The studio workshop"
     },
     "values": {
@@ -242,11 +242,11 @@
     "linkedGame": {
       "label": "Discover {title}",
       "eyebrow": "Related devlog · {title}",
-      "title": "Continue the adventure",
+      "title": "Discover the game",
       "description": "Find all the information, visuals and upcoming news about {title} on its dedicated page.",
-      "gamefoundDescription": "The board game's Gamefound campaign, run by its publisher, includes the video game.",
+      "campaignDescription": "The board game campaign, run by its publisher, includes the digital version.",
       "cta": "See {title}",
-      "gamefound": "See the Gamefound campaign"
+      "campaign": "See the campaign"
     }
   },
   "SubmitPage": {
@@ -257,7 +257,7 @@
       "description": "A video game to develop or a board game to bring to the screen? Tell us about it."
     },
     "intro": {
-      "title": "Share your vision",
+      "title": "Tell us about your project",
       "description": "Authors, independent creators and publishers: tell us about your project, even if it isn't finished. We reply within 3 to 5 working days.",
       "faqLink": "A question? See the FAQ"
     },
@@ -292,7 +292,7 @@
         "rights": "You must confirm that you have the right to present this project."
       },
       "success": {
-        "title": "Submission received.",
+        "title": "Project received.",
         "description": "Thank you for sharing your project. We will review it and reply within 3 to 5 working days.",
         "back": "Back to home",
         "again": "Submit another project"
@@ -320,7 +320,7 @@
   },
   "Faq": {
     "title": "Frequently asked questions",
-    "description": "Everything you need to know before submitting your project. If you can't find your answer here, <link>you can reach us</link>.",
+    "description": "Everything you need to know before submitting your project. If you can't find your answer here, <link>write to us</link>.",
     "all": "All",
     "search": "Search a question…",
     "empty": "No question matches your search",
@@ -458,7 +458,7 @@
     },
     "submissionAck": {
       "subject": "Your project has been received",
-      "title": "Submission received",
+      "title": "We got your project",
       "body": "Thank you for submitting your project (“{type}”) to Celtic Edge. We will review it and reply within 3 to 5 working days.",
       "signature": "The Celtic Edge team",
       "notice": "You are receiving this email because your address was entered in the project submission form of {site}. If you did not make this request, simply ignore this email.",
@@ -486,7 +486,7 @@
       "title": "Subscription confirmed",
       "description": "Your subscription is confirmed. You will receive our next news straight to your inbox.",
       "back": "Back to home",
-      "panelTitle": "Welcome to the forge"
+      "panelTitle": "Welcome!"
     },
     "error": {
       "metaTitle": "Invalid link",
@@ -553,7 +553,7 @@
     "note": "We always work under a written contract: the rights to the game, the licence to use the app and the ownership of our tools are defined there before development begins.",
     "cta": {
       "title": "Let's talk about your catalogue",
-      "description": "A demo on one of your games, a 20-minute call?",
+      "description": "Let's spend 20 minutes seeing what one of your games could look like in digital form.",
       "button": "Contact the studio"
     }
   }

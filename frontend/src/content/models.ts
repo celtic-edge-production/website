@@ -76,7 +76,7 @@ export interface Game {
   /** Déduites des boutiques renseignées */
   platforms: GamePlatform[];
   trailer: Trailer | null;
-  gamefoundUrl: string | null;
+  campaignUrl: string | null;
   pressKitUrl: string | null;
   storeLinks: StoreLink[];
   features: { title: string; description: string }[];
@@ -114,7 +114,7 @@ export interface LinkedGame {
   title: string;
   /** Renseignés sur la page article uniquement */
   cover: ImageAsset | null;
-  gamefoundUrl: string | null;
+  campaignUrl: string | null;
 }
 
 export interface ArticleWithContent extends Article {
@@ -298,7 +298,7 @@ export function toGame(game: StrapiGame): Game {
     cover: toImage(game.cover, game.title),
     platforms: (["pc", "console", "mobile"] as const).filter((p) => platforms.includes(p)),
     trailer: toTrailer(game.trailerUrl),
-    gamefoundUrl: game.gamefoundUrl || null,
+    campaignUrl: game.campaignUrl || null,
     pressKitUrl: getStrapiPublicMediaUrl(game.pressKit?.url),
     storeLinks,
     features: (game.features ?? []).map(({ title, description }) => ({ title, description })),
@@ -327,7 +327,7 @@ export function toArticle(article: StrapiArticle): Article {
           slug: article.game.slug,
           title: article.game.title,
           cover: toImage(article.game.cover, article.game.title),
-          gamefoundUrl: article.game.gamefoundUrl || null,
+          campaignUrl: article.game.campaignUrl || null,
         }
       : null,
     seo: toSeo(article.seo, article.title),
