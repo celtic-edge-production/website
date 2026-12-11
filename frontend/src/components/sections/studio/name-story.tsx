@@ -27,11 +27,11 @@ export async function NameStory() {
         <Reveal delay={0.1} className="relative">
           <div className="relative aspect-[4/3] overflow-hidden chamfer-12">
             <Image
-              src={unsplash("photo-1558618666-fcd25c85cd64", 1200, 900)}
+              src={unsplash("photo-1676651471150-0e3a5f8de05e", 1200, 900)}
               alt={t("imageAlt")}
               fill
               sizes="(min-width: 1024px) 50vw, 100vw"
-              className="object-cover brightness-45 hue-rotate-165 saturate-45"
+              className="object-cover brightness-75 saturate-60"
             />
             <div className="absolute inset-0 bg-[linear-gradient(135deg,rgb(79_168_154/0.07)_0%,transparent_60%)]" />
           </div>
