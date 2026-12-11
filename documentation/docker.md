@@ -106,7 +106,8 @@ Strapi pendant `next build`, et Strapi n'est joignable que sur le réseau intern
 ### Premier déploiement
 
 ```bash
-git clone <dépôt> && cd website
+# Clone par l'utilisateur qui déploie : voir « Déploiement automatique », étape 1
+cd ~/celtic-edge-website
 alias dcp='docker compose -f compose.prod.yaml --env-file .env.production'
 
 # 1. Variables : secrets générés automatiquement, puis renseigner domaines et Mailjet
@@ -161,12 +162,82 @@ les secrets de `.env.production` :
 | Revalidation | `http://frontend:3000/api/revalidate`                   | `x-revalidate-secret` = `REVALIDATE_SECRET`      | voir [strapi.md](./strapi.md#webhook-de-revalidation-optionnel) |
 | Annonce      | `http://frontend:3000/api/newsletter/article-published` | `x-webhook-secret` = `NEWSLETTER_WEBHOOK_SECRET` | Entry → Publish                                                 |
 
+### Déploiement automatique
+
+Deux workflows GitHub Actions :
+
+| Workflow                       | Déclencheur                            | Rôle                                                    |
+| ------------------------------ | -------------------------------------- | ------------------------------------------------------- |
+| `.github/workflows/ci.yml`     | chaque pull request, push sur dev/main | formatage, lint, types, build de Strapi                 |
+| `.github/workflows/deploy.yml` | push sur `main` (ou bouton **Run**)    | se connecte au VPS en SSH, qui lance `docker/deploy.sh` |
+
+`docker/deploy.sh` aligne le dépôt sur `origin/main` (`git reset --hard`), relance
+`dcp up -d --build` et attend que les services soient en bonne santé : le workflow échoue si le
+site ne démarre pas. Le site est indisponible 1 à 3 min pendant son build. Le contenu saisi dans
+Strapi ne passe pas par là (webhooks).
+
+Le **premier déploiement se fait à la main** (section ci-dessus) : `.env.production`, le compte
+admin, les tokens et les proxy hosts ne s'automatisent pas. Le dépôt doit être cloné par
+l'utilisateur qui déploie (ici `deploy`, membre du groupe `docker`), dans
+`/home/deploy/celtic-edge-website`.
+
+**1. Le VPS lit le dépôt** (dépôt privé : clé de déploiement en lecture seule), en tant que `deploy` :
+
+```bash
+ssh-keygen -t ed25519 -N "" -C "vps-read-celtic-edge-website" -f ~/.ssh/github_celtic_edge
+cat >> ~/.ssh/config <<'EOF'
+Host github-celtic-edge
+  HostName github.com
+  User git
+  IdentityFile ~/.ssh/github_celtic_edge
+  IdentitiesOnly yes
+EOF
+cat ~/.ssh/github_celtic_edge.pub   # GitHub → dépôt → Settings → Deploy keys → Add (sans « write access »)
+git clone git@github-celtic-edge:celtic-edge-production/website.git ~/celtic-edge-website
+```
+
+**2. GitHub se connecte au VPS** avec une clé qui ne peut **que** lancer le script de déploiement :
+
+```bash
+# Sur le PC : nouvelle paire de clés, sans phrase de passe (GitHub l'utilise seul)
+ssh-keygen -t ed25519 -N "" -C "github-actions-celtic-edge-website" -f deploy_celtic_edge
+```
+
+Sur le VPS, ajouter une ligne à `/home/deploy/.ssh/authorized_keys` (contenu de
+`deploy_celtic_edge.pub` après les options) :
+
+```text
+command="sh /home/deploy/celtic-edge-website/docker/deploy.sh",restrict ssh-ed25519 AAAA… github-actions-celtic-edge-website
+```
+
+`command=` impose la commande, quoi que demande le client ; `restrict` coupe redirections de
+ports, agent et terminal. Une clé volée ne peut donc que redéployer `main`.
+
+**3. Empreinte du VPS**, lue directement sur le serveur (ligne `known_hosts`) :
+
+```bash
+printf '%s %s\n' "<IP_DU_VPS>" "$(cut -d' ' -f1,2 /etc/ssh/ssh_host_ed25519_key.pub)"
+```
+
+**4. Secrets GitHub** : dépôt → Settings → Environments → **production** → Deployment branches :
+`main` uniquement, puis ces secrets d'environnement :
+
+| Secret               | Valeur                                              |
+| -------------------- | --------------------------------------------------- |
+| `DEPLOY_SSH_KEY`     | contenu de `deploy_celtic_edge` (la clé **privée**) |
+| `DEPLOY_KNOWN_HOSTS` | la ligne de l'étape 3                               |
+| `DEPLOY_HOST`        | IP du VPS                                           |
+| `DEPLOY_USER`        | `deploy`                                            |
+
+Supprimer ensuite `deploy_celtic_edge` du PC (GitHub en a la seule copie utile ; en cas de
+perte, en générer une autre). Tester avec Actions → **Deploy** → **Run workflow**.
+
 ### Exploitation
 
 | Besoin                    | Commande                                                                                                          |
 | ------------------------- | ----------------------------------------------------------------------------------------------------------------- |
 | État / logs               | `dcp ps` · `dcp logs -f strapi`                                                                                   |
-| Mettre à jour le code     | `git pull && dcp up -d --build` (site indisponible 1 à 3 min pendant son build)                                   |
+| Mettre à jour le code     | automatique au push sur `main` ; à la main : `sh docker/deploy.sh` (site indisponible 1 à 3 min)                  |
 | Reconstruire le site seul | `dcp restart frontend`                                                                                            |
 | Régénérer les tokens      | `dcp run --rm strapi node scripts/create-api-tokens.js --regenerate` puis `dcp up -d`                             |
 | Sauvegarder la base       | `dcp exec -T postgres pg_dump -U strapi strapi \| gzip > strapi-$(date +%F).sql.gz`                               |
