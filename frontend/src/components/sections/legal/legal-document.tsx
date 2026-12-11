@@ -2,8 +2,6 @@ import { getFormatter, getTranslations } from "next-intl/server";
 import { LineDivider } from "@/components/brand/ornaments";
 import { Container } from "@/components/shared/container";
 import { MarkdownContent } from "@/components/shared/markdown";
-import { Panel } from "@/components/shared/panel";
-import { siteConfig } from "@/config/site";
 import type { LegalDocument as LegalDocumentData } from "@/content";
 import { LegalToc } from "./legal-toc";
 
@@ -51,19 +49,6 @@ export async function LegalDocument({ document }: { document: LegalDocumentData 
               </div>
             ))}
           </div>
-
-          <Panel chamfer={8} className="mt-14 p-5">
-            <p className="mb-2 eyebrow tracking-[0.2em] text-copper">{t("contact")}</p>
-            <p className="text-xs leading-relaxed text-mist">
-              {t("contactText")}{" "}
-              <a
-                href={`mailto:${siteConfig.emails.general}`}
-                className="text-teal transition-colors hover:text-teal-light"
-              >
-                {siteConfig.emails.general}
-              </a>
-            </p>
-          </Panel>
         </div>
       </div>
     </Container>

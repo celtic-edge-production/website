@@ -14,7 +14,7 @@ export async function NameStory() {
   const t = await getTranslations("StudioPage.story");
 
   return (
-    <Container as="section" className="py-20 md:py-28">
+    <Container as="section" className="py-16 md:py-20">
       <div className="grid items-center gap-12 lg:grid-cols-2 lg:gap-20">
         <Reveal>
           <SectionHeading title={t("title")} />

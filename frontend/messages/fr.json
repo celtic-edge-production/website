@@ -81,7 +81,7 @@
     "partners": "Partenaires & Collaborateurs",
     "hero": {
       "title": "Du plateau<br></br><accent>à l'écran</accent>.",
-      "description": "Celtic Edge est un studio rennais qui crée ses propres jeux et donne une vie numérique aux jeux de société. Chaque projet est façonné avec soin.",
+      "description": "Celtic Edge est un studio rennais qui crée ses propres jeux et donne une vie numérique aux jeux de société. Chaque projet est développé avec soin.",
       "primaryCta": "Proposer un jeu",
       "secondaryCta": "Voir {title}",
       "allCreations": "Voir nos créations",
@@ -89,13 +89,13 @@
     },
     "about": {
       "title": "Qui sommes-nous ?",
-      "paragraph1": "Celtic Edge est un studio de jeu vidéo indépendant basé à Rennes. Nous créons nos propres jeux et nous adaptons des jeux de société en version numérique, en travaillant avec leurs auteurs et leurs éditeurs.",
-      "paragraph2": "Nous sommes trois associés, unis par le goût du détail et l'envie de faire des jeux qui durent.",
+      "paragraph1": "Nous sommes trois associés installés à Rennes, et avant tout trois amis. Tout a commencé par un projet de fin d'études, avec une idée simple : numériser des jeux de société pour pouvoir y jouer avec n'importe qui, où qu'il soit.",
+      "paragraph2": "Aujourd'hui, nous développons nos propres jeux et nous adaptons ceux des autres, en collaboration avec leurs auteurs et leurs éditeurs.",
       "cta": "En savoir plus"
     },
     "submit": {
-      "title": "Suggérez votre projet",
-      "description": "Vous êtes auteur, concepteur indépendant ou éditeur ? Présentez-nous votre projet de jeu vidéo, ou votre jeu de société à numériser. Nous étudions les projets qui correspondent à notre activité.",
+      "title": "Votre jeu mérite d'être joué",
+      "description": "Il est encore dans vos carnets, ou déjà sur la table ? Montrez-le-nous, et voyons s'il peut passer à l'écran.",
       "cta": "Soumettre mon projet",
       "faqCta": "Voir la FAQ"
     },
@@ -116,9 +116,9 @@
   },
   "GamesPage": {
     "metaTitle": "Nos créations",
-    "metaDescription": "Les jeux de Celtic Edge : des projets façonnés avec soin, conçus pour marquer.",
+    "metaDescription": "Les jeux de Celtic Edge : nos propres jeux et nos adaptations de jeux de société, sortis ou en cours de développement.",
     "title": "Nos créations",
-    "description": "Des projets façonnés avec soin, conçus pour marquer. Chaque titre naît d'une intention précise.",
+    "description": "Nos propres jeux et nos adaptations de jeux de société, sortis ou en cours de développement.",
     "upcoming": "{count, plural, one {Un autre projet est en préparation.} other {# autres projets sont en préparation.}}",
     "upcomingCta": "Être prévenu de leur annonce"
   },
@@ -177,10 +177,10 @@
   },
   "StudioPage": {
     "metaTitle": "Le studio",
-    "metaDescription": "Celtic Edge, studio indépendant fondé sur l'exigence du détail : notre histoire, nos valeurs et l'équipe.",
+    "metaDescription": "Celtic Edge, un studio indépendant rennais né d'un projet entre amis : notre histoire, nos valeurs et l'équipe.",
     "banner": {
       "title": "Celtic Edge",
-      "description": "Un studio indépendant fondé sur le goût du détail et du travail bien fait."
+      "description": "Un studio indépendant rennais, né d'un projet entre amis."
     },
     "story": {
       "title": "Notre histoire",
@@ -193,27 +193,26 @@
       "title": "Nos valeurs",
       "items": {
         "craft": {
-          "title": "L'artisanat avant tout",
-          "description": "Chaque pixel, chaque ligne de code, chaque note de musique est travaillé avec intention."
+          "title": "Le travail bien fait",
+          "description": "Nous testons, nous corrigeons et nous recommençons jusqu'à ce que le jeu soit agréable à jouer."
         },
-        "independence": {
-          "title": "L'indépendance dans nos choix",
-          "description": "Nous gardons la maîtrise de nos choix de création, y compris quand nous travaillons avec des auteurs et des éditeurs partenaires. Cette liberté est notre responsabilité."
+        "respect": {
+          "title": "Le respect des auteurs",
+          "description": "Quand nous adaptons un jeu, nous restons fidèles à ce qui fait son identité, et nous associons son auteur aux décisions."
         },
-        "curiosity": {
-          "title": "La curiosité comme moteur",
-          "description": "Nous explorons des mécaniques inusuelles, des univers singuliers, des formats qui n'ont pas encore trouvé leur forme définitive. Le connu ne nous suffit pas."
+        "creativity": {
+          "title": "La créativité comme moteur",
+          "description": "Nous aimons les idées qui sortent de l'ordinaire, et nous les essayons pour voir ce qu'elles donnent une fois en jeu."
         }
       }
     },
     "team": {
-      "title": "L'équipe",
-      "description": "Des profils complémentaires réunis par la même exigence du détail et l'envie de créer des expériences singulières."
+      "title": "L'équipe"
     },
     "join": {
       "title": "Nous rejoindre",
-      "description": "Celtic Edge n'a pas encore de postes ouverts, mais nous sommes toujours attentifs aux profils singuliers. Si vous partagez notre vision, écrivez-nous.",
-      "note": "Développeurs, artistes, compositeurs, game designers — présentez-vous, montrez votre travail. Pas besoin d'une candidature formelle : une conversation suffit.",
+      "description": "Nous n'avons pas de poste ouvert pour le moment, mais nous sommes toujours curieux de rencontrer des gens qui font des jeux.",
+      "note": "Développeurs, artistes, compositeurs ou game designers : écrivez-nous et montrez-nous votre travail. Pas besoin d'une candidature formelle.",
       "cta": "Prendre contact",
       "secondaryCta": "Suivre notre actualité"
     }
@@ -255,7 +254,7 @@
     "metaDescription": "Auteur, concepteur indépendant ou éditeur ? Présentez votre projet de jeu à Celtic Edge.",
     "banner": {
       "title": "Soumettre un projet",
-      "description": "Des projets façonnés avec soin, pour des partenaires qui partagent nos exigences."
+      "description": "Des projets développés avec soin, pour des partenaires qui partagent nos exigences."
     },
     "intro": {
       "title": "Partagez votre vision",
@@ -342,7 +341,7 @@
     "metaDescription": "Une question, une collaboration, une demande presse ? Contactez le studio Celtic Edge.",
     "banner": {
       "title": "Contact",
-      "description": "Une question, une collaboration, une demande presse ? Nous sommes attentifs à chaque message."
+      "description": "Une question, une collaboration, une demande presse ? Écrivez-nous."
     },
     "form": {
       "name": "Nom",
@@ -386,9 +385,7 @@
   },
   "LegalPage": {
     "toc": "Sommaire",
-    "updated": "Mis à jour",
-    "contact": "Contact",
-    "contactText": "Pour toute question, contactez-nous à"
+    "updated": "Mis à jour"
   },
   "Status": {
     "system": "Celtic Edge · État système",
@@ -407,7 +404,7 @@
       "eyebrow": "Chemin introuvable",
       "title": "La piste se perd dans la brume",
       "description": "La page recherchée n'existe plus, a été déplacée ou n'a peut-être jamais quitté la forge.",
-      "detail": "Revenez vers un terrain connu ou explorez les créations actuellement façonnées par le studio."
+      "detail": "Revenez vers un terrain connu ou explorez les créations actuellement développées par le studio."
     },
     "server-error": {
       "eyebrow": "Incident technique",

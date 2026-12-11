@@ -5,7 +5,7 @@ import { Reveal } from "@/components/shared/reveal";
 import { SectionHeading } from "@/components/shared/section-heading";
 
 /** Valeurs du studio, rappelées en version courte (titres seuls) à côté de la présentation. */
-const values = ["craft", "independence", "curiosity"] as const;
+const values = ["craft", "respect", "creativity"] as const;
 
 export async function AboutSection() {
   const [t, tValues] = await Promise.all([

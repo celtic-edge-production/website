@@ -17,7 +17,7 @@ export async function GameOverview({ game }: { game: Game }) {
   const trailer = game.trailer;
 
   return (
-    <section className="py-20 md:py-24">
+    <section className="py-16 md:py-20">
       <Reveal className="grid gap-12 lg:grid-cols-2 lg:gap-20">
         {/* Pas de titre : le nom du jeu est déjà affiché en grand dans le hero juste au-dessus */}
         <div className="self-center">

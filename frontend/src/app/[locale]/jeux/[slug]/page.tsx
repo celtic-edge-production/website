@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getTranslations } from "next-intl/server";
-import { SectionRule } from "@/components/brand/ornaments";
 import { FeatureGrid } from "@/components/sections/game/feature-grid";
 import { GameDetails } from "@/components/sections/game/game-details";
 import { GameHero } from "@/components/sections/game/game-hero";
@@ -77,43 +76,49 @@ export default async function GamePage({ params }: Props) {
 
       <Container>
         <GameOverview game={game} />
+      </Container>
 
-        {game.gallery.length > 0 && (
-          <>
-            <SectionRule />
-            <section className="py-20 md:py-24">
-              <Reveal className="mb-12">
-                <SectionHeading title={t("gallery.title")} />
-              </Reveal>
-              <Gallery
-                items={game.gallery}
-                labels={{
-                  open: t("gallery.open"),
-                  close: t("gallery.close"),
-                  viewer: t("gallery.viewer"),
-                  video: t("gallery.video"),
-                }}
-              />
-            </section>
-          </>
-        )}
+      {game.gallery.length > 0 && (
+        <div className="bg-surface">
+          <Container as="section" className="py-16 md:py-20">
+            <Reveal className="mb-12">
+              <SectionHeading title={t("gallery.title")} />
+            </Reveal>
+            <Gallery
+              items={game.gallery}
+              labels={{
+                open: t("gallery.open"),
+                close: t("gallery.close"),
+                viewer: t("gallery.viewer"),
+                video: t("gallery.video"),
+              }}
+            />
+          </Container>
+        </div>
+      )}
 
-        <SectionRule />
+      <Container>
         <FeatureGrid title={t("features.title")} features={game.features} />
+      </Container>
 
-        {game.storeLinks.length > 0 && (
-          <>
-            <SectionRule />
+      {game.storeLinks.length > 0 && (
+        <div className="bg-surface">
+          <Container>
             <StoreLinks links={game.storeLinks} />
-          </>
-        )}
+          </Container>
+        </div>
+      )}
 
-        {game.gamefoundUrl && <GamefoundCallout url={game.gamefoundUrl} />}
+      <Container>
+        {game.gamefoundUrl && (
+          <div className="pt-16 md:pt-20">
+            <GamefoundCallout url={game.gamefoundUrl} />
+          </div>
+        )}
 
         {news.length > 0 && (
           <>
-            <SectionRule />
-            <section className="py-20 md:py-24">
+            <section className="py-16 md:py-20">
               <Reveal className="mb-12 flex flex-wrap items-end justify-between gap-5">
                 <SectionHeading title={t("news.title")} />
                 <ArrowLink href="/blog">{t("news.cta")}</ArrowLink>
@@ -129,7 +134,6 @@ export default async function GamePage({ params }: Props) {
           </>
         )}
 
-        <SectionRule />
         <GameDetails game={game} />
       </Container>
     </>

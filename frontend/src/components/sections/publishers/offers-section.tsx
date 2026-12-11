@@ -13,7 +13,7 @@ export async function OffersSection() {
   const t = await getTranslations("PublishersPage");
 
   return (
-    <Container as="section" className="py-20 md:py-28">
+    <Container as="section" className="py-16 md:py-20">
       <Reveal className="mb-6">
         <SectionHeading title={t("intro.title")} description={t("intro.description")} />
       </Reveal>

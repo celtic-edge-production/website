@@ -1,11 +1,9 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { SectionRule } from "@/components/brand/ornaments";
 import { JoinSection } from "@/components/sections/studio/join-section";
 import { NameStory } from "@/components/sections/studio/name-story";
 import { TeamSection } from "@/components/sections/studio/team-section";
 import { ValuesSection } from "@/components/sections/studio/values-section";
-import { Container } from "@/components/shared/container";
 import { PageBanner } from "@/components/shared/page-banner";
 import { getTeamMembers } from "@/content";
 import type { AppLocale } from "@/i18n/routing";
@@ -35,17 +33,8 @@ export default async function StudioPage({ params }: PageProps<"/[locale]/studio
     <>
       <PageBanner title={t("title")} description={t("description")} />
       <NameStory />
-      <Container>
-        <SectionRule />
-      </Container>
       <ValuesSection />
-      <Container>
-        <SectionRule />
-      </Container>
       <TeamSection members={team} />
-      <Container>
-        <SectionRule />
-      </Container>
       <JoinSection />
     </>
   );

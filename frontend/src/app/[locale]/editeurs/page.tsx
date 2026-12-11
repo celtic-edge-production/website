@@ -1,10 +1,8 @@
 import type { Metadata } from "next";
 import { getTranslations } from "next-intl/server";
-import { SectionRule } from "@/components/brand/ornaments";
 import { OffersSection } from "@/components/sections/publishers/offers-section";
 import { ProcessSection } from "@/components/sections/publishers/process-section";
 import { PublishersCta } from "@/components/sections/publishers/publishers-cta";
-import { Container } from "@/components/shared/container";
 import { PageBanner } from "@/components/shared/page-banner";
 import type { AppLocale } from "@/i18n/routing";
 import { buildPageMetadata } from "@/lib/seo";
@@ -29,9 +27,6 @@ export default async function PublishersPage() {
     <>
       <PageBanner title={t("title")} description={t("description")} />
       <OffersSection />
-      <Container>
-        <SectionRule />
-      </Container>
       <ProcessSection />
       <PublishersCta />
     </>

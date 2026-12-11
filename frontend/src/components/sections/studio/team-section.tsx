@@ -56,9 +56,9 @@ export async function TeamSection({ members }: { members: TeamMember[] }) {
   const t = await getTranslations("StudioPage.team");
 
   return (
-    <Container as="section" className="py-20 md:py-28">
+    <Container as="section" className="py-16 md:py-20">
       <Reveal className="mb-10">
-        <SectionHeading title={t("title")} description={t("description")} />
+        <SectionHeading title={t("title")} />
       </Reveal>
       <ul className="grid gap-x-6 gap-y-12 sm:grid-cols-2 lg:grid-cols-3">
         {members.map((member, i) => (

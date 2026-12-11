@@ -27,7 +27,7 @@ export async function GameDetails({ game }: { game: Game }) {
   ];
 
   return (
-    <section className="py-20 md:py-24">
+    <section className="py-16 md:py-20">
       <div className="grid gap-12 lg:grid-cols-2 lg:gap-20">
         <Reveal>
           <SectionHeading title={t("title")} />

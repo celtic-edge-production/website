@@ -8,7 +8,7 @@ export async function JoinSection() {
   const t = await getTranslations("StudioPage.join");
 
   return (
-    <section className="relative overflow-hidden py-24 md:py-32">
+    <section className="relative overflow-hidden py-20 md:py-24">
       <div
         aria-hidden="true"
         className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_55%_70%_at_50%_50%,rgb(184_112_63/0.055)_0%,transparent_100%)]"

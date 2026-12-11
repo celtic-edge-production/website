@@ -10,7 +10,7 @@ export function FeatureGrid({
   features: { title: string; description: string }[];
 }) {
   return (
-    <section className="py-20 md:py-24">
+    <section className="py-16 md:py-20">
       <Reveal className="mb-10">
         <SectionHeading title={title} />
       </Reveal>
