@@ -1,0 +1,37 @@
+# Vérifications de chaque pull request (et de chaque push sur dev et main) : formatage, lint,
+# types et build de Strapi. Le build du site n'est pas fait ici : il lit le contenu de Strapi
+# et a lieu au démarrage du conteneur en production.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [dev, main]
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v5
+
+      # Version de pnpm lue dans package.json (packageManager)
+      - uses: pnpm/action-setup@v4
+
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm format:check
+      - run: pnpm lint
+      - run: pnpm typecheck
+      - run: pnpm build:backend

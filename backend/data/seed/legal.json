@@ -1,0 +1,128 @@
+{
+  "legal-notice": {
+    "lastUpdated": "2026-11-26",
+    "fr": {
+      "title": "Mentions légales",
+      "description": "Informations légales obligatoires relatives à l'éditeur et à l'hébergement du site.",
+      "sections": [
+        {
+          "title": "1. Éditeur du site",
+          "content": "Le site celtic-edge.fr est édité par la société Celtic Edge Production, studio de jeu vidéo indépendant.\n\nForme juridique : société par actions simplifiée (SAS) au capital de 300 euros.\n\nSiège social : 12 Rue Jean-Louis Bertrand, 35000 Rennes, France.\n\nImmatriculation : RCS Rennes 131 288 391.\n\nDirecteur de la publication : Enzo Garnier, Président.\n\nContact : bonjour@celtic-edge.fr"
+        },
+        {
+          "title": "2. Hébergement",
+          "content": "Le site et ses données sont hébergés par OVH SAS, 2 rue Kellermann, 59100 Roubaix, France (téléphone : 1007, service client OVHcloud)."
+        },
+        {
+          "title": "3. Propriété intellectuelle",
+          "content": "L'ensemble des contenus présents sur ce site (textes, images, graphiques, logotypes, sons, logiciels) sont la propriété exclusive de Celtic Edge Production ou de ses partenaires, et sont protégés par les lois françaises et internationales relatives à la propriété intellectuelle.\n\nLes noms, marques et visuels des jeux de tiers présentés sur ce site, notamment les jeux de société dont Celtic Edge Production réalise une adaptation numérique, appartiennent à leurs titulaires respectifs.\n\nToute reproduction, représentation, modification, publication, adaptation de tout ou partie des éléments du site, quel que soit le moyen ou le procédé utilisé, est interdite, sauf autorisation écrite préalable de Celtic Edge Production."
+        },
+        {
+          "title": "4. Limitation de responsabilité",
+          "content": "Celtic Edge Production ne peut être tenue responsable des dommages directs ou indirects causés au matériel de l'utilisateur lors de l'accès au site, résultant de l'utilisation d'un matériel ne répondant pas aux spécifications indiquées.\n\nCeltic Edge Production décline toute responsabilité pour les dommages résultant d'une interruption ou d'une indisponibilité du service, ainsi que pour le contenu des sites tiers vers lesquels le site peut renvoyer."
+        },
+        {
+          "title": "5. Droit applicable",
+          "content": "Les présentes mentions légales sont régies par le droit français. En cas de litige, les tribunaux français seront compétents."
+        }
+      ]
+    },
+    "en": {
+      "title": "Legal notice",
+      "description": "Mandatory legal information about the publisher and hosting of this website.",
+      "sections": [
+        {
+          "title": "1. Website publisher",
+          "content": "The celtic-edge.fr website is published by Celtic Edge Production, an independent video game studio.\n\nLegal form: simplified joint-stock company (SAS) with share capital of €300.\n\nRegistered office: 12 Rue Jean-Louis Bertrand, 35000 Rennes, France.\n\nRegistration: Rennes Trade and Companies Register (RCS) no. 131 288 391.\n\nPublication director: Enzo Garnier, President.\n\nContact: bonjour@celtic-edge.fr"
+        },
+        {
+          "title": "2. Hosting",
+          "content": "The website and its data are hosted by OVH SAS, 2 rue Kellermann, 59100 Roubaix, France (phone: 1007, OVHcloud customer service)."
+        },
+        {
+          "title": "3. Intellectual property",
+          "content": "All content on this website (text, images, graphics, logos, sounds, software) is the exclusive property of Celtic Edge Production or its partners, and is protected by French and international intellectual property laws.\n\nThe names, trademarks and artwork of third-party games shown on this website, including the board games that Celtic Edge Production adapts into digital versions, belong to their respective owners.\n\nAny reproduction, representation, modification, publication or adaptation of all or part of the website, by any means or process, is prohibited without the prior written consent of Celtic Edge Production."
+        },
+        {
+          "title": "4. Limitation of liability",
+          "content": "Celtic Edge Production cannot be held liable for any direct or indirect damage to the user's equipment when accessing the website, resulting from the use of equipment that does not meet the stated specifications.\n\nCeltic Edge Production accepts no liability for damage resulting from an interruption or unavailability of the service, or for the content of third-party websites that this website may link to."
+        },
+        {
+          "title": "5. Governing law",
+          "content": "This legal notice is governed by French law. In the event of a dispute, the French courts shall have jurisdiction."
+        }
+      ]
+    }
+  },
+  "privacy-policy": {
+    "lastUpdated": "2026-11-26",
+    "fr": {
+      "title": "Politique de confidentialité",
+      "description": "Comment Celtic Edge collecte, utilise et protège vos données personnelles.",
+      "sections": [
+        {
+          "title": "1. Responsable du traitement",
+          "content": "Le responsable du traitement de vos données est Celtic Edge Production, société par actions simplifiée dont le siège social est situé 12 Rue Jean-Louis Bertrand, 35000 Rennes (RCS Rennes 131 288 391).\n\nContact : bonjour@celtic-edge.fr"
+        },
+        {
+          "title": "2. Données collectées",
+          "content": "Dans le cadre de l'utilisation de nos services (newsletter, formulaire de contact, soumission de projet), nous collectons les données personnelles que vous nous communiquez volontairement : nom, adresse e-mail, nom de votre studio le cas échéant, langue, et tout autre élément fourni dans vos messages ou dans les documents joints à un dossier de projet (fichiers PDF, ZIP, images).\n\nNous ne collectons pas de données de navigation à des fins commerciales. Nous n'utilisons pas de cookies tiers à des fins publicitaires."
+        },
+        {
+          "title": "3. Utilisation des données et bases légales",
+          "content": "Les données collectées via nos formulaires sont utilisées exclusivement pour répondre à vos demandes, gérer notre newsletter, ou étudier votre dossier de collaboration.\n\nLes bases légales sont : votre consentement (inscription à la newsletter, envoi d'un dossier de projet) et notre intérêt légitime à répondre aux messages qui nous sont adressés (formulaire de contact).\n\nVos données ne sont jamais vendues, louées ou cédées à des tiers à des fins commerciales.\n\nLes e-mails (réponses aux formulaires, newsletter) sont envoyés via Mailjet, prestataire hébergé dans l'Union européenne, agissant comme sous-traitant. La newsletter nécessite une confirmation de votre adresse (double opt-in).\n\nLe site et les données collectées sont hébergés sur un serveur d'OVH SAS (2 rue Kellermann, 59100 Roubaix, France), qui agit comme sous-traitant d'hébergement."
+        },
+        {
+          "title": "4. Durée de conservation",
+          "content": "- **Formulaire de contact** : vos messages sont conservés 12 mois après notre dernier échange.\n- **Dossiers de projet** (y compris les pièces jointes) : conservés 12 mois, puis supprimés, sauf si une collaboration est engagée. Dans ce cas, ils sont conservés pendant la durée de la relation, puis selon les obligations légales applicables.\n- **Newsletter** : jusqu'à votre désinscription, ou pendant 3 ans sans interaction de votre part.\n\nLes abonnés à la newsletter peuvent se désabonner à tout moment via le lien présent dans chaque e-mail."
+        },
+        {
+          "title": "5. Vos droits",
+          "content": "Conformément au Règlement Général sur la Protection des Données (RGPD) et à la loi Informatique et Libertés, vous disposez des droits suivants :\n\n- **Droit d'accès** : obtenir une copie de vos données.\n- **Droit de rectification** : corriger des données inexactes.\n- **Droit à l'effacement** : demander la suppression de vos données.\n- **Droit d'opposition** : vous opposer au traitement de vos données.\n- **Droit à la limitation** : demander la suspension du traitement de vos données.\n- **Droit à la portabilité** : recevoir vos données dans un format structuré.\n- **Retrait du consentement** : à tout moment, sans remettre en cause les traitements déjà réalisés.\n\nPour exercer ces droits, contactez-nous à : bonjour@celtic-edge.fr"
+        },
+        {
+          "title": "6. Sécurité",
+          "content": "Celtic Edge met en œuvre les mesures techniques et organisationnelles appropriées pour protéger vos données contre tout accès non autorisé, altération ou destruction."
+        },
+        {
+          "title": "7. Contact et réclamation",
+          "content": "Pour toute question relative à la protection de vos données : bonjour@celtic-edge.fr\n\nEn cas de désaccord, vous avez le droit d'introduire une réclamation auprès de la CNIL (Commission Nationale de l'Informatique et des Libertés) : www.cnil.fr"
+        }
+      ]
+    },
+    "en": {
+      "title": "Privacy policy",
+      "description": "How Celtic Edge collects, uses and protects your personal data.",
+      "sections": [
+        {
+          "title": "1. Data controller",
+          "content": "The data controller is Celtic Edge Production, a simplified joint-stock company (SAS) whose registered office is at 12 Rue Jean-Louis Bertrand, 35000 Rennes, France (RCS Rennes 131 288 391).\n\nContact: bonjour@celtic-edge.fr"
+        },
+        {
+          "title": "2. Data we collect",
+          "content": "When you use our services (newsletter, contact form, project submission), we collect the personal data you voluntarily provide: name, email address, your studio name where applicable, language, and any other information included in your messages or in the documents attached to a project submission (PDF, ZIP or image files).\n\nWe do not collect browsing data for commercial purposes. We do not use third-party advertising cookies."
+        },
+        {
+          "title": "3. How we use your data and legal bases",
+          "content": "Data collected through our forms is used exclusively to answer your requests, manage our newsletter or review your collaboration submission.\n\nThe legal bases are your consent (newsletter subscription, sending a project submission) and our legitimate interest in answering the messages sent to us (contact form).\n\nYour data is never sold, rented or transferred to third parties for commercial purposes.\n\nEmails (form replies, newsletter) are sent through Mailjet, a provider hosted in the European Union acting as a data processor. The newsletter requires you to confirm your address (double opt-in).\n\nThe website and the data collected are hosted on a server operated by OVH SAS (2 rue Kellermann, 59100 Roubaix, France), which acts as a hosting data processor."
+        },
+        {
+          "title": "4. Retention period",
+          "content": "- **Contact form**: your messages are kept for 12 months after our last exchange.\n- **Project submissions** (including attachments): kept for 12 months, then deleted, unless a collaboration begins. In that case they are kept for the duration of the relationship, then as required by applicable law.\n- **Newsletter**: until you unsubscribe, or for 3 years without any interaction from you.\n\nNewsletter subscribers can unsubscribe at any time using the link in every email."
+        },
+        {
+          "title": "5. Your rights",
+          "content": "Under the General Data Protection Regulation (GDPR) and the French Data Protection Act, you have the following rights:\n\n- **Right of access**: obtain a copy of your data.\n- **Right to rectification**: correct inaccurate data.\n- **Right to erasure**: request the deletion of your data.\n- **Right to object**: object to the processing of your data.\n- **Right to restriction**: ask us to suspend the processing of your data.\n- **Right to data portability**: receive your data in a structured format.\n- **Withdrawal of consent**: at any time, without affecting processing already carried out.\n\nTo exercise these rights, contact us at: bonjour@celtic-edge.fr"
+        },
+        {
+          "title": "6. Security",
+          "content": "Celtic Edge implements appropriate technical and organisational measures to protect your data against unauthorised access, alteration or destruction."
+        },
+        {
+          "title": "7. Contact and complaints",
+          "content": "For any question about the protection of your data: bonjour@celtic-edge.fr\n\nIf you disagree, you have the right to lodge a complaint with the CNIL (the French data protection authority): www.cnil.fr"
+        }
+      ]
+    }
+  }
+}

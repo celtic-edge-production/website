@@ -1,0 +1,560 @@
+{
+  "Metadata": {
+    "title": "Celtic Edge",
+    "description": "Celtic Edge, studio de jeu vidéo indépendant à Rennes : jeux originaux, adaptations numériques de jeux de société et applications pour les éditeurs."
+  },
+  "Common": {
+    "discover": "Découvrir",
+    "readArticle": "Lire l'article",
+    "readingTime": "{minutes} min de lecture",
+    "skipToContent": "Aller au contenu"
+  },
+  "GameStatus": {
+    "dev": "En développement",
+    "soon": "Bientôt",
+    "released": "Disponible"
+  },
+  "ArticleCategory": {
+    "devlog": "Devlog",
+    "studio": "Studio",
+    "announcement": "Annonce",
+    "event": "Événement"
+  },
+  "Navigation": {
+    "home": "Celtic Edge — Accueil",
+    "mainNav": "Navigation principale",
+    "creations": "Nos créations",
+    "allCreations": "Toutes nos créations",
+    "studio": "Studio",
+    "about": "À propos",
+    "contact": "Contact",
+    "blog": "Blog",
+    "submitProject": "Soumettre un projet",
+    "toggleMenu": "Ouvrir ou fermer le menu",
+    "faq": "FAQ",
+    "allPosts": "Toutes les publications",
+    "legalNotice": "Mentions légales",
+    "privacy": "Politique de confidentialité",
+    "publishers": "Éditeurs"
+  },
+  "LocaleSwitcher": {
+    "label": "Langue",
+    "switchTo": "{locale, select, fr {Français} en {English} other {Autre}}"
+  },
+  "Footer": {
+    "tagline": "Explorer, jouer, créer.",
+    "newsletterTitle": "Rester informé",
+    "copyright": "© {year} Celtic Edge Production SAS. Tous droits réservés."
+  },
+  "Newsletter": {
+    "emailLabel": "Adresse e-mail",
+    "emailPlaceholder": "votre@email.com",
+    "subscribe": "S'abonner",
+    "success": "Presque fini : confirmez votre inscription grâce à l'e-mail que nous venons de vous envoyer.",
+    "legal": "En vous abonnant, vous acceptez de recevoir les actualités de Celtic Edge par e-mail. Désinscription possible à tout moment. <link>Politique de confidentialité</link>.",
+    "errors": {
+      "email": "Adresse e-mail invalide.",
+      "rateLimit": "Trop de tentatives. Réessayez dans quelques minutes.",
+      "server": "L'inscription n'a pas pu être enregistrée. Réessayez dans un instant."
+    }
+  },
+  "Forms": {
+    "name": "Votre nom",
+    "email": "Adresse e-mail",
+    "namePlaceholder": "Prénom Nom",
+    "selectPlaceholder": "— Sélectionner —",
+    "consent": "J'accepte que mes données soient traitées conformément à la <link>politique de confidentialité</link>.",
+    "consentSubmit": "J'accepte que Celtic Edge conserve et traite mes données dans le cadre de l'étude de ma demande, conformément à la <link>politique de confidentialité</link>.",
+    "errors": {
+      "name": "Votre nom est requis.",
+      "emailRequired": "Votre adresse e-mail est requise.",
+      "emailInvalid": "Adresse e-mail invalide.",
+      "consent": "Vous devez accepter la politique de confidentialité.",
+      "rateLimit": "Trop de tentatives. Réessayez dans quelques minutes.",
+      "server": "L'envoi a échoué. Réessayez dans un instant ou écrivez-nous directement.",
+      "nameLength": "Votre nom ne doit pas dépasser {max} caractères."
+    }
+  },
+  "HomePage": {
+    "metaTitle": "Celtic Edge — Studio de jeu vidéo indépendant",
+    "metaDescription": "Celtic Edge est un studio de jeu vidéo indépendant basé à Rennes : jeux originaux, adaptations numériques de jeux de société et applications pour les éditeurs.",
+    "partners": "Partenaires & Collaborateurs",
+    "hero": {
+      "title": "Du plateau<br></br><accent>à l'écran</accent>.",
+      "description": "Celtic Edge est un studio rennais qui crée ses propres jeux et donne une vie numérique aux jeux de société.",
+      "primaryCta": "Proposer un jeu",
+      "secondaryCta": "Voir {title}",
+      "allCreations": "Voir nos créations",
+      "publishersCta": "Pour les éditeurs"
+    },
+    "about": {
+      "title": "Qui sommes-nous ?",
+      "paragraph1": "Nous sommes trois associés installés à Rennes, et avant tout trois amis. Tout a commencé par un projet de fin d'études, avec une idée simple : numériser des jeux de société pour pouvoir y jouer avec n'importe qui, où qu'il soit.",
+      "paragraph2": "Aujourd'hui, nous développons nos propres jeux et nous adaptons ceux des autres, en collaboration avec leurs auteurs et leurs éditeurs.",
+      "cta": "En savoir plus"
+    },
+    "submit": {
+      "title": "Votre jeu mérite d'être joué",
+      "description": "Il est encore dans vos carnets, ou déjà sur la table ? Montrez-le-nous, et voyons s'il peut passer à l'écran.",
+      "cta": "Soumettre mon projet",
+      "faqCta": "Voir la FAQ"
+    },
+    "games": {
+      "title": "Découvrez nos créations",
+      "cta": "Voir toutes nos créations"
+    },
+    "blog": {
+      "title": "Dernières publications",
+      "description": "Suivez le développement de Celtic Edge : devlogs, annonces studio et événements.",
+      "cta": "Accéder au blog"
+    },
+    "publishers": {
+      "title": "Numérisez vos jeux",
+      "description": "Application compagnon, adaptation numérique, prototype : découvrez comment nous accompagnons les éditeurs de jeux de société.",
+      "cta": "Voir nos offres"
+    }
+  },
+  "GamesPage": {
+    "metaTitle": "Nos créations",
+    "metaDescription": "Les jeux de Celtic Edge : nos propres jeux et nos adaptations de jeux de société, sortis ou en cours de développement.",
+    "title": "Nos créations",
+    "description": "Nos propres jeux et nos adaptations de jeux de société, sortis ou en cours de développement.",
+    "upcoming": "{count, plural, one {Un autre projet est en préparation.} other {# autres projets sont en préparation.}}",
+    "upcomingCta": "Être prévenu de leur annonce"
+  },
+  "GamePage": {
+    "hero": {
+      "wishlist": "Wishlist",
+      "follow": "Suivre le projet"
+    },
+    "overview": {
+      "trailerTitle": "Bande-annonce de {title}",
+      "trailerSoon": "Bande-annonce à venir",
+      "trailerWatch": "Voir la bande-annonce"
+    },
+    "campaign": {
+      "label": "Campagne de financement",
+      "title": "Aussi en jeu de plateau",
+      "description": "La version numérique fait partie du financement du jeu de plateau, mené par son éditeur.",
+      "cta": "Voir sur {platform}",
+      "ctaOther": "Voir la campagne"
+    },
+    "stores": {
+      "title": "Disponible sur",
+      "description": "Retrouvez le jeu sur la plateforme de votre choix.",
+      "soon": "Bientôt disponible"
+    },
+    "features": {
+      "title": "Caractéristiques"
+    },
+    "gallery": {
+      "title": "Galerie",
+      "open": "Agrandir",
+      "close": "Fermer",
+      "viewer": "Galerie du jeu",
+      "video": "Vidéo"
+    },
+    "news": {
+      "title": "Actualités du projet",
+      "cta": "Voir tout"
+    },
+    "details": {
+      "title": "Infos techniques",
+      "platforms": "Plateformes",
+      "status": "Statut",
+      "releaseDate": "Date de sortie",
+      "languages": "Langues",
+      "developer": "Développeur",
+      "publisher": "Éditeur",
+      "pressTitle": "Kit presse",
+      "pressDescription": "Vous êtes journaliste ou créateur de contenu ? Téléchargez notre kit presse pour accéder aux visuels officiels, captures d'écran et informations clés sur le projet.",
+      "pressSoon": "Le kit presse complet sera disponible à l'approche de l'annonce officielle. Pour toute demande urgente, contactez-nous directement.",
+      "contactStudio": "Contacter le studio",
+      "downloadPressKit": "Télécharger le kit presse",
+      "releaseDateTba": "À confirmer",
+      "licenseNotice": "Adaptation numérique développée par Celtic Edge sous licence de l'éditeur du jeu de plateau."
+    }
+  },
+  "StudioPage": {
+    "metaTitle": "Le studio",
+    "metaDescription": "Celtic Edge, un studio indépendant rennais né d'un projet entre amis : notre histoire, nos valeurs et l'équipe.",
+    "banner": {
+      "title": "Celtic Edge",
+      "description": "Un studio indépendant rennais, né d'un projet entre amis."
+    },
+    "story": {
+      "title": "Notre histoire",
+      "origin": "Enzo aimait des jeux de société auxquels personne ne jouait dans son entourage, et trouver des partenaires de jeu relevait du défi. Et si on pouvait y jouer en ligne avec n'importe qui, ou contre des bots ? Il en a parlé à ses amis Jovan et Ethan. C'est devenu notre projet de fin d'études.",
+      "formerName": "À l'époque, nous nous appelions <em>OMGG</em>, pour <em>One More Good Game</em>. C'était court, un peu geek, avec un clin d'œil à « OMG » et au « GG » que les joueurs lâchent en fin de partie. Mais en deux ans de projet, les gens se trompaient souvent ou le retenaient mal, et il ne collait plus à notre identité. Il nous fallait un nom avec du caractère, et plus professionnel.",
+      "name": "Nous sommes devenus <em>Celtic Edge</em>, un nom qui nous ramène à nos racines. C'est sous ce nom que notre projet étudiant est devenu un studio, avec une envie : faire connaître des jeux au potentiel numérique, et permettre à chacun d'y jouer sans contraintes.",
+      "imageAlt": "Une partie de jeu de société en cours"
+    },
+    "values": {
+      "title": "Nos valeurs",
+      "items": {
+        "craft": {
+          "title": "Le travail bien fait",
+          "description": "Nous testons, nous corrigeons et nous recommençons jusqu'à ce que le jeu soit agréable à jouer."
+        },
+        "respect": {
+          "title": "Le respect des auteurs",
+          "description": "Quand nous adaptons un jeu, nous restons fidèles à ce qui fait son identité, et nous associons son auteur aux décisions."
+        },
+        "creativity": {
+          "title": "La créativité comme moteur",
+          "description": "Nous aimons les idées qui sortent de l'ordinaire, et nous les essayons pour voir ce qu'elles donnent une fois en jeu."
+        }
+      }
+    },
+    "team": {
+      "title": "L'équipe"
+    },
+    "join": {
+      "title": "Nous rejoindre",
+      "description": "Nous n'avons pas de poste ouvert pour le moment, mais nous sommes toujours curieux de rencontrer des gens qui font des jeux.",
+      "note": "Développeurs, artistes, compositeurs ou game designers : écrivez-nous et montrez-nous votre travail. Pas besoin d'une candidature formelle.",
+      "cta": "Prendre contact",
+      "secondaryCta": "Suivre notre actualité"
+    }
+  },
+  "BlogPage": {
+    "metaTitle": "Blog",
+    "metaDescription": "Devlogs, annonces studio, événements et réflexions sur la création de jeux indépendants.",
+    "title": "Blog",
+    "description": "Devlogs, annonces studio, événements et réflexions sur la création de jeux indépendants.",
+    "all": "Tous",
+    "empty": "Aucune publication dans cette catégorie",
+    "filter": "Filtrer par catégorie",
+    "project": "Projet",
+    "filterProject": "Filtrer les devlogs par projet"
+  },
+  "ArticlePage": {
+    "share": {
+      "label": "Partager l'article",
+      "shareOn": "Partager sur",
+      "copy": "Copier le lien",
+      "copied": "Lien copié"
+    },
+    "back": "Retour au blog",
+    "related": {
+      "title": "Articles similaires"
+    },
+    "linkedGame": {
+      "label": "Découvrir {title}",
+      "eyebrow": "Devlog lié · {title}",
+      "title": "Découvrez le jeu",
+      "description": "Retrouvez toutes les informations, les visuels et les prochaines actualités de {title} sur sa page dédiée.",
+      "campaignDescription": "La campagne du jeu de plateau, menée par son éditeur, inclut la version numérique.",
+      "cta": "Voir {title}",
+      "campaign": "Voir la campagne"
+    }
+  },
+  "SubmitPage": {
+    "metaTitle": "Soumettre un projet",
+    "metaDescription": "Auteur, concepteur indépendant ou éditeur ? Présentez votre projet de jeu à Celtic Edge.",
+    "banner": {
+      "title": "Soumettre un projet",
+      "description": "Un jeu vidéo à développer ou un jeu de société à numériser ? Racontez-nous."
+    },
+    "intro": {
+      "title": "Parlez-nous de votre projet",
+      "description": "Auteurs, créateurs indépendants et éditeurs : décrivez-nous votre projet, même s'il n'est pas terminé. Nous vous répondons sous 3 à 5 jours ouvrés.",
+      "faqLink": "Une question ? Voir la FAQ"
+    },
+    "form": {
+      "emailPlaceholder": "vous@studio.com",
+      "studio": "Nom du studio (optionnel)",
+      "studioPlaceholder": "Mon Studio",
+      "type": "Type de projet",
+      "types": {
+        "game": "Nouveau jeu",
+        "adaptation": "Adaptation d'un jeu de société",
+        "prototype": "Prototype",
+        "collaboration": "Collaboration",
+        "other": "Autre"
+      },
+      "description": "Description du projet",
+      "descriptionPlaceholder": "Décrivez votre projet : univers, mécanique principale, état d'avancement, ce que vous cherchez…",
+      "descriptionCounter": "{count} / {min} caractères minimum",
+      "link": "Lien de présentation (optionnel)",
+      "linkPlaceholder": "https://itch.io/mon-jeu ou pitch deck…",
+      "files": "Documents complémentaires (optionnel)",
+      "filesHint": "Glissez un fichier ici ou cliquez pour parcourir",
+      "submit": "Envoyer mon projet",
+      "errors": {
+        "type": "Veuillez sélectionner un type de projet.",
+        "description": "Décrivez votre projet.",
+        "descriptionLength": "Décrivez davantage votre projet (au moins {min} caractères).",
+        "link": "Lien invalide (adresse commençant par http:// ou https://).",
+        "fileCount": "{max} fichiers maximum.",
+        "fileSize": "Chaque fichier doit faire moins de {max} Mo.",
+        "fileType": "Formats acceptés : PDF, ZIP, PNG, JPG.",
+        "rights": "Vous devez confirmer que vous avez le droit de présenter ce projet."
+      },
+      "success": {
+        "title": "Projet reçu.",
+        "description": "Merci d'avoir partagé votre projet. Nous l'étudions et vous répondons sous 3 à 5 jours ouvrés.",
+        "back": "Retour à l'accueil",
+        "again": "Soumettre un autre projet"
+      },
+      "submitting": "Envoi en cours…",
+      "filesRules": "PDF, ZIP, PNG ou JPG — {max} fichiers maximum, {size} Mo chacun",
+      "disclaimer": "Envoyer un projet ne crée aucune obligation pour Celtic Edge et ne transfère aucun droit. Ne transmettez que des éléments que vous avez le droit de présenter, et évitez les informations confidentielles qui ne sont pas protégées.",
+      "rightsConfirm": "Je confirme avoir le droit de présenter ce projet et d'en partager le contenu."
+    },
+    "aside": {
+      "lookingFor": "Ce que nous cherchons",
+      "criteria": {
+        "identity": "Des jeux avec une identité bien à eux",
+        "intent": "Des règles ou des mécaniques déjà réfléchies",
+        "commitment": "Des auteurs qui ont envie de s'impliquer"
+      },
+      "process": "Le processus",
+      "steps": {
+        "submit": "Vous soumettez votre projet via ce formulaire.",
+        "review": "Nous l'étudions et vous répondons sous 3 à 5 jours ouvrés.",
+        "contact": "S'il nous intéresse, nous en discutons ensemble.",
+        "decide": "Nous décidons ensemble de la suite."
+      }
+    }
+  },
+  "Faq": {
+    "title": "Questions fréquentes",
+    "description": "Tout ce que vous devez savoir avant de soumettre votre projet. Si vous ne trouvez pas votre réponse ici, <link>écrivez-nous</link>.",
+    "all": "Tous",
+    "search": "Rechercher une question…",
+    "empty": "Aucune question ne correspond à votre recherche",
+    "reset": "Réinitialiser les filtres",
+    "filter": "Filtrer par catégorie",
+    "categories": {
+      "before": "Avant de soumettre",
+      "process": "Le processus",
+      "rights": "Droits et contrat"
+    },
+    "ctaTitle": "Vous ne trouvez pas votre réponse ?",
+    "ctaDescription": "Notre équipe répond généralement dans les 3 à 5 jours ouvrés.",
+    "cta": "Nous contacter"
+  },
+  "ContactPage": {
+    "metaTitle": "Contact",
+    "metaDescription": "Une question, une collaboration, une demande presse ? Contactez le studio Celtic Edge.",
+    "banner": {
+      "title": "Contact",
+      "description": "Une question, une collaboration, une demande presse ? Écrivez-nous."
+    },
+    "form": {
+      "name": "Nom",
+      "email": "E-mail",
+      "emailPlaceholder": "vous@exemple.com",
+      "subject": "Sujet",
+      "subjectPlaceholder": "— Sélectionner un sujet —",
+      "subjects": {
+        "general": "Question générale",
+        "publisher": "Éditeur / partenariat numérique",
+        "press": "Demande presse / média",
+        "collaboration": "Collaboration",
+        "recruitment": "Recrutement",
+        "other": "Autre"
+      },
+      "message": "Message",
+      "messagePlaceholder": "Votre message…",
+      "submit": "Envoyer le message",
+      "errors": {
+        "subject": "Veuillez sélectionner un sujet.",
+        "message": "Votre message est requis.",
+        "messageLength": "Votre message ne doit pas dépasser {max} caractères."
+      },
+      "success": {
+        "title": "Message envoyé.",
+        "description": "Merci de nous avoir contactés. Nous répondons généralement sous 3 à 5 jours ouvrés.",
+        "again": "Envoyer un autre message"
+      },
+      "submitting": "Envoi en cours…"
+    },
+    "aside": {
+      "details": "Coordonnées",
+      "emails": {
+        "general": "E-mail général",
+        "press": "Presse"
+      },
+      "socials": "Réseaux sociaux",
+      "pressNoteTitle": "Note presse",
+      "pressNote": "Pour toute demande de code presse, interview ou accès au kit presse, merci d'utiliser l'adresse presse ci-dessus ou de sélectionner le sujet « Demande presse » dans le formulaire."
+    }
+  },
+  "LegalPage": {
+    "toc": "Sommaire",
+    "updated": "Mis à jour"
+  },
+  "Status": {
+    "home": "Retour à l'accueil",
+    "contact": "Contacter le studio",
+    "games": "Explorer nos jeux",
+    "retry": "Réessayer",
+    "forbidden": {
+      "title": "Accès refusé",
+      "description": "Vous n'avez pas accès à cette page."
+    },
+    "not-found": {
+      "title": "Page introuvable",
+      "description": "Elle n'existe pas ou a été déplacée."
+    },
+    "server-error": {
+      "title": "Une erreur est survenue",
+      "description": "Réessayez dans quelques instants."
+    },
+    "maintenance": {
+      "title": "Site en maintenance",
+      "description": "Nous revenons très vite."
+    }
+  },
+  "GamePlatform": {
+    "pc": "PC",
+    "console": "Console",
+    "mobile": "Mobile"
+  },
+  "Emails": {
+    "common": {
+      "footer": "Celtic Edge Production · Studio de jeu vidéo indépendant"
+    },
+    "contactStudio": {
+      "subject": "[Contact · {topic}] {name}",
+      "title": "Nouveau message de contact",
+      "intro": "Un visiteur a écrit depuis le formulaire de contact. Répondez directement à cet e-mail pour lui répondre.",
+      "fields": {
+        "name": "Nom",
+        "email": "E-mail",
+        "topic": "Sujet",
+        "language": "Langue",
+        "message": "Message"
+      },
+      "eyebrow": "Contact"
+    },
+    "contactAck": {
+      "subject": "Nous avons bien reçu votre message",
+      "title": "Message bien reçu",
+      "body": "Merci de nous avoir écrit. Votre message (« {topic} ») est bien arrivé chez Celtic Edge. Nous répondons généralement sous 3 à 5 jours ouvrés.",
+      "signature": "L'équipe Celtic Edge",
+      "notice": "Vous recevez cet e-mail car votre adresse a été saisie dans le formulaire de contact de {site}. Si vous n'êtes pas à l'origine de ce message, ignorez simplement cet e-mail.",
+      "eyebrow": "Contact"
+    },
+    "submissionStudio": {
+      "subject": "[Projet soumis · {type}] {name}",
+      "title": "Nouveau projet soumis",
+      "intro": "Un projet vient d'être déposé. Il est enregistré dans Strapi avec ses pièces jointes. Répondez directement à cet e-mail pour écrire au porteur du projet.",
+      "fields": {
+        "name": "Nom",
+        "email": "E-mail",
+        "studio": "Studio",
+        "type": "Type",
+        "link": "Lien",
+        "attachments": "Pièces jointes",
+        "language": "Langue",
+        "description": "Description"
+      },
+      "none": "—",
+      "cta": "Ouvrir dans Strapi",
+      "eyebrow": "Projet soumis"
+    },
+    "submissionAck": {
+      "subject": "Votre projet a bien été reçu",
+      "title": "Projet bien reçu",
+      "body": "Merci d'avoir soumis votre projet (« {type} ») à Celtic Edge. Nous l'étudions et vous répondons sous 3 à 5 jours ouvrés.",
+      "signature": "L'équipe Celtic Edge",
+      "notice": "Vous recevez cet e-mail car votre adresse a été saisie dans le formulaire de soumission de projet de {site}. Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet e-mail.",
+      "eyebrow": "Collaboration"
+    },
+    "newsletterConfirm": {
+      "subject": "Confirmez votre inscription à la newsletter",
+      "title": "Encore une étape",
+      "body": "Pour recevoir la newsletter de Celtic Edge, confirmez votre adresse avec le bouton ci-dessous. Le lien est valable {hours} heures.",
+      "cta": "Confirmer mon inscription",
+      "fallback": "Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :",
+      "notice": "Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail : vous ne serez pas inscrit.",
+      "eyebrow": "Newsletter"
+    },
+    "articleAnnouncement": {
+      "subject": "Nouvel article : {title}",
+      "cta": "Lire l'article",
+      "notice": "Vous recevez cet e-mail car vous êtes abonné aux actualités de Celtic Edge.",
+      "unsubscribe": "Se désinscrire"
+    }
+  },
+  "NewsletterPage": {
+    "confirmed": {
+      "metaTitle": "Inscription confirmée",
+      "title": "Inscription confirmée",
+      "description": "Votre inscription est confirmée. Vous recevrez nos prochaines nouvelles directement dans votre boîte mail.",
+      "back": "Retour à l'accueil",
+      "panelTitle": "Bienvenue !"
+    },
+    "error": {
+      "metaTitle": "Lien invalide",
+      "title": "Ce lien ne fonctionne plus",
+      "description": "Le lien de confirmation est invalide ou a expiré (il est valable 48 heures), ou l'inscription n'a pas pu aboutir. Inscrivez-vous à nouveau pour recevoir un nouveau lien.",
+      "retry": "S'inscrire à nouveau"
+    }
+  },
+  "PublishersPage": {
+    "metaTitle": "Pour les éditeurs",
+    "metaDescription": "Application compagnon, adaptation numérique et prototype : Celtic Edge accompagne les éditeurs de jeux de société vers le numérique.",
+    "banner": {
+      "title": "Donnez une vie numérique à vos jeux",
+      "description": "Applications compagnons, adaptations numériques et prototypes pour les éditeurs de jeux de société."
+    },
+    "intro": {
+      "title": "Trois façons de numériser vos jeux",
+      "description": "Nous accompagnons les éditeurs qui veulent toucher de nouveaux joueurs, sans changer leur jeu physique."
+    },
+    "offers": {
+      "companion": {
+        "title": "Application compagnon",
+        "audience": "Pour les éditeurs qui veulent enrichir leurs boîtes",
+        "cta": "Demander une démo",
+        "description": "Une application unique pour tous vos jeux, que vos joueurs ouvrent depuis un QR code placé dans la boîte ou la notice.",
+        "points": {
+          "p1": "Compteur de points pour chaque jeu de votre catalogue",
+          "p2": "Règles consultables et assistant de questions-réponses fondé sur vos notices officielles (la notice reste la référence)",
+          "p3": "Peut être regroupée avec une application de jeux de plateau existante, dans une seule app"
+        }
+      },
+      "adaptation": {
+        "title": "Adaptation numérique",
+        "audience": "Pour les éditeurs qui veulent une version jouable",
+        "cta": "Parler d'une adaptation",
+        "description": "Une version numérique de vos jeux, fidèle aux règles, jouable sur mobile et sur ordinateur.",
+        "points": {
+          "p1": "Mise en place de l'application, puis ajout de jeux au fil du temps",
+          "p2": "Prestation par jeu supplémentaire, avec des tarifs convenus à l'avance",
+          "p3": "Validation de votre part à chaque étape"
+        }
+      },
+      "prototype": {
+        "title": "Prototype numérique",
+        "audience": "Pour les auteurs et les petites maisons indépendantes",
+        "cta": "Parler de votre prototype",
+        "description": "Un prototype jouable pour présenter votre jeu à des éditeurs, à des joueurs ou à un financement participatif.",
+        "points": {
+          "p1": "Une version jouable de votre jeu",
+          "p2": "Cadrage du projet et du budget avant de commencer",
+          "p3": "Les droits sur votre jeu ne sont pas transférés"
+        }
+      }
+    },
+    "process": {
+      "title": "Une collaboration en quatre étapes",
+      "steps": {
+        "s1": "Vous nous présentez votre jeu et vos objectifs.",
+        "s2": "Nous vérifions ensemble les droits numériques et le périmètre du projet.",
+        "s3": "Nous vous proposons un devis et un calendrier.",
+        "s4": "Nous développons avec votre validation à chaque étape."
+      }
+    },
+    "note": "Nous travaillons toujours dans le cadre d'un contrat écrit : les droits sur le jeu, la licence d'usage de l'application et la propriété de nos outils y sont définis avant le début du développement.",
+    "cta": {
+      "title": "Parlons de votre catalogue",
+      "description": "Voyons en 20 minutes ce que donnerait l'un de vos jeux en numérique.",
+      "button": "Contacter le studio"
+    }
+  }
+}

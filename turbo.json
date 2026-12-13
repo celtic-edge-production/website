@@ -1,0 +1,28 @@
+{
+  "$schema": "https://turborepo.com/schema.json",
+  "ui": "tui",
+  "globalEnv": ["NODE_ENV"],
+  "tasks": {
+    "build": {
+      "dependsOn": ["^build"],
+      "outputs": ["dist/**", "build/**"]
+    },
+    "lint": {},
+    "typecheck": {
+      "dependsOn": ["^typecheck"]
+    },
+    "dev": {
+      "cache": false,
+      "persistent": true
+    },
+    "frontend#build": {
+      "env": ["STRAPI_URL", "STRAPI_API_TOKEN", "NEXT_PUBLIC_*"],
+      "outputs": [".next/**", "!.next/cache/**"],
+      "cache": false
+    },
+    "format": {
+      "cache": false
+    },
+    "format:check": {}
+  }
+}

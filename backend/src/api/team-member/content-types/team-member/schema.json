@@ -1,0 +1,55 @@
+{
+  "kind": "collectionType",
+  "collectionName": "team_members",
+  "info": {
+    "singularName": "team-member",
+    "pluralName": "team-members",
+    "displayName": "Membre de l'équipe",
+    "description": "Personnes affichées sur la page Studio (ordre croissant de « sortOrder »)."
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": { "i18n": { "localized": true } },
+  "attributes": {
+    "firstName": {
+      "type": "string",
+      "required": true,
+      "pluginOptions": { "i18n": { "localized": false } }
+    },
+    "lastName": {
+      "type": "string",
+      "required": true,
+      "pluginOptions": { "i18n": { "localized": false } }
+    },
+    "photo": {
+      "type": "media",
+      "multiple": false,
+      "allowedTypes": ["images"],
+      "pluginOptions": { "i18n": { "localized": false } }
+    },
+    "role": {
+      "type": "string",
+      "required": true,
+      "maxLength": 80,
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "quote": {
+      "type": "text",
+      "maxLength": 400,
+      "pluginOptions": { "i18n": { "localized": true } }
+    },
+    "links": {
+      "type": "component",
+      "repeatable": true,
+      "component": "shared.social-link",
+      "pluginOptions": { "i18n": { "localized": false } }
+    },
+    "sortOrder": {
+      "type": "integer",
+      "default": 0,
+      "min": 0,
+      "pluginOptions": { "i18n": { "localized": false } }
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "collectionName": "components_legal_sections",
+  "info": {
+    "displayName": "Section",
+    "icon": "file",
+    "description": "Section d'une page légale (apparaît dans le sommaire)"
+  },
+  "options": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "required": true,
+      "maxLength": 120
+    },
+    "content": {
+      "type": "richtext",
+      "required": true
+    }
+  }
+}

@@ -1,0 +1,200 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+/*
+ * ─── Charte Celtic Edge ─────────────────────────────────────────────────────
+ * Palette de la maquette (Figma Make), exposée en tokens Tailwind (`bg-ink`, `text-teal`…)
+ * puis mappée sur les tokens sémantiques shadcn/ui (`bg-background`, `text-primary`…).
+ * Site en thème sombre unique.
+ */
+@theme {
+  --color-ink: #0d1314; /* fond principal */
+  --color-ink-deep: #0b1010; /* texte sur bouton plein */
+  --color-surface: #141c1d; /* cartes, bandeaux */
+  --color-parchment: #ede6d6; /* texte principal */
+  --color-mist: #9aa5a0; /* texte secondaire */
+  --color-teal: #4fa89a; /* accent principal */
+  --color-teal-light: #5bbcae; /* survol */
+  --color-copper: #b8703f; /* accent secondaire, bordures */
+
+  --font-display: var(--font-caesar), "Caesar Dressing", ui-serif, Georgia, serif;
+  --font-sans: var(--font-lato), "Lato", ui-sans-serif, system-ui, sans-serif;
+
+  --animate-fade-up: fade-up 0.8s ease both;
+  --animate-scroll-cue: scroll-cue 2s cubic-bezier(0.65, 0, 0.35, 1) infinite;
+
+  @keyframes fade-up {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes scroll-cue {
+    from {
+      transform: translateY(-100%);
+    }
+    to {
+      transform: translateY(100%);
+    }
+  }
+}
+
+:root {
+  color-scheme: dark;
+  --radius: 0;
+
+  --background: var(--color-ink);
+  --foreground: var(--color-parchment);
+  --card: var(--color-surface);
+  --card-foreground: var(--color-parchment);
+  --popover: var(--color-surface);
+  --popover-foreground: var(--color-parchment);
+  --primary: var(--color-teal);
+  --primary-foreground: var(--color-ink-deep);
+  --secondary: var(--color-surface);
+  --secondary-foreground: var(--color-parchment);
+  --muted: var(--color-surface);
+  --muted-foreground: var(--color-mist);
+  --accent: color-mix(in oklab, var(--color-teal) 8%, transparent);
+  --accent-foreground: var(--color-teal);
+  --destructive: var(--color-copper);
+  --border: color-mix(in oklab, var(--color-copper) 18%, transparent);
+  --input: color-mix(in oklab, var(--color-copper) 22%, transparent);
+  --ring: color-mix(in oklab, var(--color-teal) 60%, transparent);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --radius-sm: var(--radius);
+  --radius-md: var(--radius);
+  --radius-lg: var(--radius);
+  --radius-xl: var(--radius);
+}
+
+/*
+ * Angles biseautés de la charte : `chamfer-8` coupe le coin haut-gauche et bas-droit de 8px.
+ * Équivalent de l'utilitaire `cp(n)` de la maquette.
+ */
+@utility chamfer-* {
+  --chamfer: calc(--value(integer) * 1px);
+  /* Bords droits débordant de 1px : sinon le clip-path, non aligné sur les pixels, rogne la bordure */
+  --out: -1px;
+  --end: calc(100% + 1px);
+  clip-path: polygon(
+    calc(var(--chamfer) + 1px) var(--out),
+    var(--end) var(--out),
+    var(--end) calc(100% - var(--chamfer) - 1px),
+    calc(100% - var(--chamfer) - 1px) var(--end),
+    var(--out) var(--end),
+    var(--out) calc(var(--chamfer) + 1px)
+  );
+}
+
+/* Libellés en capitales espacées (Caesar Dressing) utilisés partout dans la charte */
+@utility eyebrow {
+  font-family: var(--font-display);
+  text-transform: uppercase;
+  letter-spacing: 0.2em;
+  font-size: 12px;
+}
+
+/* Séparateurs dégradés cuivre */
+@utility rule-copper {
+  background: linear-gradient(
+    90deg,
+    transparent,
+    color-mix(in oklab, var(--color-copper) 25%, transparent) 30%,
+    color-mix(in oklab, var(--color-copper) 25%, transparent) 70%,
+    transparent
+  );
+}
+
+@layer base {
+  * {
+    @apply border-border outline-ring/50;
+  }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 5rem;
+  }
+
+  body {
+    @apply bg-ink font-sans text-parchment antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    background: color-mix(in oklab, var(--color-teal) 35%, transparent);
+  }
+
+  ::-webkit-scrollbar {
+    width: 4px;
+  }
+  ::-webkit-scrollbar-track {
+    background: var(--color-ink);
+  }
+  ::-webkit-scrollbar-thumb {
+    background: color-mix(in oklab, var(--color-teal) 25%, transparent);
+  }
+  ::-webkit-scrollbar-thumb:hover {
+    background: color-mix(in oklab, var(--color-teal) 50%, transparent);
+  }
+}
+
+/*
+ * Apparition au scroll (<Reveal>). Le contenu n'est masqué QUE si JavaScript est actif :
+ * sans JS (robots, navigateurs restreints), tout reste visible.
+ */
+@media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+  [data-reveal]:not([data-revealed]) {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+}
+
+[data-reveal] {
+  transition:
+    opacity 0.6s ease var(--reveal-delay, 0s),
+    transform 0.6s ease var(--reveal-delay, 0s);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Visionneuse ouverte (<dialog> modal) : la page derrière ne défile plus */
+html:has(dialog[open]:modal) {
+  overflow: hidden;
+}
