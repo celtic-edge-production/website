@@ -155,13 +155,27 @@ de `SITE_DOMAIN` évite que le site soit indexé trop tôt.
 
 ### Webhooks Strapi
 
-Dans l'admin Strapi → **Settings → Webhooks**, avec les adresses **internes** (réseau Docker) et
-les secrets de `.env.production` :
+Dans l'admin Strapi → **Settings → Webhooks**, avec les adresses **publiques** du site et les
+secrets de `.env.production` :
 
-| Nom          | URL                                                     | Header                                           | Événements                                                      |
-| ------------ | ------------------------------------------------------- | ------------------------------------------------ | --------------------------------------------------------------- |
-| Revalidation | `http://frontend:3000/api/revalidate`                   | `x-revalidate-secret` = `REVALIDATE_SECRET`      | voir [strapi.md](./strapi.md#webhook-de-revalidation-optionnel) |
-| Annonce      | `http://frontend:3000/api/newsletter/article-published` | `x-webhook-secret` = `NEWSLETTER_WEBHOOK_SECRET` | Entry → Publish                                                 |
+| Nom          | URL                                                      | Header                                           | Événements                                                      |
+| ------------ | -------------------------------------------------------- | ------------------------------------------------ | --------------------------------------------------------------- |
+| Revalidation | `https://<SITE_DOMAIN>/api/revalidate`                   | `x-revalidate-secret` = `REVALIDATE_SECRET`      | voir [strapi.md](./strapi.md#webhook-de-revalidation-optionnel) |
+| Annonce      | `https://<SITE_DOMAIN>/api/newsletter/article-published` | `x-webhook-secret` = `NEWSLETTER_WEBHOOK_SECRET` | Entry → Publish                                                 |
+
+Pas d'adresse Docker interne (`http://frontend:3000`) : en production, Strapi refuse toute URL qui
+ne résout pas vers une adresse publique (« Url is not supported because it isn't reachable over
+the public internet »), sans réglage pour le contourner.
+
+**Avant le lancement**, si `SITE_DOMAIN` est protégé par une Access List de NPM, ajouter à chaque
+webhook un header `Authorization` = `Basic <base64 de identifiant:mot de passe>`, sinon NPM répond 401. Le calculer sans laisser le mot de passe dans l'historique du shell :
+
+```bash
+read -rp "identifiant : " u; read -rsp "mot de passe : " p; echo
+printf '%s' "$u:$p" | base64 -w0; echo; unset u p
+```
+
+Retirer ce header quand l'Access List est supprimée.
 
 ### Déploiement automatique
 
