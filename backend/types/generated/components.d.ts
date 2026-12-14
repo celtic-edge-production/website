@@ -134,7 +134,17 @@ export interface SharedSocialLink extends Struct.ComponentSchema {
   };
   attributes: {
     platform: Schema.Attribute.Enumeration<
-      ['portfolio', 'linkedin', 'instagram', 'facebook', 'x', 'bluesky', 'tiktok', 'reddit']
+      [
+        'portfolio',
+        'linkedin',
+        'instagram',
+        'facebook',
+        'x',
+        'bluesky',
+        'tiktok',
+        'reddit',
+        'github',
+      ]
     > &
       Schema.Attribute.Required &
       Schema.Attribute.DefaultTo<'portfolio'>;

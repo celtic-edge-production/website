@@ -75,7 +75,7 @@ renseignée) et alimente le filtre « Projet » du blog.
 
 **Membre de l'équipe** : `firstName`, `lastName`, `photo` (optionnelle — initiales sinon),
 `role`, `quote` (description / citation), `links` (composant répétable `shared.social-link` :
-portfolio, LinkedIn, Instagram, Facebook, X, Bluesky, TikTok, Reddit — optionnels), `sortOrder`.
+portfolio, LinkedIn, Instagram, Facebook, X, Bluesky, TikTok, Reddit, GitHub — optionnels), `sortOrder`.
 
 **Question FAQ** (page « Soumettre un projet ») : `question`, `answer` (**Markdown**), `category`
 (`before` = « Avant de soumettre », `process` = « Le processus », `rights` = « Droits et contrat »),
