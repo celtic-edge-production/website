@@ -49,7 +49,7 @@ export default async function SubmitPage({ params }: PageProps<"/[locale]/soumet
       )}
       <PageBanner title={t("banner.title")} description={t("banner.description")} />
 
-      <Container as="section" className="py-20">
+      <Container as="section" id="projet" className="py-20">
         <Reveal className="mb-14 max-w-2xl">
           <SectionHeading title={t("intro.title")} />
           <p className="mt-5 mb-2 text-base leading-relaxed text-mist">{t("intro.description")}</p>

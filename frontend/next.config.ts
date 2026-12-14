@@ -51,6 +51,8 @@ const nextConfig: NextConfig = {
   },
 
   images: {
+    // 90 : pour les portraits de l'équipe, petits à l'écran, où la compression se voit
+    qualities: [75, 90],
     remotePatterns: [
       {
         protocol: strapiUrl.protocol.replace(":", "") as "http" | "https",

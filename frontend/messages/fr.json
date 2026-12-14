@@ -414,9 +414,6 @@
     "mobile": "Mobile"
   },
   "Emails": {
-    "common": {
-      "footer": "Celtic Edge Production · Studio de jeu vidéo indépendant"
-    },
     "contactStudio": {
       "subject": "[Contact · {topic}] {name}",
       "title": "Nouveau message de contact",
@@ -427,16 +424,14 @@
         "topic": "Sujet",
         "language": "Langue",
         "message": "Message"
-      },
-      "eyebrow": "Contact"
+      }
     },
     "contactAck": {
       "subject": "Nous avons bien reçu votre message",
-      "title": "Message bien reçu",
-      "body": "Merci de nous avoir écrit. Votre message (« {topic} ») est bien arrivé chez Celtic Edge. Nous répondons généralement sous 3 à 5 jours ouvrés.",
+      "title": "Merci, nous avons bien reçu votre message",
+      "body": "Nous vous répondons généralement sous 3 à 5 jours ouvrés. Si vous voulez ajouter quelque chose, répondez simplement à cet e-mail.",
       "signature": "L'équipe Celtic Edge",
-      "notice": "Vous recevez cet e-mail car votre adresse a été saisie dans le formulaire de contact de {site}. Si vous n'êtes pas à l'origine de ce message, ignorez simplement cet e-mail.",
-      "eyebrow": "Contact"
+      "notice": "Vous recevez cet e-mail car votre adresse a été saisie dans le formulaire de contact de {site}. Si vous n'êtes pas à l'origine de ce message, ignorez simplement cet e-mail."
     },
     "submissionStudio": {
       "subject": "[Projet soumis · {type}] {name}",
@@ -453,16 +448,14 @@
         "description": "Description"
       },
       "none": "—",
-      "cta": "Ouvrir dans Strapi",
-      "eyebrow": "Projet soumis"
+      "cta": "Ouvrir dans Strapi"
     },
     "submissionAck": {
       "subject": "Votre projet a bien été reçu",
-      "title": "Projet bien reçu",
-      "body": "Merci d'avoir soumis votre projet (« {type} ») à Celtic Edge. Nous l'étudions et vous répondons sous 3 à 5 jours ouvrés.",
+      "title": "Merci, nous avons bien reçu votre projet",
+      "body": "Nous l'étudions et vous répondons sous 3 à 5 jours ouvrés. Si vous voulez ajouter quelque chose, répondez simplement à cet e-mail.",
       "signature": "L'équipe Celtic Edge",
-      "notice": "Vous recevez cet e-mail car votre adresse a été saisie dans le formulaire de soumission de projet de {site}. Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet e-mail.",
-      "eyebrow": "Collaboration"
+      "notice": "Vous recevez cet e-mail car votre adresse a été saisie dans le formulaire de soumission de projet de {site}. Si vous n'êtes pas à l'origine de cette demande, ignorez simplement cet e-mail."
     },
     "newsletterConfirm": {
       "subject": "Confirmez votre inscription à la newsletter",
@@ -470,8 +463,7 @@
       "body": "Pour recevoir la newsletter de Celtic Edge, confirmez votre adresse avec le bouton ci-dessous. Le lien est valable {hours} heures.",
       "cta": "Confirmer mon inscription",
       "fallback": "Si le bouton ne fonctionne pas, copiez ce lien dans votre navigateur :",
-      "notice": "Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail : vous ne serez pas inscrit.",
-      "eyebrow": "Newsletter"
+      "notice": "Si vous n'êtes pas à l'origine de cette demande, ignorez cet e-mail : vous ne serez pas inscrit."
     },
     "articleAnnouncement": {
       "subject": "Nouvel article : {title}",
