@@ -34,7 +34,6 @@ const colors = {
   parchment: "#EDE6D6", // titres
   text: "#C4C6BD", // texte courant (parchemin 80 % sur surface)
   muted: "#9AA5A0", // texte secondaire (mist)
-  faint: "#5A6462", // mentions (mist 45 % sur ink)
   teal: "#4FA89A",
   copper: "#B8703F",
   border: "#2D2C26", // copper/18 sur surface
@@ -107,17 +106,8 @@ const ink = (key: ColorKey) => `class="ce-c-${key}"`;
 const hairline = (key: ColorKey, width = "100%") =>
   `<table role="presentation" width="${width}" cellpadding="0" cellspacing="0"><tr><td ${fill(key)} height="1" style="height:1px;line-height:1px;font-size:0;padding:0">&nbsp;</td></tr></table>`;
 
-/** Sur-titre cuivre encadré de filets (« — CONTACT — »), comme `<Eyebrow>` sur le site. */
-function eyebrow(label: string) {
-  const line = `<td style="width:20px;padding:0">${hairline("copper", "20")}</td>`;
-  return `<table role="presentation" cellpadding="0" cellspacing="0" style="margin:0 0 14px"><tr>${line}<td ${ink("copper")} style="padding:0 12px;font-family:${fonts.display};font-size:10px;letter-spacing:4px;text-transform:uppercase;white-space:nowrap">${escapeHtml(label)}</td>${line}</tr></table>`;
-}
-
-/** Séparateur : deux filets cuivre et un losange central (`<LineDivider>` du site). */
-function divider() {
-  const line = `<td style="padding:0">${hairline("rule")}</td>`;
-  return `<table role="presentation" width="100%" cellpadding="0" cellspacing="0" style="margin:26px 0"><tr>${line}<td ${ink("copper")} style="width:28px;padding:0;text-align:center;font-size:9px;line-height:9px">&#9670;</td>${line}</tr></table>`;
-}
+/** Espace avant les mentions de bas de carte. */
+const spacer = `<div style="height:30px;line-height:30px;font-size:0">&nbsp;</div>`;
 
 /**
  * Mise en page commune, dans la charte du site : fond encre, carte « surface » bordée de cuivre,
@@ -128,17 +118,17 @@ function divider() {
 async function layout({
   locale,
   preheader,
-  eyebrow: eyebrowLabel,
+  kicker,
   title,
   body,
 }: {
   locale: AppLocale;
   preheader: string;
-  eyebrow: string;
+  /** Ligne au-dessus du titre (catégorie d'un article) */
+  kicker?: string;
   title: string;
   body: string;
 }): Promise<string> {
-  const t = await getTranslations({ locale, namespace: "Emails.common" });
   const site = env.siteUrl.replace(/^https?:\/\//, "");
   // Logo du studio en 2x (266 × 64) pour les écrans haute densité
   const logo = `${env.siteUrl}/email/logo.png`;
@@ -173,7 +163,7 @@ ${hairline("copper")}
 <td ${fill("border")} style="padding:0 1px 1px">
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0"><tr>
 <td ${fill("surface", "card")} style="padding:40px 36px;font-family:${fonts.body};font-size:15px;line-height:1.7;color:${colors.text}">
-${eyebrow(eyebrowLabel)}
+${kicker ? `<p ${ink("copper")} style="margin:0 0 8px;font-size:13px">${escapeHtml(kicker)}</p>` : ""}
 <h1 style="margin:0 0 22px;font-family:${fonts.display};font-size:26px;line-height:1.25;font-weight:400;color:${colors.parchment}">${escapeHtml(title)}</h1>
 ${body}
 </td>
@@ -181,8 +171,8 @@ ${body}
 </td>
 </tr></table>
 </td></tr>
-<tr><td ${ink("faint")} style="padding:24px 4px 0;font-family:${fonts.display};font-size:10px;line-height:1.8;letter-spacing:2.5px;text-transform:uppercase">
-${escapeHtml(t("footer"))}<br><a href="${escapeHtml(env.siteUrl)}" style="color:${colors.teal};text-decoration:none">${escapeHtml(site)}</a>
+<tr><td ${ink("muted")} style="padding:22px 4px 0;font-family:${fonts.body};font-size:13px">
+Celtic Edge · <a href="${escapeHtml(env.siteUrl)}" style="color:${colors.teal};text-decoration:none">${escapeHtml(site)}</a>
 </td></tr>
 </table>
 </td></tr>
@@ -218,7 +208,7 @@ const signature = (text: string) =>
 
 /** Mention en petits caractères (pourquoi ce mail est reçu). */
 const notice = (text: string) =>
-  `<p ${ink("faint")} style="margin:0;font-size:12px;line-height:1.6">${escapeHtml(text)}</p>`;
+  `<p ${ink("muted")} style="margin:0;font-size:12px;line-height:1.6">${escapeHtml(text)}</p>`;
 
 /** Libellé de section dans le corps (« Message », « Description »). */
 const label = (text: string) =>
@@ -260,7 +250,6 @@ export async function contactStudioMail(input: ContactMessage): Promise<Rendered
     html: await layout({
       locale: STUDIO_LOCALE,
       preheader: t("intro"),
-      eyebrow: t("eyebrow"),
       title,
       body: `<p style="margin:0 0 26px;color:${colors.muted}">${escapeHtml(t("intro"))}</p>${fieldsTable(
         [
@@ -276,16 +265,12 @@ export async function contactStudioMail(input: ContactMessage): Promise<Rendered
 }
 
 /** Accusé de réception au visiteur (aucun texte libre repris : voir l'en-tête du fichier). */
-export async function contactAckMail(input: Pick<ContactMessage, "topic" | "locale">) {
-  const [t, tTopic] = await Promise.all([
-    getTranslations({ locale: input.locale, namespace: "Emails.contactAck" }),
-    getTranslations({ locale: input.locale, namespace: "ContactPage.form.subjects" }),
-  ]);
+export async function contactAckMail(input: Pick<ContactMessage, "locale">) {
+  const t = await getTranslations({ locale: input.locale, namespace: "Emails.contactAck" });
   return ackMail(input.locale, {
     subject: t("subject"),
-    eyebrow: t("eyebrow"),
     title: t("title"),
-    body: t("body", { topic: tTopic(input.topic as "general") }),
+    body: t("body"),
     signature: t("signature"),
     notice: t("notice", { site: env.siteUrl.replace(/^https?:\/\//, "") }),
   });
@@ -295,7 +280,6 @@ async function ackMail(
   locale: AppLocale,
   texts: {
     subject: string;
-    eyebrow: string;
     title: string;
     body: string;
     signature: string;
@@ -307,9 +291,8 @@ async function ackMail(
     html: await layout({
       locale,
       preheader: texts.body,
-      eyebrow: texts.eyebrow,
       title: texts.title,
-      body: `${paragraphs(texts.body)}${signature(texts.signature)}${divider()}${notice(texts.notice)}`,
+      body: `${paragraphs(texts.body)}${signature(texts.signature)}${spacer}${notice(texts.notice)}`,
     }),
     text: `${texts.title}\n\n${texts.body}\n\n${texts.signature}\n\n${texts.notice}\n`,
   };
@@ -357,7 +340,6 @@ export async function submissionStudioMail(input: ProjectSubmissionMail): Promis
     html: await layout({
       locale: STUDIO_LOCALE,
       preheader: t("intro"),
-      eyebrow: t("eyebrow"),
       title,
       body: `<p style="margin:0 0 26px;color:${colors.muted}">${escapeHtml(t("intro"))}</p>${fieldsTable(
         [
@@ -375,16 +357,12 @@ export async function submissionStudioMail(input: ProjectSubmissionMail): Promis
   };
 }
 
-export async function submissionAckMail(input: Pick<ProjectSubmissionMail, "type" | "locale">) {
-  const [t, tType] = await Promise.all([
-    getTranslations({ locale: input.locale, namespace: "Emails.submissionAck" }),
-    getTranslations({ locale: input.locale, namespace: "SubmitPage.form.types" }),
-  ]);
+export async function submissionAckMail(input: Pick<ProjectSubmissionMail, "locale">) {
+  const t = await getTranslations({ locale: input.locale, namespace: "Emails.submissionAck" });
   return ackMail(input.locale, {
     subject: t("subject"),
-    eyebrow: t("eyebrow"),
     title: t("title"),
-    body: t("body", { type: tType(input.type as "game") }),
+    body: t("body"),
     signature: t("signature"),
     notice: t("notice", { site: env.siteUrl.replace(/^https?:\/\//, "") }),
   });
@@ -405,9 +383,8 @@ export async function newsletterConfirmMail(input: {
     html: await layout({
       locale: input.locale,
       preheader: body,
-      eyebrow: t("eyebrow"),
       title,
-      body: `${paragraphs(body)}${button(input.confirmUrl, t("cta"))}<p style="margin:0 0 6px;font-size:12px;color:${colors.muted}">${escapeHtml(t("fallback"))}</p><p style="margin:0;font-size:12px;line-height:1.5;word-break:break-all"><a href="${escapeHtml(input.confirmUrl)}" style="color:${colors.teal}">${escapeHtml(input.confirmUrl)}</a></p>${divider()}${notice(t("notice"))}`,
+      body: `${paragraphs(body)}${button(input.confirmUrl, t("cta"))}<p style="margin:0 0 6px;font-size:12px;color:${colors.muted}">${escapeHtml(t("fallback"))}</p><p style="margin:0;font-size:12px;line-height:1.5;word-break:break-all"><a href="${escapeHtml(input.confirmUrl)}" style="color:${colors.teal}">${escapeHtml(input.confirmUrl)}</a></p>${spacer}${notice(t("notice"))}`,
     }),
     text: `${title}\n\n${body}\n\n${t("cta")} : ${input.confirmUrl}\n\n${t("notice")}\n`,
   };
@@ -436,22 +413,22 @@ export async function articleAnnouncementMail(input: ArticleAnnouncement): Promi
     getTranslations({ locale: input.locale, namespace: "ArticleCategory" }),
   ]);
   const category = tCategory(input.category);
-  const eyebrowLabel = input.gameTitle ? `${category} · ${input.gameTitle}` : category;
+  const kicker = input.gameTitle ? `${category} · ${input.gameTitle}` : category;
   const url = escapeHtml(input.url);
   const cover = input.cover
     ? `<a href="${url}" style="display:block;margin:0 0 24px"><img src="${escapeHtml(input.cover.url)}" alt="${escapeHtml(input.cover.alt)}" width="506" style="display:block;width:100%;max-width:506px;height:auto;border:0"></a>`
     : "";
-  const unsubscribe = `<p ${ink("faint")} style="margin:0;font-size:12px;line-height:1.6">${escapeHtml(t("notice"))} <a href="${escapeHtml(input.unsubscribeUrl)}" style="color:${colors.muted}">${escapeHtml(t("unsubscribe"))}</a></p>`;
+  const unsubscribe = `<p ${ink("muted")} style="margin:0;font-size:12px;line-height:1.6">${escapeHtml(t("notice"))} <a href="${escapeHtml(input.unsubscribeUrl)}" style="color:${colors.muted}">${escapeHtml(t("unsubscribe"))}</a></p>`;
 
   return {
     subject: t("subject", { title: singleLine(input.title, 120) }),
     html: await layout({
       locale: input.locale,
       preheader: input.excerpt,
-      eyebrow: eyebrowLabel,
+      kicker,
       title: input.title,
-      body: `${cover}${paragraphs(input.excerpt)}${button(input.url, t("cta"))}${divider()}${unsubscribe}`,
+      body: `${cover}${paragraphs(input.excerpt)}${button(input.url, t("cta"))}${spacer}${unsubscribe}`,
     }),
-    text: `${eyebrowLabel}\n\n${input.title}\n\n${input.excerpt}\n\n${t("cta")} : ${input.url}\n\n${t("notice")}\n${t("unsubscribe")} : ${input.unsubscribeUrl}\n`,
+    text: `${kicker}\n\n${input.title}\n\n${input.excerpt}\n\n${t("cta")} : ${input.url}\n\n${t("notice")}\n${t("unsubscribe")} : ${input.unsubscribeUrl}\n`,
   };
 }

@@ -414,9 +414,6 @@
     "mobile": "Mobile"
   },
   "Emails": {
-    "common": {
-      "footer": "Celtic Edge Production · Independent video game studio"
-    },
     "contactStudio": {
       "subject": "[Contact · {topic}] {name}",
       "title": "New contact message",
@@ -427,16 +424,14 @@
         "topic": "Subject",
         "language": "Language",
         "message": "Message"
-      },
-      "eyebrow": "Contact"
+      }
     },
     "contactAck": {
       "subject": "We have received your message",
-      "title": "Message received",
-      "body": "Thank you for writing to us. Your message (“{topic}”) has reached Celtic Edge. We usually reply within 3 to 5 working days.",
+      "title": "Thanks, we've got your message",
+      "body": "We usually reply within 3 to 5 working days. If you'd like to add anything, just reply to this email.",
       "signature": "The Celtic Edge team",
-      "notice": "You are receiving this email because your address was entered in the contact form of {site}. If you did not send this message, simply ignore this email.",
-      "eyebrow": "Contact"
+      "notice": "You are receiving this email because your address was entered in the contact form of {site}. If you did not send this message, simply ignore this email."
     },
     "submissionStudio": {
       "subject": "[Project submitted · {type}] {name}",
@@ -453,16 +448,14 @@
         "description": "Description"
       },
       "none": "—",
-      "cta": "Open in Strapi",
-      "eyebrow": "Project submitted"
+      "cta": "Open in Strapi"
     },
     "submissionAck": {
       "subject": "Your project has been received",
-      "title": "We got your project",
-      "body": "Thank you for submitting your project (“{type}”) to Celtic Edge. We will review it and reply within 3 to 5 working days.",
+      "title": "Thanks, we've got your project",
+      "body": "We will review it and reply within 3 to 5 working days. If you'd like to add anything, just reply to this email.",
       "signature": "The Celtic Edge team",
-      "notice": "You are receiving this email because your address was entered in the project submission form of {site}. If you did not make this request, simply ignore this email.",
-      "eyebrow": "Collaboration"
+      "notice": "You are receiving this email because your address was entered in the project submission form of {site}. If you did not make this request, simply ignore this email."
     },
     "newsletterConfirm": {
       "subject": "Confirm your newsletter subscription",
@@ -470,8 +463,7 @@
       "body": "To receive the Celtic Edge newsletter, confirm your address with the button below. The link is valid for {hours} hours.",
       "cta": "Confirm my subscription",
       "fallback": "If the button does not work, copy this link into your browser:",
-      "notice": "If you did not make this request, ignore this email: you will not be subscribed.",
-      "eyebrow": "Newsletter"
+      "notice": "If you did not make this request, ignore this email: you will not be subscribed."
     },
     "articleAnnouncement": {
       "subject": "New article: {title}",
