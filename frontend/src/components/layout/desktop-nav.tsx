@@ -68,7 +68,7 @@ export function DesktopNav({ entries, label }: { entries: NavEntry[]; label: str
             </Link>
             <div
               className={cn(
-                "pointer-events-none invisible absolute top-[calc(100%+1px)] -left-4 -translate-y-1 opacity-0 transition-all duration-200",
+                "pointer-events-none invisible absolute top-full -left-4 -translate-y-1 pt-px opacity-0 transition-all duration-200",
                 open &&
                   "group-focus-within/drop:pointer-events-auto group-focus-within/drop:visible group-focus-within/drop:translate-y-0 group-focus-within/drop:opacity-100 group-hover/drop:pointer-events-auto group-hover/drop:visible group-hover/drop:translate-y-0 group-hover/drop:opacity-100",
               )}
