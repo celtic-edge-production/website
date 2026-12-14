@@ -1,7 +1,7 @@
 "use client";
 
 import { useTranslations } from "next-intl";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { submitProject, type SubmitField } from "@/actions/submit-project";
 import { PROJECT_TYPES, SUBMISSION_LIMITS } from "@/actions/submit-project.config";
 import { UploadIcon } from "@/components/brand/icons";
@@ -62,6 +62,12 @@ function ProjectForm({ reset }: { reset: () => void }) {
         consent: data.get("consent") ? undefined : tForm("errors.consent"),
       };
     });
+
+  // La confirmation est bien plus courte que le formulaire : sans remonter, c'est la FAQ qui se
+  // retrouve sous les yeux
+  useEffect(() => {
+    if (state.status === "success") document.getElementById("projet")?.scrollIntoView();
+  }, [state.status]);
 
   if (state.status === "success") {
     return (
