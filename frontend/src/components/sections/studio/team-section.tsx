@@ -20,7 +20,10 @@ function TeamMemberCard({ member }: { member: TeamMember }) {
             src={member.photo.src}
             alt={member.photo.alt}
             fill
-            sizes="96px"
+            // Plus large que le cadre (96 px) : une photo en paysage, recadrée en carré, a besoin
+            // de plus de pixels que la largeur affichée, sinon elle est agrandie
+            sizes="256px"
+            quality={90}
             className="object-cover"
           />
         ) : (
