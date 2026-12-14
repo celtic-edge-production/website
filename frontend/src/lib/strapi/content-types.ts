@@ -17,7 +17,15 @@ export interface SharedSeo {
 export interface SharedSocialLink {
   id: number;
   platform:
-    "portfolio" | "linkedin" | "instagram" | "facebook" | "x" | "bluesky" | "tiktok" | "reddit";
+    | "portfolio"
+    | "linkedin"
+    | "instagram"
+    | "facebook"
+    | "x"
+    | "bluesky"
+    | "tiktok"
+    | "reddit"
+    | "github";
   url: string;
 }
 

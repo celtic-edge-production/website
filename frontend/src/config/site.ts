@@ -28,4 +28,5 @@ export const socialLabels: Record<SocialPlatform, string> = {
   bluesky: "Bluesky",
   tiktok: "TikTok",
   reddit: "Reddit",
+  github: "GitHub",
 };

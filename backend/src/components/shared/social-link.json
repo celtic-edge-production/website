@@ -17,7 +17,8 @@
         "x",
         "bluesky",
         "tiktok",
-        "reddit"
+        "reddit",
+        "github"
       ],
       "required": true,
       "default": "portfolio"
