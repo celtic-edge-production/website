@@ -9,7 +9,6 @@ import { caesar, lato } from "@/fonts";
 import { getClientMessages } from "@/i18n/client-messages";
 import { routing, type AppLocale } from "@/i18n/routing";
 import { env } from "@/lib/env";
-import { getGlobal } from "@/lib/strapi";
 import "../globals.css";
 
 /**
@@ -29,10 +28,9 @@ export const viewport: Viewport = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const locale = (await rootParams.locale()) as AppLocale;
-  const [t, global] = await Promise.all([getTranslations("Metadata"), getGlobal(locale)]);
-
-  const siteName = global?.siteName ?? t("title");
-  const description = global?.siteDescription ?? t("description");
+  const t = await getTranslations("Metadata");
+  const siteName = t("title");
+  const description = t("description");
 
   return {
     metadataBase: new URL(env.siteUrl),
