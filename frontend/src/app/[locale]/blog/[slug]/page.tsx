@@ -101,15 +101,15 @@ export default async function ArticlePage({ params }: Props) {
         />
         <div className="absolute inset-0 bg-gradient-to-b from-ink/60 via-transparent to-ink" />
         <Container size="prose" className="absolute inset-x-0 bottom-0 pb-10">
-          <div className="mb-4 flex flex-wrap items-center gap-3 text-xs">
+          <div className="mb-4 flex flex-wrap items-center gap-3 text-sm">
             <ArticleCategoryTag category={article.category} />
-            <time dateTime={article.publishedAt} className="text-mist/45">
+            <time dateTime={article.publishedAt} className="text-parchment/85">
               {date}
             </time>
-            <span aria-hidden="true" className="text-mist/30">
+            <span aria-hidden="true" className="text-parchment/50">
               ·
             </span>
-            <span className="text-mist/45">
+            <span className="text-parchment/85">
               {tCommon("readingTime", { minutes: article.readingTime })}
             </span>
           </div>
@@ -130,7 +130,7 @@ export default async function ArticlePage({ params }: Props) {
         <footer className="flex flex-wrap items-center justify-between gap-5">
           <div className="flex items-center gap-2">
             <ArticleCategoryTag category={article.category} />
-            <span className="text-xs text-mist/35">{date}</span>
+            <span className="text-xs text-mist">{date}</span>
           </div>
           <ShareLinks
             url={url}
@@ -146,7 +146,7 @@ export default async function ArticlePage({ params }: Props) {
         <div className="mt-10">
           <Link
             href="/blog"
-            className="inline-flex items-center gap-2 font-display text-xs tracking-[0.2em] text-mist/45 uppercase transition-colors hover:text-teal"
+            className="inline-flex items-center gap-2 font-display text-xs tracking-[0.2em] text-mist uppercase transition-colors hover:text-teal"
           >
             <ArrowLeftIcon />
             {t("back")}
